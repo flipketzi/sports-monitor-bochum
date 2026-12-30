@@ -27,6 +27,8 @@
   --color-positive-soft: #e1f1e3;
   --color-warning: #8a5300;
   --color-warning-soft: #fbefd9;
+  --color-rain: #1f5fa8;
+  --color-rain-soft: #dbe8f6;
   --color-neutral-soft: #e9eee7;
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
 }
@@ -50,6 +52,8 @@
     --color-positive-soft: #1d3324;
     --color-warning: #f0c27a;
     --color-warning-soft: #3a2d17;
+    --color-rain: #9cc4f0;
+    --color-rain-soft: #1a2a3d;
     --color-neutral-soft: #1f2e25;
   }
 }
