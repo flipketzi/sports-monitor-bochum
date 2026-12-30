@@ -271,7 +271,7 @@ sports-monitor/
 
 - [x] Spike: Datumsnavigation, Platzgruppen, Halle/außen → Ergebnis siehe Erkenntnisse
 - [x] Adapter + Fixture-Tests (Tagesseite, Reiterwechsel, Folgetag, Kalendersprung, Fehlerfälle)
-- [ ] Preise aus `title` übernehmen → verschoben (Domänenmodell kennt noch keine Preise; Kandidat für Phase 5 zusammen mit eBuSy-`priceZones`)
+- [ ] Preise aus `title` übernehmen → verschoben (Domänenmodell kennt noch keine Preise; eingeplant als Phase 5.4)
 - **DoD:** 10 Vereine live ✅ (30.12.2026: Canary für +1 und +14 Tage, alle aktiven Quellen OK; Freiplätze außerhalb der Saison übersprungen)
 - **Erkenntnisse aus der Umsetzung:**
   - BookAndPlay (WebObjects) hat **keinen Datumsparameter**. Die Einstiegsseite `wa/platz_buchen?id=WTV-…` zeigt immer den heutigen Tag; Datum und Reiter wechseln über Ajax-Aktionen, deren URLs in jeder Antwort neu stehen und nur innerhalb der Cookie-Sitzung (`wosid`, `woinst`) gelten. Der Adapter hält deshalb pro Abruf eine eigene Sitzung (`CookieJar`).
@@ -307,12 +307,35 @@ sports-monitor/
 ### Phase 4 – Lokaler Dauerbetrieb und Robustheit
 
 - [x] Start per Doppelklick: `Tennis-starten.cmd` (findet Node 26, baut nur bei Bedarf über `scripts/needs-build.mjs`, öffnet den Browser); `.env.example` vorhanden. Docker entfällt vorerst.
-- [ ] `npm run check:providers` (Canary, manuell oder per geplanter Aufgabe), Logging, Statusseite `/status` (welche Quelle funktioniert)
-- [ ] Optional: tennis-club.net-Spike (TC Bochum-Süd), RUB-Hochschulsport
+- [x] `npm run check:providers` (Canary, manuell)
+- [ ] **Statusseite `/status`** (Vorschlag 5): pro Quelle letzter Abruf, Ergebnis (OK / Login / Format geändert / außerhalb Buchungszeitraum), Dauer. Datenbasis: Service-Cache und Logger, kein zusätzlicher Abruf beim Öffnen; Knopf „Jetzt prüfen“ ruft den Canary einmal auf. Link im Seitenfuß.
+- [ ] Optional: RUB-Hochschulsport
 
-### Phase 5 – Ideen für später
+### Phase 5 – Komfortfunktionen (beschlossen 30.12.2026)
 
-- Favoriten (lokal im Browser), „Benachrichtige mich, wenn 18–20 Uhr frei wird“ (braucht Crawler + DB + Push/E-Mail)
+Reihenfolge nach Nutzen für den Alltag. Jede Funktion bekommt Unit- und Komponententests wie bisher (Coverage-Schwellen bleiben).
+
+- [ ] **5.1 Wochenübersicht für eine Wunschzeit** (Vorschlag 1)
+  - Neue Ansicht `/woche?from=18&to=20&kind=…&guests=…&min=…`: Tabelle Tage (heute … +13) × Vereine; jedes Feld zeigt, ob im Zeitfenster etwas frei ist (Anzahl freier Stunden/Plätze), Klick führt zur Tagesansicht.
+  - Domäne: reine Funktion `weekMatrix(days, query)` auf Basis der bestehenden `applyQuery`/`freeMinutes`.
+  - Abruf: Service lädt Tage mit begrenzter Parallelität (Rate-Limit bleibt), Ergebnis wird schrittweise gestreamt (React Suspense pro Tag), damit die Seite sofort etwas zeigt. Erster Aufruf ~1–2 min, danach Cache. Fair-Use: nur auf Abruf, kein Vorab-Crawlen.
+  - DoD: 14 Tage × 12 Vereine sichtbar, laufender Abruf erkennbar, Fehler pro Feld statt Seitenfehler.
+- [ ] **5.2 Favoriten** (Vorschlag 3a)
+  - Stern am Verein; Favoriten stehen oben, optional Filter „nur Favoriten“. Speicherung in `localStorage` (nur im Browser, kein Server-Zustand); ohne Speicher funktioniert die Seite unverändert.
+- [ ] **5.3 Entfernung** (Vorschlag 3b)
+  - Koordinaten pro Verein im Register (`geo: {lat, lon}`, einmalig recherchiert, Schema-validiert).
+  - Startpunkt einmalig im Browser setzen (Adresse → Koordinaten nur einmal per Geocoding oder manuell per Karte/PLZ-Liste; Speicherung lokal). Anzeige „ca. 4,2 km“ (Luftlinie), Sortierung „nach Entfernung“ zusätzlich zu „meiste freie Zeit“. Link „Route“ öffnet einen Kartendienst mit Ziel.
+- [ ] **5.4 Preis pro freiem Termin** (Vorschlag 2)
+  - Domänenmodell um optionale Preise erweitern (`FreeSlot.price?: {cents, label?}` bzw. Preiszonen pro Platz).
+  - BookAndPlay: Preis steht im `title` der freien Zelle („frei: 21,00 €“). eBuSy: `priceZones` / `?prices-for=<id>` prüfen (teils ohne Login sichtbar). Active-Court: Preisliste nur als Seite → vorerst nicht.
+  - UI: Preis im Balken-Tooltip und in den Chips; Sortierung „günstigster freier Platz“. Angabe ohne Gewähr, Gastpreis ≠ Mitgliederpreis klar kennzeichnen.
+- [ ] **5.5 Regenvorhersage für Freiplätze** (Vorschlag 6, ab Saisonbeginn April)
+  - Stündliche Niederschlagswahrscheinlichkeit über Open-Meteo (kostenlos, ohne Schlüssel); übermittelt werden nur die Koordinaten der Anlage bzw. von Bochum, keine Nutzerdaten. Cache 1 h.
+  - Anzeige als dezente Markierung über der Zeitleiste der Außenplätze (nur für die nächsten Tage, für die es Vorhersagen gibt). Ausfall des Wetterdienstes darf die Seite nicht stören.
+
+### Phase 6 – Ideen für später
+
+- **TC Bochum-Süd anbinden** (zurückgestellt am 30.12.2026, irgendwann später): Spike für tennis-club.net (SPA unter `app.tennis-club.net/?tvid=6918`; internes JSON-API im Browser-Netzwerkverkehr suchen). Nur umsetzen, wenn ohne Login und ohne Umgehung von Schutzmechanismen lesbar; sonst bleibt der Link-Eintrag.
 - Kartenansicht, weitere Städte (Essen, Dortmund, Herne → gleiche Plattformen, nur Konfiguration)
 - Weitere Sportarten (Padel, Badminton) über dieselbe Adapter-Architektur
 
@@ -332,6 +355,7 @@ sports-monitor/
 1. **Betrieb:** Nur lokal und privat beim Nutzer, nicht öffentlich → keine Zustimmungen, kein Hosting (ADR-07, ADR-08)
 2. **Platzarten:** Halle und Freiplätze gleichwertig (ADR-10)
 3. **Nutzer ist kein Vereinsmitglied** → Gastbuchbarkeit ist ein zentrales Merkmal: Filter standardmäßig aktiv, Gastregeln sind Pflichtfelder in der Recherche (ADR-10, Phase 0)
+4. **Komfortfunktionen:** Wochenübersicht, Favoriten, Entfernung, Preise, Statusseite, Regenvorhersage sind beschlossen (Phase 4/5). TC Bochum-Süd ist zurückgestellt (Phase 6). **Abgelehnt:** Benachrichtigung, wenn eine Wunschzeit frei wird (bräuchte dauerhaftes Abfragen im Hintergrund), und Handy-Zugriff im Heim-WLAN (unnötig).
 
 Keine offenen Fragen.
 
@@ -342,3 +366,4 @@ Keine offenen Fragen.
 - 30.12.2026 – Phase 1 umgesetzt: Projektgerüst, Domäne, Vereinsregister mit Gastregeln, eBuSy-Adapter, Service mit Cache, UI, API, 220+ Tests (100 % Zeilenabdeckung). ADR-02/09 präzisiert (Intl statt date-fns, Logger-Schnittstelle statt pino).
 - 30.12.2026 – Phase 2 umgesetzt: BookAndPlay-Adapter (Sitzung mit Cookies, Reiterwahl, Folgetag/Kalendersprung) für 5 Vereine, Allwetterplatz Freigrafendamm ergänzt, Canary überspringt Facilities außerhalb der Saison. 270+ Tests (100 % Zeilenabdeckung).
 - 30.12.2026 – Phase 3 (Teil): Active-Court-Adapter für TC Grün-Weiß und TC BW Harpen, Hinweis bei Buchungslinks ohne Datum, Redesign „Platztafel“ mit Vereinslogos. 310 Tests.
+- 30.12.2026 – Startdatei `Tennis-starten.cmd`. Komfortfunktionen beschlossen und eingeplant (Phase 4 erweitert, neue Phase 5), Benachrichtigungen verworfen, TC Bochum-Süd nach Phase 6 zurückgestellt, Handy-Zugriff gestrichen.
