@@ -263,3 +263,63 @@ describe("bookAndPlayAdapter.bookingUrl / dayCacheKey", () => {
     ).toBe("bookandplay:WTV-3163:*:A,B:2027-01-01");
   });
 });
+
+describe("bookAndPlayAdapter.prefetchDays", () => {
+  const prefetch = bookAndPlayAdapter.prefetchDays!;
+
+  it("lädt mehrere Tage in einer Sitzung; fetchDay schließt sich an", async () => {
+    const http = stiepelServer();
+    const ctx = ctxFor(http);
+    const done = prefetch(stiepel, ["2027-01-01", "2026-12-30", "2026-12-31"], ctx);
+    const days = await Promise.all([
+      bookAndPlayAdapter.fetchDay(stiepel, "2027-01-01", ctx),
+      bookAndPlayAdapter.fetchDay(stiepel, "2026-12-30", ctx),
+    ]);
+    await done;
+    expect(days.map((day) => day.date)).toEqual(["2027-01-01", "2026-12-30"]);
+    expect((await bookAndPlayAdapter.fetchDay(stiepel, "2026-12-31", ctx)).date).toBe("2026-12-31");
+    // Einstieg + 2× Folgetag, kein Kalender, keine zweite Sitzung.
+    expect(http.calls).toHaveLength(3);
+  });
+
+  it("überspringt bereits geladene Tage und startet dann keine Sitzung", async () => {
+    const http = stiepelServer();
+    const ctx = ctxFor(http);
+    await bookAndPlayAdapter.fetchDay(stiepel, "2026-12-30", ctx);
+    await prefetch(stiepel, ["2026-12-30"], ctx);
+    expect(http.calls).toHaveLength(1);
+  });
+
+  it("hört auf, sobald der letzte angefragte Tag erreicht ist", async () => {
+    const http = stiepelServer();
+    await prefetch(stiepel, ["2026-12-30", "2026-12-31"], ctxFor(http));
+    expect(http.calls).toHaveLength(2);
+  });
+
+  it("meldet Tage vor dem ersten angezeigten Tag und unerreichbare Tage einzeln", async () => {
+    const http = new FakeHttpClient().on(() => ({
+      body: fixture("bookandplay/stiepel-0.html").replace(
+        "Ajax.Updater('BAPBookingTemplateNCUpCon', '/cgi-bin/WebObjects/BookAndPlay.woa/ajax/0.0.0.41.7.1.1.29.1'",
+        "x(",
+      ),
+    }));
+    const ctx = ctxFor(http);
+    await prefetch(stiepel, ["2026-12-29", "2026-12-30", "2027-01-02"], ctx);
+    await expect(bookAndPlayAdapter.fetchDay(stiepel, "2026-12-29", ctx)).rejects.toThrow(
+      "liegt vor dem ersten Tag",
+    );
+    expect((await bookAndPlayAdapter.fetchDay(stiepel, "2026-12-30", ctx)).date).toBe("2026-12-30");
+    await expect(bookAndPlayAdapter.fetchDay(stiepel, "2027-01-02", ctx)).rejects.toThrow(
+      "2027-01-02 ist nicht erreichbar",
+    );
+  });
+
+  it("gibt einen Fehler der Sitzung an alle offenen Tage weiter", async () => {
+    const http = new FakeHttpClient().on(() => ({ body: "<html>kaputt</html>" }));
+    const ctx = ctxFor(http);
+    await prefetch(stiepel, ["2026-12-30", "2026-12-31"], ctx);
+    await expect(bookAndPlayAdapter.fetchDay(stiepel, "2026-12-31", ctx)).rejects.toBeInstanceOf(
+      UnexpectedFormatError,
+    );
+  });
+});

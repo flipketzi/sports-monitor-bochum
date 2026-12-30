@@ -23,6 +23,7 @@ export interface BoundAdapter {
   fetchDay(date: IsoDate, ctx: FetchContext): Promise<DaySchedule>;
   bookingUrl(date: IsoDate): string;
   bookingUrlHasDate: boolean;
+  prefetchDays?(dates: readonly IsoDate[], ctx: FetchContext): Promise<void>;
 }
 
 export function bindAdapter(
@@ -37,6 +38,9 @@ export function bindAdapter(
     fetchDay: (date, ctx) => adapter.fetchDay(source as never, date, ctx),
     bookingUrl: (date) => adapter.bookingUrl(source as never, date),
     bookingUrlHasDate: adapter.bookingUrlHasDate,
+    ...(adapter.prefetchDays
+      ? { prefetchDays: (dates, ctx) => adapter.prefetchDays!(source as never, dates, ctx) }
+      : {}),
   };
 }
 

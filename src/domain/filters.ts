@@ -4,6 +4,7 @@ import {
   type ClubAvailability,
   type DayAvailability,
   type FacilityAvailability,
+  type FacilityInfo,
 } from "./availability";
 import type { AvailabilityQuery } from "./query";
 import { clipRanges, totalDuration } from "./ranges";
@@ -11,11 +12,14 @@ import { clipRanges, totalDuration } from "./ranges";
 /** Zugangsarten, die ein Nichtmitglied ohne Begleitung nutzen kann (bzw. könnte). */
 const GUEST_BOOKABLE: ReadonlySet<GuestAccess> = new Set(["yes", "unknown"]);
 
-export function matchesKind(facility: FacilityAvailability, query: AvailabilityQuery): boolean {
+/** Was die Filter von einer Facility brauchen (auch ohne Tagesdaten nutzbar). */
+type Filterable = { facility: Pick<FacilityInfo, "kind" | "guests"> };
+
+export function matchesKind(facility: Filterable, query: AvailabilityQuery): boolean {
   return query.kind === "all" || facility.facility.kind === query.kind;
 }
 
-export function matchesGuests(facility: FacilityAvailability, query: AvailabilityQuery): boolean {
+export function matchesGuests(facility: Filterable, query: AvailabilityQuery): boolean {
   return query.guests === "all" || GUEST_BOOKABLE.has(facility.facility.guests.access);
 }
 

@@ -16,30 +16,36 @@ const selectClass =
 interface FilterBarProps {
   query: AvailabilityQuery;
   today: IsoDate;
+  /** Ziel des Formulars (Standard: Tagesansicht). */
+  action?: string;
+  /** Tagesauswahl anzeigen? In der Wochenübersicht nicht nötig. */
+  showDate?: boolean;
 }
 
 /**
  * Filterformular als normales GET-Formular: funktioniert ohne JavaScript und bildet
  * alle Filter in der URL ab.
  */
-export function FilterBar({ query, today }: FilterBarProps) {
+export function FilterBar({ query, today, action = "/", showDate = true }: FilterBarProps) {
   return (
     <form
       method="get"
-      action="/"
+      action={action}
       aria-label="Filter"
-      className="grid grid-cols-2 items-end gap-3 rounded-xl border border-line bg-surface-raised p-4 text-ink shadow-[0_12px_32px_-12px_rgb(0_0_0/0.45)] sm:grid-cols-12 xl:grid-cols-[repeat(5,minmax(0,1fr))_auto_auto]"
+      className={`grid grid-cols-2 items-end gap-3 rounded-xl border border-line bg-surface-raised p-4 text-ink shadow-[0_12px_32px_-12px_rgb(0_0_0/0.45)] sm:grid-cols-12 ${showDate ? "xl:grid-cols-[repeat(5,minmax(0,1fr))_auto_auto]" : "xl:grid-cols-[repeat(4,minmax(0,1fr))_auto_auto]"}`}
     >
-      <label className="col-span-2 flex min-w-0 flex-col gap-1 text-xs font-medium text-ink-muted sm:col-span-3 xl:col-span-1">
-        Tag
-        <select name="date" defaultValue={query.date} className={selectClass}>
-          {dateOptions(today, MAX_DAYS_AHEAD).map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-      </label>
+      {showDate && (
+        <label className="col-span-2 flex min-w-0 flex-col gap-1 text-xs font-medium text-ink-muted sm:col-span-3 xl:col-span-1">
+          Tag
+          <select name="date" defaultValue={query.date} className={selectClass}>
+            {dateOptions(today, MAX_DAYS_AHEAD).map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
 
       <label className="flex min-w-0 flex-col gap-1 text-xs font-medium text-ink-muted sm:col-span-2 xl:col-span-1">
         Von

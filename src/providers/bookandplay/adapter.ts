@@ -113,12 +113,70 @@ async function walkTo(source: BookAndPlaySource, date: IsoDate, ctx: FetchContex
   }
 }
 
+interface Pending {
+  resolve(schedule: DaySchedule): void;
+  reject(error: unknown): void;
+}
+
+/**
+ * Meldet alle noch nicht geladenen Tage im Cache an und blättert dann in **einer** Sitzung
+ * per „Folgetag“ durch. Bei einer Woche spart das gegenüber Einzelabrufen mit Kalendersprung
+ * rund drei Viertel der Requests.
+ */
+function prefetchDays(source: BookAndPlaySource, dates: readonly IsoDate[], ctx: FetchContext) {
+  const pending = new Map<IsoDate, Pending>();
+  for (const date of [...new Set(dates)].sort()) {
+    // getOrLoad ruft den Loader synchron auf, wenn der Tag weder gespeichert noch unterwegs ist.
+    void ctx.cache
+      .getOrLoad(
+        dayCacheKey(source, date),
+        DAY_TTL_MS,
+        () => new Promise<DaySchedule>((resolve, reject) => pending.set(date, { resolve, reject })),
+      )
+      .catch(() => undefined);
+  }
+  if (pending.size === 0) return Promise.resolve();
+  return walkAll(source, pending, ctx).catch((error: unknown) => {
+    for (const day of pending.values()) day.reject(error);
+  });
+}
+
+async function walkAll(
+  source: BookAndPlaySource,
+  pending: Map<IsoDate, Pending>,
+  ctx: FetchContext,
+) {
+  const last = [...pending.keys()].at(-1)!;
+  const session = new Session(ctx.http, source.ignoreCourts ?? []);
+  let page = await session.open(entryUrl(source));
+  if (source.tab) page = await selectTab(session, page, source.tab);
+
+  for (let step = 0; ; step++) {
+    for (const [date, day] of pending) {
+      if (date < page.date) {
+        day.reject(
+          new UnexpectedFormatError(`BookAndPlay: ${date} liegt vor dem ersten Tag ${page.date}`),
+        );
+        pending.delete(date);
+      }
+    }
+    pending.get(page.date)?.resolve(toSchedule(page));
+    pending.delete(page.date);
+    if (page.date >= last || pending.size === 0) return;
+    if (!page.nextDayUrl || step >= MAX_DAY_STEPS) {
+      throw new UnexpectedFormatError(`BookAndPlay: ${last} ist nicht erreichbar`);
+    }
+    page = await session.open(page.nextDayUrl);
+  }
+}
+
 export const bookAndPlayAdapter: ProviderAdapter<"bookandplay"> = {
   provider: "bookandplay",
 
   // BookAndPlay kennt keinen Datumsparameter; der Link öffnet den heutigen Tag.
   bookingUrl: (source) => entryUrl(source),
   bookingUrlHasDate: false,
+  prefetchDays,
 
   async fetchDay(source, date, ctx): Promise<DaySchedule> {
     const result = await ctx.cache.getOrLoad(dayCacheKey(source, date), DAY_TTL_MS, () =>

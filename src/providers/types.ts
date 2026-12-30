@@ -29,6 +29,12 @@ export interface ProviderAdapter<P extends ProviderId = ProviderId> {
   bookingUrl(source: SourceOf<P>, date: IsoDate): string;
   /** Öffnet `bookingUrl` den gewünschten Tag? Sonst muss man ihn dort selbst wählen. */
   bookingUrlHasDate: boolean;
+  /**
+   * Optional: lädt mehrere Tage effizient vor (z. B. in einer Sitzung). Muss die Tage
+   * **synchron beim Aufruf** im `ctx.cache` anmelden, damit gleichzeitige `fetchDay`-Aufrufe
+   * sich anschließen, statt selbst zu laden. Fehler werden pro Tag gemeldet, nicht geworfen.
+   */
+  prefetchDays?(source: SourceOf<P>, dates: readonly IsoDate[], ctx: FetchContext): Promise<void>;
 }
 
 export type AdapterMap = { [P in ProviderId]?: ProviderAdapter<P> };
