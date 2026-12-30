@@ -1,6 +1,6 @@
 # Umsetzungsplan: Sports Monitor – Tennisplatz-Verfügbarkeit Bochum
 
-> Stand: 30.12.2026 · Status: **Phase 3 weitgehend abgeschlossen** (eBuSy, BookAndPlay, Active-Court live: 12 Vereine; Redesign „Platztafel“) · Offen: Vereinsdetailseite, E2E-Tests
+> Stand: 30.12.2026 · Status: **Phasen 1–5 abgeschlossen** (eBuSy, BookAndPlay, Active-Court live: 12 Vereine; Redesign „Platztafel“; Wochenübersicht, Status- und Vereinsseite, Favoriten, Entfernung, Preise, Regenvorhersage; E2E-Tests) · Offen: optional RUB-Hochschulsport, Phase 6
 
 ## 1. Ziel und Scope
 
@@ -246,7 +246,7 @@ sports-monitor/
 ### Phase 0 – Grundlagen und Klärung (parallel zu Phase 1)
 
 - [x] Git-Repo initialisieren, Next.js-Projekt aufsetzen (TS strict, ESLint, Prettier, Vitest)
-- [ ] CI (GitHub Actions: `npm run check`) – sobald ein Remote-Repo existiert
+- [ ] CI (GitHub Actions: `npm run check`) – nicht möglich, solange es kein Remote-Repo gibt (bewusst nur lokal)
 - [x] Vereinsregister `bochum.json` aus Tabelle 2.1 anlegen, Zod-Schema schreiben (14 Vereine, 22 Facilities)
 - [x] **Gastregeln recherchieren (hohe Priorität, da Nutzer Nichtmitglied):** pro Verein und Facility, ob Gäste buchen dürfen, Gastpreis, Registrierungspflicht, ggf. „nur mit Mitglied“. Saisonzeiten der Freiplätze erfassen. → erledigt (Stand 12/2026). Freiplatz-Saison vorerst einheitlich 01.04.–31.10.; genaue Eröffnungstermine jährlich prüfen.
 - ~~Zustimmungsanfragen an die Vereine~~ entfällt (privater, lokaler Betrieb, siehe ADR-07)
@@ -287,10 +287,10 @@ sports-monitor/
 
 - [x] Active-Court-Adapter (Tagesansicht aller Plätze eines `type_id`, Datum per URL-Parameter)
 - [x] Filter (Zeitfenster, Halle/außen, Gäste, Mindestdauer), Status- und Stand-Anzeige, Leer- und Fehlerzustände
-- [ ] Vereinsdetailseite (z. B. Wochenübersicht eines Vereins) → offen
+- [x] Vereinsdetailseite `/verein/[id]` ✅ (30.12.2026): Steckbrief (Adresse, Telefon, Website), Anlagen mit Saison, System und Gastregeln, Tageskarte ohne Platzart-/Gastfilter und 14-Tage-Vorschau je Anlage (gestreamt, nur Quellen dieses Vereins vorgeladen); Vereinsnamen in Tagesansicht und Wochenübersicht verlinken dorthin
 - [x] Link-Einträge für Vereine ohne Online-System
 - [x] Redesign „Platztafel“ (Nutzerwunsch 30.12.2026), siehe unten
-- [ ] Playwright-E2E für die Hauptflows → offen (Idee: Edge des Systems nutzen, Fixture-Modus statt Live-Daten)
+- [x] Playwright-E2E für die Hauptflows ✅ (30.12.2026): `npm run e2e` baut und startet die App auf Port 3100 im **Demo-Modus** (`SPORTS_MONITOR_DEMO=1`: deterministische, erfundene Belegungen, Netzwerkzugriffe verboten, Banner „Demo-Modus“) und testet mit dem installierten Edge (`channel: "msedge"`, kein Browser-Download): Filter und Tageswechsel, Buchungslinks, Favoriten (inkl. Neuladen), Startpunkt per Stadtteil und per Browser-Standort mit Entfernungssortierung, Wochenübersicht (Streaming, Klick zur Tagesansicht), Vereinsseite inkl. 404, Status „Jetzt alle prüfen“. 9 Tests, ~9 s, mehrfach stabil.
 - **DoD:** 12 Vereine live + Info-Einträge, mobil gut bedienbar ✅ (30.12.2026: Canary 12/12 Quellen OK)
 - **Erkenntnisse aus der Umsetzung:**
   - Active-Court rendert pro Tag alle Plätze (`area`) als Spalten; Datum per `?type_id=1&page=1&date=YYYY-MM-DD` → ein Request pro Tag, Deep-Link mit Datum möglich. Zellklassen: `available` frei, `ordered`/`blocked` belegt, `unAvailable` vergangen. Belegte Zellen enthalten Kürzel der Buchenden (`.period-client-name`) → werden nie gelesen, in Fixtures durch „XX“ ersetzt.
@@ -308,34 +308,41 @@ sports-monitor/
 
 - [x] Start per Doppelklick: `Tennis-starten.cmd` (findet Node 26, baut nur bei Bedarf über `scripts/needs-build.mjs`, öffnet den Browser); `.env.example` vorhanden. Docker entfällt vorerst.
 - [x] `npm run check:providers` (Canary, manuell)
-- [ ] **Statusseite `/status`** (Vorschlag 5): pro Quelle letzter Abruf, Ergebnis (OK / Login / Format geändert / außerhalb Buchungszeitraum), Dauer. Datenbasis: Service-Cache und Logger, kein zusätzlicher Abruf beim Öffnen; Knopf „Jetzt prüfen“ ruft den Canary einmal auf. Link im Seitenfuß.
-- [ ] Optional: RUB-Hochschulsport
+- [x] **Statusseite `/status`** (Vorschlag 5, umgesetzt 30.12.2026): pro Quelle letzter Abruf, Ergebnis (OK / Login / Format geändert / außerhalb Buchungszeitraum), Dauer. Datenbasis: Service-Cache und Logger, kein zusätzlicher Abruf beim Öffnen; Knopf „Jetzt prüfen“ ruft den Canary einmal auf. Link im Seitenfuß.
+- [x] Optional: RUB-Hochschulsport geprüft (30.12.2026) → **jetzt nicht umsetzbar**: Im Wintersemester gibt es nur Tennis-Kurse (in Hallen anderer Vereine); die Einzelplatzbuchung `buchung.hochschulsport.ruhr-uni-bochum.de/angebote/aktueller_zeitraum/_Tennisplatz_Einzelterminbuchung.html` existiert nur im Sommer-Ferienprogramm (derzeit 404). Das System (Buchsys) zeigt Buchungszustände ohne Login (`bs_btn_buchen`/`bs_btn_warteliste`), Externe sind zugelassen → Adapter im Sommer erneut prüfen (siehe Phase 6).
 
 ### Phase 5 – Komfortfunktionen (beschlossen 30.12.2026)
 
 Reihenfolge nach Nutzen für den Alltag. Jede Funktion bekommt Unit- und Komponententests wie bisher (Coverage-Schwellen bleiben).
 
-- [ ] **5.1 Wochenübersicht für eine Wunschzeit** (Vorschlag 1)
+- [x] **5.1 Wochenübersicht für eine Wunschzeit** (Vorschlag 1, umgesetzt 30.12.2026)
   - Neue Ansicht `/woche?from=18&to=20&kind=…&guests=…&min=…`: Tabelle Tage (heute … +13) × Vereine; jedes Feld zeigt, ob im Zeitfenster etwas frei ist (Anzahl freier Stunden/Plätze), Klick führt zur Tagesansicht.
   - Domäne: reine Funktion `weekMatrix(days, query)` auf Basis der bestehenden `applyQuery`/`freeMinutes`.
   - Abruf: Service lädt Tage mit begrenzter Parallelität (Rate-Limit bleibt), Ergebnis wird schrittweise gestreamt (React Suspense pro Tag), damit die Seite sofort etwas zeigt. Erster Aufruf ~1–2 min, danach Cache. Fair-Use: nur auf Abruf, kein Vorab-Crawlen.
-  - DoD: 14 Tage × 12 Vereine sichtbar, laufender Abruf erkennbar, Fehler pro Feld statt Seitenfehler.
-- [ ] **5.2 Favoriten** (Vorschlag 3a)
+  - DoD: 14 Tage × 12 Vereine sichtbar, laufender Abruf erkennbar, Fehler pro Feld statt Seitenfehler. ✅
+  - Umsetzung: Zeilen = Tage (heute bis +14, je eigene Suspense-Grenze), Spalten = Vereine mit Live-Daten; Vereine ohne Daten im Zeitraum stehen verlinkt unter der Tabelle. BookAndPlay lädt per `prefetchDays` alle Tage in **einer** Sitzung (Folgetag statt Kalendersprung): kalt ~38 s für 15 Tage × 10 Vereine, danach ~1 s.
+- [x] **5.2 Favoriten** (Vorschlag 3a, umgesetzt 30.12.2026)
   - Stern am Verein; Favoriten stehen oben, optional Filter „nur Favoriten“. Speicherung in `localStorage` (nur im Browser, kein Server-Zustand); ohne Speicher funktioniert die Seite unverändert.
-- [ ] **5.3 Entfernung** (Vorschlag 3b)
+  - Umsetzung: statt `localStorage` ein Cookie `favoriten` (HttpOnly, SameSite=Lax, 1 Jahr) – genauso lokal (geht nur an den eigenen Server), aber der Server kann sofort sortieren/filtern: kein Flackern, gilt in Tagesansicht, Wochenübersicht (Stern im Spaltenkopf) und auf der Vereinsseite. Umschalten per Server-Aktion in einem normalen Formular (funktioniert auch ohne JavaScript), nur bekannte Vereins-IDs, ungültige Cookie-Inhalte werden verworfen. Filter „Nur Favoriten“ als URL-Parameter `fav=only`.
+- [x] **5.3 Entfernung** (Vorschlag 3b, umgesetzt 30.12.2026)
   - Koordinaten pro Verein im Register (`geo: {lat, lon}`, einmalig recherchiert, Schema-validiert).
   - Startpunkt einmalig im Browser setzen (Adresse → Koordinaten nur einmal per Geocoding oder manuell per Karte/PLZ-Liste; Speicherung lokal). Anzeige „ca. 4,2 km“ (Luftlinie), Sortierung „nach Entfernung“ zusätzlich zu „meiste freie Zeit“. Link „Route“ öffnet einen Kartendienst mit Ziel.
-- [ ] **5.4 Preis pro freiem Termin** (Vorschlag 2)
+  - Umsetzung: Alle 14 Vereine haben Adresse und `geo` (einmalig per OpenStreetMap-Nominatim aus den öffentlichen Vereinsadressen ermittelt; Adressen der 6 fehlenden Vereine von deren Websites). Startpunkt wahlweise einer von 28 Stadtteilen (`places` im Register) oder „Mein Standort“ über die Standortfreigabe des Browsers – auf ~100 m gerundet, nur im Cookie `startpunkt`, es wird **keine** eigene Adresse an Dritte geschickt. Sortierung „Nächste zuerst“ (`sort=distance`) in Tages- und Wochenansicht, Favoriten bleiben vorn. Routenlink übergibt nur das Ziel.
+- [x] **5.4 Preis pro freiem Termin** (Vorschlag 2, umgesetzt 30.12.2026)
   - Domänenmodell um optionale Preise erweitern (`FreeSlot.price?: {cents, label?}` bzw. Preiszonen pro Platz).
   - BookAndPlay: Preis steht im `title` der freien Zelle („frei: 21,00 €“). eBuSy: `priceZones` / `?prices-for=<id>` prüfen (teils ohne Login sichtbar). Active-Court: Preisliste nur als Seite → vorerst nicht.
   - UI: Preis im Balken-Tooltip und in den Chips; Sortierung „günstigster freier Platz“. Angabe ohne Gewähr, Gastpreis ≠ Mitgliederpreis klar kennzeichnen.
-- [ ] **5.5 Regenvorhersage für Freiplätze** (Vorschlag 6, ab Saisonbeginn April)
+  - Umsetzung: `DaySchedule.prices` (Cent je Zeitfenster und Platz) → `CourtAvailability.prices`; Anzeige als Stundenpreis („21 €/h“ bzw. „19–29 €/h“) unter dem Platznamen und im Tooltip jedes Balkens, Hinweis „laut Buchungssystem ohne Anmeldung, ohne Gewähr; Gastpreise können abweichen“. Sortierung „Günstigste zuerst“ (`sort=price`, nur Tagesansicht; Vereine ohne Preise am Ende). Quellen: **BookAndPlay** (Stiepel, Freigrafendamm, Friederika); 0,00 € wird verworfen, weil unklar ist, für wen er gilt. **eBuSy** zeigt ohne Login keine Preise (`priceZones` leer, Preisgruppen nur als Umschalter ohne Beträge) → nicht verfügbar. **Active-Court** weiterhin nicht.
+- [x] **5.5 Regenvorhersage für Freiplätze** (Vorschlag 6, umgesetzt 30.12.2026)
   - Stündliche Niederschlagswahrscheinlichkeit über Open-Meteo (kostenlos, ohne Schlüssel); übermittelt werden nur die Koordinaten der Anlage bzw. von Bochum, keine Nutzerdaten. Cache 1 h.
   - Anzeige als dezente Markierung über der Zeitleiste der Außenplätze (nur für die nächsten Tage, für die es Vorhersagen gibt). Ausfall des Wetterdienstes darf die Seite nicht stören.
+  - Umsetzung: eine Open-Meteo-Abfrage für die Stadtmitte (`center` im Register) deckt 16 Tage ab, Cache 1 h, eigener HTTP-Client mit 3 s Timeout ohne Wiederholung; Fehler → keine Anzeige (nur Fehlerart geloggt). Stunden mit ≥ 50 % Niederschlagswahrscheinlichkeit werden zu Bereichen zusammengefasst und als blaue Leiste „Regenrisiko“ über den Zeitleisten **nur der Freiplätze** gezeigt (Text mit Uhrzeit und Höchstwert für Screenreader/schmale Fenster), sonst „Kein Regen erwartet“. Tagesansicht und Vereinsseite; im Winter sichtbar am ganzjährigen Allwetterplatz (TC Freigrafendamm).
 
 ### Phase 6 – Ideen für später
 
 - **TC Bochum-Süd anbinden** (zurückgestellt am 30.12.2026, irgendwann später): Spike für tennis-club.net (SPA unter `app.tennis-club.net/?tvid=6918`; internes JSON-API im Browser-Netzwerkverkehr suchen). Nur umsetzen, wenn ohne Login und ohne Umgehung von Schutzmechanismen lesbar; sonst bleibt der Link-Eintrag.
+- **RUB-Hochschulsport (Buchsys) im Sommer prüfen**: sobald die Seite „Tennisplatz Einzelterminbuchung“ online ist, Struktur der Termine ansehen; ein Adapter würde nur „buchen“ vs. „ausgebucht“ je Termin auswerten.
+- **TG Friederika über Eversports?** (Fund 30.12.2026): Der Verein ist auf eversports.de gelistet („Book Online“). Prüfen, ob dort Freiplatz-Belegungen öffentlich lesbar sind; dann wäre ein Eversports-Adapter möglich.
 - Kartenansicht, weitere Städte (Essen, Dortmund, Herne → gleiche Plattformen, nur Konfiguration)
 - Weitere Sportarten (Padel, Badminton) über dieselbe Adapter-Architektur
 
