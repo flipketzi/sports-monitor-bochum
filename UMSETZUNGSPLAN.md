@@ -306,7 +306,7 @@ sports-monitor/
 
 ### Phase 4 – Lokaler Dauerbetrieb und Robustheit
 
-- [ ] Start-Skripte (`npm start`), optional `docker-compose.yml`, `.env.example`
+- [x] Start per Doppelklick: `Tennis-starten.cmd` (findet Node 26, baut nur bei Bedarf über `scripts/needs-build.mjs`, öffnet den Browser); `.env.example` vorhanden. Docker entfällt vorerst.
 - [ ] `npm run check:providers` (Canary, manuell oder per geplanter Aufgabe), Logging, Statusseite `/status` (welche Quelle funktioniert)
 - [ ] Optional: tennis-club.net-Spike (TC Bochum-Süd), RUB-Hochschulsport
 

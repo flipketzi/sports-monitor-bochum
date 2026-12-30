@@ -10,6 +10,13 @@ Architektur, Recherche und Fahrplan: [UMSETZUNGSPLAN.md](UMSETZUNGSPLAN.md).
 
 ## Starten
 
+**Im Alltag (Windows):** Doppelklick auf `Tennis-starten.cmd` im Projektordner. Die Datei
+findet Node 26 (nvm-windows) selbst, installiert und baut nur bei Bedarf, startet den Server
+und öffnet den Browser. Läuft die App schon, öffnet sie nur den Browser. Beenden: Fenster
+schließen.
+
+Manuell:
+
 ```bash
 npm install
 npm run build
