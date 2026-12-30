@@ -1,5 +1,5 @@
 import * as cheerio from "cheerio";
-import type { Court, DaySchedule, Occupancy, TimeRange } from "@/domain/model";
+import type { Court, DaySchedule, Occupancy, SlotPrice, TimeRange } from "@/domain/model";
 import { subtractRanges } from "@/domain/ranges";
 import { parseTime, type IsoDate } from "@/domain/time";
 import { UnexpectedFormatError } from "../errors";
@@ -25,11 +25,14 @@ export interface BookAndPlayPage {
   slotMinutes: number;
   /** Freie Zeitfenster je Platz-ID. */
   free: Map<string, TimeRange[]>;
+  /** Preise der freien Zeitfenster (ohne Anmeldung angezeigt); 0,00 € gilt als „unbekannt“. */
+  prices: SlotPrice[];
 }
 
 const DATE_PATTERN = /(?:Mo|Di|Mi|Do|Fr|Sa|So), (\d{2})\.(\d{2})\.(\d{4})/;
 const RANGE_PATTERN = /^(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})/;
 const FREE_PATTERN = /^(\d{1,2}:\d{2})-(\d{1,2}:\d{2}), frei\b/;
+const PRICE_PATTERN = /frei:\s*(\d{1,4}),(\d{2})\s*€/;
 const AJAX_UPDATER_PATTERN = /Ajax\.Updater\('[^']+',\s*'([^']+)'/;
 const UPDATE_LINK_PATTERN = /AUL\.update\('([^']+)',\s*\{\},\s*'([^']+)'\)/;
 
@@ -99,19 +102,28 @@ function parseMatrix($: cheerio.CheerioAPI, ignoreCourts: readonly string[]) {
   const columns = rows.eq(1).children("td");
   const courts: Court[] = [];
   const free = new Map<string, TimeRange[]>();
+  const prices: SlotPrice[] = [];
 
   headers.each((index, header) => {
     const name = ($(header).find(".resource-header").attr("title") ?? $(header).text()).trim();
     if (!name || ignoreCourts.includes(name)) return;
-    const ranges = columns
+    const ranges: TimeRange[] = [];
+    columns
       .eq(index)
       .find("[title]")
-      .map((_, cell) => matchRange(FREE_PATTERN, $(cell).attr("title") ?? ""))
-      .get();
+      .each((_, cell) => {
+        const title = $(cell).attr("title") ?? "";
+        const range = matchRange(FREE_PATTERN, title);
+        if (!range) return;
+        ranges.push(range);
+        const price = PRICE_PATTERN.exec(title);
+        const cents = price ? Number(price[1]) * 100 + Number(price[2]) : 0;
+        if (cents > 0) prices.push({ courtId: name, ...range, cents });
+      });
     courts.push({ id: name, name });
     free.set(name, ranges);
   });
-  return { courts, free };
+  return { courts, free, prices };
 }
 
 /**
@@ -122,7 +134,7 @@ function parseMatrix($: cheerio.CheerioAPI, ignoreCourts: readonly string[]) {
 export function parseDayPage(html: string, ignoreCourts: readonly string[] = []): BookAndPlayPage {
   const $ = cheerio.load(html);
   const date = parseDate($, html);
-  const { courts, free } = parseMatrix($, ignoreCourts);
+  const { courts, free, prices } = parseMatrix($, ignoreCourts);
   const hours = parseHours($);
   if (!hours && courts.length > 0) {
     throw new UnexpectedFormatError("BookAndPlay: Stundenraster nicht gefunden");
@@ -138,6 +150,7 @@ export function parseDayPage(html: string, ignoreCourts: readonly string[] = [])
     opening: hours?.opening ?? { start: 0, end: 0 },
     slotMinutes: hours?.slotMinutes ?? 60,
     free,
+    prices,
   };
 }
 
@@ -156,5 +169,6 @@ export function toSchedule(page: BookAndPlayPage): DaySchedule {
     opening: page.opening,
     slotMinutes: page.slotMinutes,
     occupancies,
+    ...(page.prices.length > 0 ? { prices: page.prices } : {}),
   };
 }

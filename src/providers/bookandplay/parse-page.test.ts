@@ -137,10 +137,31 @@ describe("toSchedule", () => {
       opening: { start: h(8), end: h(10) },
       slotMinutes: 60,
       free: new Map(),
+      prices: [],
     });
     expect(schedule.occupancies).toEqual([
       { courtId: "x", start: h(8), end: h(10), kind: "booking" },
     ]);
+    expect(schedule).not.toHaveProperty("prices");
+  });
+});
+
+describe("Preise", () => {
+  it("übernimmt die Preise freier Zellen in den Tagesplan (TC RW Stiepel)", () => {
+    const page = parseDayPage(fixture("bookandplay/stiepel-2.html"));
+    const counts = new Map<number, number>();
+    for (const price of page.prices) counts.set(price.cents, (counts.get(price.cents) ?? 0) + 1);
+    expect(Object.fromEntries(counts)).toEqual({ 1900: 4, 2100: 10, 2300: 4, 2900: 2 });
+    for (const price of page.prices) {
+      expect(page.free.get(price.courtId)).toContainEqual({ start: price.start, end: price.end });
+    }
+    expect(toSchedule(page).prices).toEqual(page.prices);
+  });
+
+  it("verwirft 0,00 € (unklar, für wen der Preis gilt)", () => {
+    const page = parseDayPage(fixture("bookandplay/friederika-0.html"), ["Bouleplatz"]);
+    expect(page.prices.length).toBeGreaterThan(0);
+    expect(page.prices.every((price) => price.cents === 1000)).toBe(true);
   });
 });
 

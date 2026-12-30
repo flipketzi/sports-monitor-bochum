@@ -25,6 +25,15 @@ export interface Occupancy extends TimeRange {
   kind: OccupancyKind;
 }
 
+/** Preis eines buchbaren Zeitfensters (in Cent), wie ihn das Buchungssystem ohne Anmeldung zeigt. */
+export interface PricedRange extends TimeRange {
+  cents: number;
+}
+
+export interface SlotPrice extends PricedRange {
+  courtId: string;
+}
+
 /**
  * Normalisierter Tagesplan einer Facility – das, was jeder Provider-Adapter liefert.
  * Freie Zeiten werden daraus in der Domäne berechnet (siehe `slots.ts`).
@@ -37,10 +46,14 @@ export interface DaySchedule {
   /** Rasterweite des Buchungssystems in Minuten (z. B. 30 oder 60). */
   slotMinutes: number;
   occupancies: Occupancy[];
+  /** Optionale Preise je Zeitfenster und Platz (nicht jeder Anbieter zeigt sie öffentlich). */
+  prices?: SlotPrice[];
 }
 
 export interface CourtAvailability {
   court: Court;
   /** Zusammenhängende freie Zeitfenster, aufsteigend sortiert. */
   free: TimeRange[];
+  /** Preise der freien Zeitfenster dieses Platzes, falls bekannt. */
+  prices?: PricedRange[];
 }

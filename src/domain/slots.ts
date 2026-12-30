@@ -34,6 +34,9 @@ export function computeFreeTimes(
     const free = clipRanges(subtractRanges(opening, occupied), window).filter(
       (range) => range.end - range.start >= slotMinutes,
     );
-    return { court, free };
+    const prices = (schedule.prices ?? [])
+      .filter((price) => price.courtId === court.id)
+      .map(({ start, end, cents }) => ({ start, end, cents }));
+    return prices.length > 0 ? { court, free, prices } : { court, free };
   });
 }

@@ -18,6 +18,19 @@ describe("ceilToGrid", () => {
 });
 
 describe("computeFreeTimes", () => {
+  it("hängt die Preise je Platz an, falls bekannt", () => {
+    const schedule = buildSchedule({
+      courts: [
+        { id: "1", name: "Platz 1" },
+        { id: "2", name: "Platz 2" },
+      ],
+      prices: [{ courtId: "1", start: 1080, end: 1140, cents: 2100 }],
+    });
+    const [first, second] = computeFreeTimes(schedule);
+    expect(first?.prices).toEqual([{ start: 1080, end: 1140, cents: 2100 }]);
+    expect(second).not.toHaveProperty("prices");
+  });
+
   it("zieht Belegungen pro Platz ab", () => {
     const schedule = buildSchedule({
       courts: [
