@@ -27,6 +27,8 @@ export interface ProviderAdapter<P extends ProviderId = ProviderId> {
   fetchDay(source: SourceOf<P>, date: IsoDate, ctx: FetchContext): Promise<DaySchedule>;
   /** Deep-Link ins Buchungssystem, möglichst mit vorausgewähltem Datum. */
   bookingUrl(source: SourceOf<P>, date: IsoDate): string;
+  /** Öffnet `bookingUrl` den gewünschten Tag? Sonst muss man ihn dort selbst wählen. */
+  bookingUrlHasDate: boolean;
 }
 
 export type AdapterMap = { [P in ProviderId]?: ProviderAdapter<P> };

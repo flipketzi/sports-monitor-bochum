@@ -1,6 +1,6 @@
 # Umsetzungsplan: Sports Monitor – Tennisplatz-Verfügbarkeit Bochum
 
-> Stand: 30.12.2026 · Status: **Phase 2 abgeschlossen** (eBuSy + BookAndPlay live, 10 Vereine) · Nächster Schritt: Phase 3 (Active-Court)
+> Stand: 30.12.2026 · Status: **Phase 3 weitgehend abgeschlossen** (eBuSy, BookAndPlay, Active-Court live: 12 Vereine; Redesign „Platztafel“) · Offen: Vereinsdetailseite, E2E-Tests
 
 ## 1. Ziel und Scope
 
@@ -56,7 +56,7 @@ Quellen: Stadt Bochum (Tennishallen/-freianlagen mit Betreiber), WTV nuLiga-Vere
 | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------- |
 | **eBuSy**                                             | Modul-URL mit `?selectedDate=MM/DD/YYYY` + Header `X-Requested-With: XMLHttpRequest` / `Accept: application/json` liefert **JSON**: `reservations[]` mit `court`, `date`, `fromTime`, `toTime`, `blocking`, `text`. Plätze (IDs/Namen), `dayBegin`/`dayEnd` und Raster (`minorClock`) stehen im HTML der Modulseite (`data-court`, `ebusy.lite.courtIds`). Kein Login nötig. | niedrig                                                         | **`Disallow: /`** (nur Startseite/Ressourcen erlaubt) | technisch ideal, rechtlich/organisatorisch klären |
 | **BookAndPlay**                                       | Serverseitig gerendertes HTML, Slots als `title="12:00-13:00, frei: 21,00 €"` bzw. `"…, belegt"`. Freie Slots **und Preise** sind direkt ablesbar. WebObjects-Session (`wosid`) per Cookie.                                                                                                                                                                                  | mittel (HTML-Parsing, Datumsnavigation per Session-Link klären) | nur `?wosid=` gesperrt                                | gut                                               |
-| **Active-Court** (forumedia)                          | HTML-Raster: `reservations.php?action=showReservations&type_id=1&sport_id=1&area_id=N&date=YYYY-MM-DD`, Status „frei“/„belegt“.                                                                                                                                                                                                                                              | mittel                                                          | **`Disallow: /reservations.php*`**                    | technisch gut, Erlaubnis einholen                 |
+| **Active-Court** (forumedia)                          | HTML-Raster: `reservations.php?action=showReservations&type_id=1&sport_id=1&area_id=N&date=YYYY-MM-DD`, Status „frei“/„belegt“.                                                                                                                                                                                                                                              | mittel                                                          | **`Disallow: /reservations.php*`**                    | angebunden (Phase 3), privater Betrieb (ADR-07)   |
 | **tennis-club.net**                                   | JavaScript-SPA, internes API vermutlich JSON                                                                                                                                                                                                                                                                                                                                 | Spike nötig                                                     | offen                                                 | Phase 4, optional                                 |
 | **Playtomic** (nicht in Bochum genutzt, nur Referenz) | Inoffizielle API (`api.playtomic.io`) gibt es nicht mehr; Web-Endpunkte werden per CloudFront blockiert. Offizielle Third-Party-API nur mit Zugangsdaten des Vereins.                                                                                                                                                                                                        | –                                                               | `/api` gesperrt                                       | nur per Vereinskooperation                        |
 | **Eversports**                                        | Bot-Schutz (403). Bochumer Einträge sind wohl nur Verzeichnis-Einträge.                                                                                                                                                                                                                                                                                                      | –                                                               | –                                                     | nicht verfolgen                                   |
@@ -210,22 +210,24 @@ interface FacilityDay {
 - **Halle und Freiplätze gleichwertig:** Beide werden immer angezeigt, mit Umschalter „Alle / Halle / Draußen“ (Standard: Alle). Freiplätze haben Saisonzeiten (meist ca. April bis Oktober). Außerhalb der Saison zeigt die App „Freiplatzsaison noch nicht begonnen“ statt einer leeren Liste.
 - **Nutzer ist Nichtmitglied:** Der Filter „Für Gäste buchbar“ ist **standardmäßig aktiv**. Jeder Eintrag zeigt die Gastregel (z. B. „Gast: 20 €/h, eBuSy-Registrierung nötig“ oder „nur mit Mitglied“). Plätze, die nur Mitglieder buchen dürfen, werden ausgeblendet bzw. bei deaktiviertem Filter klar markiert.
 
-## 4. Projektstruktur (Stand Phase 2)
+## 4. Projektstruktur (Stand Phase 3)
 
 ```
 sports-monitor/
-├─ data/clubs/bochum.json            # Vereinsregister inkl. Gastregeln & Saisons (ADR-04)
+├─ data/clubs/bochum.json            # Vereinsregister inkl. Gastregeln, Saisons, Logos (ADR-04)
+├─ public/logos/                     # Vereinslogos (von den Vereinsseiten, nur für lokalen Betrieb)
 ├─ src/
 │  ├─ app/                           # Next.js App Router: page.tsx, api/availability/route.ts
-│  ├─ components/                    # React-Komponenten + format.ts (Anzeigetexte)
+│  ├─ components/                    # React-Komponenten, format.ts (Texte), timeline.ts (Achsen-Geometrie), art.tsx (SVG)
 │  ├─ config/                        # Zod-Schemas, Register-Loader, Saisonlogik
 │  ├─ domain/                        # reine Logik: Zeit, Intervalle, freie Zeiten, Query, Filter
 │  ├─ providers/                     # Adapter-Schnittstelle, Registry, Fehler
 │  │  ├─ ebusy/                      # source-Schema, URLs, Layout-/Belegungs-Parser, Adapter
-│  │  └─ bookandplay/                # source-Schema, URLs, Tages-/Kalender-Parser, Sitzungs-Adapter
+│  │  ├─ bookandplay/                # source-Schema, URLs, Tages-/Kalender-Parser, Sitzungs-Adapter
+│  │  └─ activecourt/                # source-Schema, URL, Tages-Parser, Adapter (1 Request/Tag)
 │  ├─ server/                        # Service, Cache, HTTP-Client (+ CookieJar), Rate-Limiter, Composition Root
 │  └─ testing/                       # Test-Builder + FakeHttpClient (nicht in Coverage)
-├─ tests/fixtures/{ebusy,bookandplay}/ # echte, anonymisierte Antworten der Plattformen
+├─ tests/fixtures/{ebusy,bookandplay,activecourt}/ # echte, anonymisierte Antworten der Plattformen
 ├─ scripts/check-providers.ts        # Canary: npm run check:providers
 └─ UMSETZUNGSPLAN.md, README.md
 ```
@@ -283,11 +285,24 @@ sports-monitor/
 
 ### Phase 3 – Active-Court + UI-Ausbau
 
-- [ ] Active-Court-Adapter (`area_id` = Platzgruppen)
-- [ ] Filter (Zeitfenster, Halle/außen, Belag, Gäste), Vereinsdetailseite, Status- und Stand-Anzeige, Leer- und Fehlerzustände
-- [ ] Link-Einträge für Vereine ohne Online-System (Wattenscheid, Gerthe, …)
-- [ ] Playwright-E2E für die Hauptflows
-- **DoD:** 12 Vereine live + Info-Einträge, mobil gut bedienbar
+- [x] Active-Court-Adapter (Tagesansicht aller Plätze eines `type_id`, Datum per URL-Parameter)
+- [x] Filter (Zeitfenster, Halle/außen, Gäste, Mindestdauer), Status- und Stand-Anzeige, Leer- und Fehlerzustände
+- [ ] Vereinsdetailseite (z. B. Wochenübersicht eines Vereins) → offen
+- [x] Link-Einträge für Vereine ohne Online-System
+- [x] Redesign „Platztafel“ (Nutzerwunsch 30.12.2026), siehe unten
+- [ ] Playwright-E2E für die Hauptflows → offen (Idee: Edge des Systems nutzen, Fixture-Modus statt Live-Daten)
+- **DoD:** 12 Vereine live + Info-Einträge, mobil gut bedienbar ✅ (30.12.2026: Canary 12/12 Quellen OK)
+- **Erkenntnisse aus der Umsetzung:**
+  - Active-Court rendert pro Tag alle Plätze (`area`) als Spalten; Datum per `?type_id=1&page=1&date=YYYY-MM-DD` → ein Request pro Tag, Deep-Link mit Datum möglich. Zellklassen: `available` frei, `ordered`/`blocked` belegt, `unAvailable` vergangen. Belegte Zellen enthalten Kürzel der Buchenden (`.period-client-name`) → werden nie gelesen, in Fixtures durch „XX“ ersetzt.
+  - Außerhalb des Buchungszeitraums kommt eine Fehlerseite („außerhalb des verfügbaren Buchungszeitraums“) → eigener Fehlercode `out-of-range`. Das Fenster reicht bei beiden Anlagen über die 14 Tage der App hinaus.
+  - Die Seite nennt das angezeigte Datum in einem Formularfeld → wird gegen das angefragte Datum geprüft.
+  - **Offen:** Im Winter gibt es nur `type_id=1` (Halle). Ob die Freiplätze (GW 9, Harpen 8) im Sommer als eigener Typ erscheinen, ab April prüfen und dann Facilities ergänzen.
+  - Adapter geben jetzt an, ob ihr Buchungslink den Tag vorauswählt (`bookingUrlHasDate`); bei BookAndPlay zeigt die UI „Tag dort selbst wählen“.
+- **Redesign „Platztafel“:**
+  - Volle Browserbreite: Jeder Verein ist eine Zeile (links Logo, Name, Adresse; rechts pro Platz eine Zeitleiste über den gewählten Zeitraum). Alle Zeitleisten sind gleich ausgerichtet → senkrecht vergleichbar. Auf schmalen Bildschirmen werden die Balken zu Zeit-Chips.
+  - Farben: Platzgrün (`#0f3d2a`) für Kopfbereich und Auswahl, Tennisball-Gelb (`#d4f03c`) ausschließlich für „frei“ und die Hauptaktion. Schrift: Archivo (variable Breitenachse; schmal für Überschriften und Zeiten). Hell/Dunkel über Tokens in `globals.css`.
+  - Bilder: eigene SVG-Illustrationen (Platz in Draufsicht, Ball, Symbole Halle/draußen) und Vereinslogos (13 von 14; ohne Logo: Monogramm). Logos liegen unter `public/logos/`, Pfad im Register (`logo`), ein Test prüft, dass alle Dateien existieren.
+  - Freie Balken sind direkt Buchungslinks. Ein einziger Bewegungsmoment (Ball springt beim Laden), respektiert `prefers-reduced-motion`.
 
 ### Phase 4 – Lokaler Dauerbetrieb und Robustheit
 
@@ -326,3 +341,4 @@ Keine offenen Fragen.
 - 30.12.2026 – Produktentscheidungen: lokaler, privater Betrieb (keine Zustimmungen, kein VPS), Halle + Freiplätze, Fokus auf Gastbuchbarkeit
 - 30.12.2026 – Phase 1 umgesetzt: Projektgerüst, Domäne, Vereinsregister mit Gastregeln, eBuSy-Adapter, Service mit Cache, UI, API, 220+ Tests (100 % Zeilenabdeckung). ADR-02/09 präzisiert (Intl statt date-fns, Logger-Schnittstelle statt pino).
 - 30.12.2026 – Phase 2 umgesetzt: BookAndPlay-Adapter (Sitzung mit Cookies, Reiterwahl, Folgetag/Kalendersprung) für 5 Vereine, Allwetterplatz Freigrafendamm ergänzt, Canary überspringt Facilities außerhalb der Saison. 270+ Tests (100 % Zeilenabdeckung).
+- 30.12.2026 – Phase 3 (Teil): Active-Court-Adapter für TC Grün-Weiß und TC BW Harpen, Hinweis bei Buchungslinks ohne Datum, Redesign „Platztafel“ mit Vereinslogos. 310 Tests.

@@ -2,6 +2,7 @@ import type { Club } from "@/config/schema";
 import type { FacilitySource, ProviderId } from "@/config/sources";
 import type { DaySchedule } from "@/domain/model";
 import type { IsoDate } from "@/domain/time";
+import { activeCourtAdapter } from "./activecourt/adapter";
 import { bookAndPlayAdapter } from "./bookandplay/adapter";
 import { ebusyAdapter } from "./ebusy/adapter";
 import type { AdapterMap, FetchContext, ProviderAdapter } from "./types";
@@ -13,6 +14,7 @@ import type { AdapterMap, FetchContext, ProviderAdapter } from "./types";
 export const defaultAdapters: AdapterMap = {
   ebusy: ebusyAdapter,
   bookandplay: bookAndPlayAdapter,
+  activecourt: activeCourtAdapter,
 };
 
 /** Ein an eine konkrete Quelle gebundener Adapter. */
@@ -20,6 +22,7 @@ export interface BoundAdapter {
   provider: ProviderId;
   fetchDay(date: IsoDate, ctx: FetchContext): Promise<DaySchedule>;
   bookingUrl(date: IsoDate): string;
+  bookingUrlHasDate: boolean;
 }
 
 export function bindAdapter(
@@ -33,6 +36,7 @@ export function bindAdapter(
     provider: source.provider,
     fetchDay: (date, ctx) => adapter.fetchDay(source as never, date, ctx),
     bookingUrl: (date) => adapter.bookingUrl(source as never, date),
+    bookingUrlHasDate: adapter.bookingUrlHasDate,
   };
 }
 

@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { clubSchema } from "./schema";
 import { buildClub, buildFacility, buildRegistry } from "@/testing/builders";
 import { loadRegistry, parseRegistry } from "./registry";
 import { isInSeason } from "./season";
@@ -34,12 +37,20 @@ describe("Vereinsregister data/clubs/bochum.json", () => {
     expect(outdoorWithoutSeason).toEqual([]);
   });
 
+  it("verweist nur auf vorhandene Logo-Dateien", () => {
+    const missing = loadRegistry()
+      .clubs.flatMap((club) => (club.logo ? [club.logo] : []))
+      .filter((logo) => !existsSync(join(process.cwd(), "public", logo)));
+    expect(missing).toEqual([]);
+  });
+
   it("nutzt für Live-Quellen nur angebundene Anbieter", () => {
     const providers = new Set(
       loadRegistry().clubs.flatMap((club) => club.facilities.map((f) => f.source.provider)),
     );
     expect(providers).toContain("ebusy");
     expect(providers).toContain("bookandplay");
+    expect(providers).toContain("activecourt");
   });
 });
 
@@ -65,6 +76,17 @@ describe("parseRegistry", () => {
   });
 });
 
+describe("clubSchema", () => {
+  it.each([
+    ["/logos/tc-rechen.png", true],
+    ["/logos/tc-suedpark.svg", true],
+    ["https://evil.example/logo.png", false],
+    ["/logos/../secret.png", false],
+  ])("Logo %s gültig: %s", (logo, valid) => {
+    expect(clubSchema.safeParse({ ...buildClub(), logo }).success).toBe(valid);
+  });
+});
+
 describe("facilitySchema", () => {
   const parse = (overrides: object) =>
     facilitySchema.safeParse({ ...buildFacility(), ...overrides });
@@ -74,12 +96,17 @@ describe("facilitySchema", () => {
     [{ provider: "ebusy", host: "evil.example.com", path: "/court-module/1" }, false],
     [{ provider: "ebusy", host: "tc.ebusy.de", path: "court-module" }, false],
     [{ provider: "ebusy", host: "tc.ebusy.de", path: "/x", extra: 1 }, false],
-    [{ provider: "activecourt", url: "https://www.tennishalle.de/x" }, true],
+    [{ provider: "tennisclubnet", url: "https://www.tc.de/Platzbuchung" }, true],
+    [{ provider: "activecourt", origin: "https://tennishalle-harpen.de" }, true],
+    [{ provider: "activecourt", origin: "https://tennishalle-harpen.de", typeId: 2 }, true],
+    [{ provider: "activecourt", origin: "https://tennishalle-harpen.de/reservations.php" }, false],
+    [{ provider: "activecourt", origin: "http://tennishalle-harpen.de" }, false],
+    [{ provider: "activecourt", origin: "https://tennishalle-harpen.de", typeId: 0 }, false],
     [{ provider: "bookandplay", clubId: "WTV-3163", tab: "Tennishalle" }, true],
     [{ provider: "bookandplay", clubId: "WTV-3163", ignoreCourts: ["Bouleplatz"] }, true],
     [{ provider: "bookandplay", clubId: "3163" }, false],
     [{ provider: "bookandplay", clubId: "WTV-3163", tab: "" }, false],
-    [{ provider: "activecourt", url: "keine-url" }, false],
+    [{ provider: "tennisclubnet", url: "keine-url" }, false],
     [{ provider: "manual" }, true],
     [{ provider: "manual", contact: "Tel. 0234 123" }, true],
     [{ provider: "unbekannt", url: "https://x.de" }, false],

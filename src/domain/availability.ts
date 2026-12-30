@@ -23,6 +23,8 @@ export interface FacilityAvailability {
   status: FacilityStatus;
   /** Deep-Link ins Buchungssystem (möglichst mit vorausgewähltem Datum), sonst Website. */
   bookingUrl?: string;
+  /** `true`, wenn `bookingUrl` direkt den gewählten Tag öffnet. */
+  bookingUrlHasDate: boolean;
   courts: CourtAvailability[];
   /** Rasterweite des Buchungssystems, falls bekannt. */
   slotMinutes?: number;

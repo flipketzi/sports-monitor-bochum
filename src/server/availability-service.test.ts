@@ -14,6 +14,7 @@ function fakeEbusy(fetchDay: ProviderAdapter<"ebusy">["fetchDay"] = async () => 
     provider: "ebusy",
     fetchDay: vi.fn(fetchDay),
     bookingUrl: (source, date) => `https://${source.host}${source.path}?d=${date}`,
+    bookingUrlHasDate: true,
   };
   return adapter;
 }
@@ -56,6 +57,7 @@ describe("AvailabilityService", () => {
       },
       status: "ok",
       bookingUrl: "https://test-club.ebusy.de/court-module/1?d=2027-01-08",
+      bookingUrlHasDate: true,
       courts: [{ court: { id: "1", name: "Platz 1" }, free: [{ start: 480, end: 1320 }] }],
       slotMinutes: 60,
       fetchedAt: NOW.toISOString(),
@@ -86,13 +88,17 @@ describe("AvailabilityService", () => {
     const club = buildClub({
       website: "https://verein.de",
       facilities: [
-        buildFacility({ id: "a", source: { provider: "activecourt", url: "https://bp.de/x" } }),
+        buildFacility({ id: "a", source: { provider: "tennisclubnet", url: "https://bp.de/x" } }),
         buildFacility({ id: "b", source: { provider: "manual" } }),
       ],
     });
     const { service } = createService([club]);
     const [a, b] = (await service.getDay("2027-01-08")).clubs[0]!.facilities;
-    expect(a).toMatchObject({ status: "unsupported", bookingUrl: "https://bp.de/x" });
+    expect(a).toMatchObject({
+      status: "unsupported",
+      bookingUrl: "https://bp.de/x",
+      bookingUrlHasDate: false,
+    });
     expect(b).toMatchObject({ status: "unsupported", bookingUrl: "https://verein.de" });
   });
 

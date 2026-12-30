@@ -1,4 +1,4 @@
-export type ProviderErrorCode = "login-required" | "unexpected-format";
+export type ProviderErrorCode = "login-required" | "unexpected-format" | "out-of-range";
 
 /** Fachlicher Fehler eines Provider-Adapters. */
 export class ProviderError extends Error {

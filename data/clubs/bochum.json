@@ -8,6 +8,7 @@
       "district": "Ostfeldmark",
       "address": "Ostfeldmark 11, 44793 Bochum",
       "website": "https://tg49.de",
+      "logo": "/logos/tg-bochum-49.png",
       "facilities": [
         {
           "id": "halle",
@@ -52,6 +53,7 @@
       "name": "TC Südpark",
       "district": "Wiemelhausen",
       "website": "https://www.tc-suedpark.de",
+      "logo": "/logos/tc-suedpark.svg",
       "facilities": [
         {
           "id": "halle",
@@ -94,6 +96,7 @@
       "name": "TC Weitmar 09",
       "district": "Weitmar",
       "website": "https://tennis-bochum-tcweitmar09.de",
+      "logo": "/logos/tc-weitmar-09.png",
       "facilities": [
         {
           "id": "halle",
@@ -138,6 +141,7 @@
       "district": "Langendreer",
       "address": "Am Leithenhaus 14, 44892 Bochum",
       "website": "https://www.svlangendreer04.de",
+      "logo": "/logos/sv-langendreer-04.png",
       "facilities": [
         {
           "id": "halle",
@@ -180,6 +184,7 @@
       "district": "Werne",
       "address": "Werner Hellweg 566, 44894 Bochum",
       "website": "https://www.tc-rw-bochum-werne.de",
+      "logo": "/logos/tc-rw-werne.png",
       "facilities": [
         {
           "id": "halle",
@@ -203,6 +208,7 @@
       "name": "TC Freigrafendamm",
       "district": "Altenbochum",
       "website": "https://tcf-bochum.de",
+      "logo": "/logos/tc-freigrafendamm.png",
       "facilities": [
         {
           "id": "halle",
@@ -259,6 +265,7 @@
       "name": "TC Rechen im Wiesental",
       "district": "Innenstadt",
       "website": "https://www.tc-rechen.de",
+      "logo": "/logos/tc-rechen.png",
       "facilities": [
         {
           "id": "halle",
@@ -328,6 +335,7 @@
       "district": "Stiepel",
       "address": "Kemnader Str. 145, 44797 Bochum",
       "website": "https://www.tcrwstiepel.de",
+      "logo": "/logos/tc-rw-stiepel.png",
       "facilities": [
         {
           "id": "halle",
@@ -371,6 +379,7 @@
       "district": "Grumme",
       "address": "Quellenweg 3, 44791 Bochum",
       "website": "https://www.vflbochum-tennis.de",
+      "logo": "/logos/thc-vfl-bochum.png",
       "facilities": [
         {
           "id": "halle",
@@ -394,6 +403,7 @@
       "name": "TC Grün-Weiß Bochum 1973",
       "district": "Ostfeldmark",
       "website": "https://www.gwbo.de",
+      "logo": "/logos/tc-gw-bochum.png",
       "facilities": [
         {
           "id": "halle",
@@ -406,7 +416,8 @@
           },
           "source": {
             "provider": "activecourt",
-            "url": "https://tennishalle-bochum.de/reservations.php?type_id=1&page=1"
+            "origin": "https://tennishalle-bochum.de",
+            "typeId": 1
           }
         }
       ]
@@ -417,6 +428,7 @@
       "district": "Harpen",
       "address": "Gerther Str. 225, 44805 Bochum",
       "website": "https://tcbwharpen.de",
+      "logo": "/logos/tc-bw-harpen.png",
       "facilities": [
         {
           "id": "halle",
@@ -429,7 +441,8 @@
           },
           "source": {
             "provider": "activecourt",
-            "url": "https://tennishalle-harpen.de/reservations.php?type_id=1&page=1"
+            "origin": "https://tennishalle-harpen.de",
+            "typeId": 1
           }
         }
       ]
@@ -440,6 +453,7 @@
       "district": "Linden",
       "address": "Halfmannswiese 70, 44879 Bochum",
       "website": "https://www.tc-bochum-sued.de",
+      "logo": "/logos/tc-bochum-sued.png",
       "facilities": [
         {
           "id": "halle",
@@ -463,6 +477,7 @@
       "district": "Wattenscheid",
       "address": "Berliner Str. 11, 44866 Bochum",
       "website": "http://tcrwwat.de",
+      "logo": "/logos/tc-rw-wattenscheid.png",
       "facilities": [
         {
           "id": "halle",

@@ -11,7 +11,7 @@ import { dateOptions, formatDuration, KIND_LABELS } from "./format";
 const HOURS = Array.from({ length: 19 }, (_, index) => index + 6); // 6 … 24
 
 const selectClass =
-  "w-full min-w-0 rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink focus:outline-2 focus:outline-accent";
+  "w-full min-w-0 rounded-lg border border-line bg-surface px-3 py-2 text-sm font-medium text-ink focus:outline-2 focus:outline-accent";
 
 interface FilterBarProps {
   query: AvailabilityQuery;
@@ -28,9 +28,9 @@ export function FilterBar({ query, today }: FilterBarProps) {
       method="get"
       action="/"
       aria-label="Filter"
-      className="grid grid-cols-2 gap-3 rounded-2xl border border-line bg-surface-raised p-4 sm:grid-cols-12"
+      className="grid grid-cols-2 items-end gap-3 rounded-xl border border-line bg-surface-raised p-4 text-ink shadow-[0_12px_32px_-12px_rgb(0_0_0/0.45)] sm:grid-cols-12 xl:grid-cols-[repeat(5,minmax(0,1fr))_auto_auto]"
     >
-      <label className="col-span-2 flex min-w-0 flex-col gap-1 text-xs font-medium text-ink-muted sm:col-span-3">
+      <label className="col-span-2 flex min-w-0 flex-col gap-1 text-xs font-medium text-ink-muted sm:col-span-3 xl:col-span-1">
         Tag
         <select name="date" defaultValue={query.date} className={selectClass}>
           {dateOptions(today, MAX_DAYS_AHEAD).map((option) => (
@@ -41,7 +41,7 @@ export function FilterBar({ query, today }: FilterBarProps) {
         </select>
       </label>
 
-      <label className="flex min-w-0 flex-col gap-1 text-xs font-medium text-ink-muted sm:col-span-2">
+      <label className="flex min-w-0 flex-col gap-1 text-xs font-medium text-ink-muted sm:col-span-2 xl:col-span-1">
         Von
         <select name="from" defaultValue={query.fromHour} className={selectClass}>
           {HOURS.slice(0, -1).map((hour) => (
@@ -50,7 +50,7 @@ export function FilterBar({ query, today }: FilterBarProps) {
         </select>
       </label>
 
-      <label className="flex min-w-0 flex-col gap-1 text-xs font-medium text-ink-muted sm:col-span-2">
+      <label className="flex min-w-0 flex-col gap-1 text-xs font-medium text-ink-muted sm:col-span-2 xl:col-span-1">
         Bis
         <select name="to" defaultValue={query.toHour} className={selectClass}>
           {HOURS.slice(1).map((hour) => (
@@ -59,7 +59,7 @@ export function FilterBar({ query, today }: FilterBarProps) {
         </select>
       </label>
 
-      <label className="flex min-w-0 flex-col gap-1 text-xs font-medium text-ink-muted sm:col-span-2">
+      <label className="flex min-w-0 flex-col gap-1 text-xs font-medium text-ink-muted sm:col-span-2 xl:col-span-1">
         Mindestens
         <select name="min" defaultValue={query.minDuration} className={selectClass}>
           {MIN_DURATIONS.map((minutes) => (
@@ -70,7 +70,7 @@ export function FilterBar({ query, today }: FilterBarProps) {
         </select>
       </label>
 
-      <label className="flex min-w-0 flex-col gap-1 text-xs font-medium text-ink-muted sm:col-span-3">
+      <label className="flex min-w-0 flex-col gap-1 text-xs font-medium text-ink-muted sm:col-span-3 xl:col-span-1">
         Buchbar für
         <select name="guests" defaultValue={query.guests} className={selectClass}>
           {GUEST_FILTERS.map((value) => (
@@ -81,12 +81,12 @@ export function FilterBar({ query, today }: FilterBarProps) {
         </select>
       </label>
 
-      <fieldset className="col-span-2 flex flex-wrap items-center gap-2 sm:col-span-8">
+      <fieldset className="col-span-2 flex flex-wrap items-center gap-2 sm:col-span-8 xl:col-span-1">
         <legend className="sr-only">Platzart</legend>
         {KIND_FILTERS.map((kind) => (
           <label
             key={kind}
-            className="cursor-pointer rounded-full border border-line px-4 py-1.5 text-sm text-ink has-checked:border-accent has-checked:bg-accent has-checked:text-on-accent"
+            className="cursor-pointer rounded-full border border-line px-4 py-2 text-sm font-medium text-ink has-checked:border-selected has-checked:bg-selected has-checked:text-court-line has-focus-visible:outline-2 has-focus-visible:outline-accent"
           >
             <input
               type="radio"
@@ -102,7 +102,7 @@ export function FilterBar({ query, today }: FilterBarProps) {
 
       <button
         type="submit"
-        className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:bg-accent-strong col-span-2 sm:col-span-4"
+        className="col-span-2 rounded-lg bg-ball px-6 py-2.5 text-sm font-bold text-on-ball hover:bg-ball-strong focus-visible:outline-2 focus-visible:outline-court sm:col-span-4 xl:col-span-1"
       >
         Anzeigen
       </button>

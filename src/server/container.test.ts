@@ -69,7 +69,7 @@ describe("checkProviders", () => {
 
     const results = await checkProviders(
       registry,
-      { ebusy: { provider: "ebusy", fetchDay, bookingUrl: () => "" } },
+      { ebusy: { provider: "ebusy", fetchDay, bookingUrl: () => "", bookingUrlHasDate: true } },
       ctx,
       "2027-01-07",
     );

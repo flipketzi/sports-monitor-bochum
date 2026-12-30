@@ -61,6 +61,7 @@ export function buildFacilityAvailability(
     },
     status: "ok",
     bookingUrl: "https://test-club.ebusy.de/court-module/1",
+    bookingUrlHasDate: true,
     courts: [{ court: { id: "1", name: "Platz 1" }, free: [{ start: 8 * 60, end: 22 * 60 }] }],
     slotMinutes: 60,
     fetchedAt: "2027-01-07T09:00:00.000Z",

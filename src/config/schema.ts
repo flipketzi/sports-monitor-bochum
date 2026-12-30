@@ -45,6 +45,11 @@ export const clubSchema = z.strictObject({
   district: z.string().min(1),
   address: z.string().min(1).optional(),
   website: z.url().optional(),
+  /** Vereinslogo unter `public/logos/`, z. B. `/logos/tc-rechen.png`. */
+  logo: z
+    .string()
+    .regex(/^\/logos\/[a-z0-9-]+\.(png|svg|webp|jpg)$/, "logo muss unter /logos/ liegen")
+    .optional(),
   phone: z.string().min(1).optional(),
   notes: z.string().optional(),
   facilities: z.array(facilitySchema).min(1),

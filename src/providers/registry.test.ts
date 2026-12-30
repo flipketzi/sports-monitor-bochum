@@ -16,7 +16,12 @@ describe("bindAdapter", () => {
   it("bindet eine Quelle an den passenden Adapter", async () => {
     const fetchDay = vi.fn().mockResolvedValue(buildSchedule());
     const adapters: AdapterMap = {
-      ebusy: { provider: "ebusy", fetchDay, bookingUrl: (s, d) => `https://${s.host}/${d}` },
+      ebusy: {
+        provider: "ebusy",
+        fetchDay,
+        bookingUrl: (s, d) => `https://${s.host}/${d}`,
+        bookingUrlHasDate: true,
+      },
     };
     const bound = bindAdapter(adapters, ebusySource)!;
     const ctx = { http: new FakeHttpClient(), cache: new MemoryCache() };
@@ -29,7 +34,7 @@ describe("bindAdapter", () => {
 
   it("liefert undefined für Plattformen ohne Adapter", () => {
     expect(
-      bindAdapter(defaultAdapters, { provider: "activecourt", url: "https://b.de" }),
+      bindAdapter(defaultAdapters, { provider: "tennisclubnet", url: "https://b.de" }),
     ).toBeUndefined();
   });
 
@@ -42,7 +47,7 @@ describe("fallbackBookingUrl", () => {
   it("nutzt die URL der Quelle, sonst die Vereinswebsite", () => {
     const website = "https://verein.de";
     expect(
-      fallbackBookingUrl({ provider: "activecourt", url: "https://b.de/x" }, { website }),
+      fallbackBookingUrl({ provider: "tennisclubnet", url: "https://b.de/x" }, { website }),
     ).toBe("https://b.de/x");
     expect(fallbackBookingUrl({ provider: "manual" }, { website })).toBe(website);
     expect(fallbackBookingUrl({ provider: "manual" }, {})).toBeUndefined();

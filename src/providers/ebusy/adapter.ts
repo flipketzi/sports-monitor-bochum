@@ -48,6 +48,7 @@ export const ebusyAdapter: ProviderAdapter<"ebusy"> = {
   provider: "ebusy",
 
   bookingUrl: moduleUrl,
+  bookingUrlHasDate: true,
 
   async fetchDay(source, date, ctx): Promise<DaySchedule> {
     const layout = await loadLayout(source, date, ctx);

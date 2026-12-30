@@ -95,7 +95,12 @@ export class AvailabilityService {
   ): Promise<FacilityAvailability> {
     const adapter = bindAdapter(this.deps.adapters, facility.source);
     const bookingUrl = adapter?.bookingUrl(date) ?? fallbackBookingUrl(facility.source, club);
-    const base = { facility: toFacilityInfo(facility), courts: [], bookingUrl };
+    const base = {
+      facility: toFacilityInfo(facility),
+      courts: [],
+      bookingUrl,
+      bookingUrlHasDate: adapter?.bookingUrlHasDate ?? false,
+    };
 
     if (!isInSeason(facility.season, date)) return { ...base, status: "off-season" };
     if (!adapter) return { ...base, status: "unsupported" };

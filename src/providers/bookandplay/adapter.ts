@@ -118,6 +118,7 @@ export const bookAndPlayAdapter: ProviderAdapter<"bookandplay"> = {
 
   // BookAndPlay kennt keinen Datumsparameter; der Link öffnet den heutigen Tag.
   bookingUrl: (source) => entryUrl(source),
+  bookingUrlHasDate: false,
 
   async fetchDay(source, date, ctx): Promise<DaySchedule> {
     const result = await ctx.cache.getOrLoad(dayCacheKey(source, date), DAY_TTL_MS, () =>
