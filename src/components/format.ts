@@ -29,11 +29,35 @@ export function relativeDayLabel(date: IsoDate, today: IsoDate): string {
   return formatGermanDate(date);
 }
 
+/** Kurzform für Tabellen: "Heute", "Morgen" oder z. B. "Sa. 09.01." */
+export function shortDayLabel(date: IsoDate, today: IsoDate): string {
+  const offset = diffDays(today, date);
+  if (offset === 0) return "Heute";
+  if (offset === 1) return "Morgen";
+  const [weekday, rest] = formatGermanDate(date).split(", ");
+  return `${weekday} ${rest!.slice(0, 6)}`;
+}
+
 export function dateOptions(today: IsoDate, days: number): { value: IsoDate; label: string }[] {
   return Array.from({ length: days + 1 }, (_, offset) => {
     const value = addDays(today, offset);
     return { value, label: relativeDayLabel(value, today) };
   });
+}
+
+/** Anzeigenamen der Buchungsplattformen. */
+export const PROVIDER_LABELS: Record<string, string> = {
+  ebusy: "eBuSy",
+  bookandplay: "Book&Play",
+  activecourt: "Active-Court",
+  tennisclubnet: "tennis-club.net",
+  manual: "ohne Online-Buchung",
+};
+
+/** `{ from: "04-01", to: "10-31" }` → "01.04.–31.10." */
+export function formatSeason(season: { from: string; to: string }): string {
+  const day = (value: string) => `${value.slice(3)}.${value.slice(0, 2)}.`;
+  return `${day(season.from)}–${day(season.to)}`;
 }
 
 export const KIND_LABELS = { all: "Alle", indoor: "Halle", outdoor: "Draußen" } as const;

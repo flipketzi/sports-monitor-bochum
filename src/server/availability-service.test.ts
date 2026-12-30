@@ -195,6 +195,188 @@ describe("AvailabilityService", () => {
   });
 });
 
+describe("AvailabilityService – Quellenstatus", () => {
+  const outdoor = buildFacility({
+    id: "aussen",
+    label: "Außen",
+    kind: "outdoor",
+    season: { from: "04-01", to: "10-31" },
+  });
+  const linkOnly = buildFacility({
+    id: "link",
+    source: { provider: "tennisclubnet", url: "https://tc.de/buchen" },
+  });
+
+  it("listet nur live angebundene Quellen, zunächst ohne Abruf", () => {
+    const { service } = createService([
+      buildClub({ facilities: [buildFacility(), outdoor, linkOnly] }),
+    ]);
+    expect(service.sourceStatus()).toEqual([
+      {
+        club: { id: "test-club", name: "TC Test" },
+        facility: { id: "halle", label: "Halle", kind: "indoor" },
+        provider: "ebusy",
+        inSeason: true,
+      },
+      {
+        club: { id: "test-club", name: "TC Test" },
+        facility: { id: "aussen", label: "Außen", kind: "outdoor" },
+        provider: "ebusy",
+        inSeason: false,
+      },
+    ]);
+  });
+
+  it("merkt sich echte Abrufe mit Dauer, aber keine Cache-Treffer", async () => {
+    let clock = NOW.getTime();
+    const adapter = fakeEbusy(async () => {
+      clock += 1200;
+      return buildSchedule({
+        courts: [
+          { id: "1", name: "Platz 1" },
+          { id: "2", name: "Platz 2" },
+        ],
+      });
+    });
+    const service = new AvailabilityService({
+      registry: buildRegistry([buildClub()]),
+      adapters: { ebusy: adapter },
+      http: new FakeHttpClient(),
+      cache: new MemoryCache({ now: () => clock }),
+      now: () => new Date(clock),
+    });
+
+    await service.getDay("2027-01-08");
+    await service.getDay("2027-01-08");
+    expect(adapter.fetchDay).toHaveBeenCalledTimes(1);
+    expect(service.sourceStatus()[0]?.health).toEqual({
+      outcome: "ok",
+      checkedAt: NOW.toISOString(),
+      date: "2027-01-08",
+      durationMs: 1200,
+      courts: 2,
+    });
+  });
+
+  it("ordnet Fehler ein und behält die Meldung", async () => {
+    const adapters = {
+      ebusy: fakeEbusy(async () => Promise.reject(new LoginRequiredError("https://x.de/login"))),
+    };
+    const { service } = createService([buildClub()], adapters);
+    await service.getDay("2027-01-07");
+    expect(service.sourceStatus()[0]?.health).toMatchObject({
+      outcome: "login-required",
+      message: "Login erforderlich: https://x.de/login",
+    });
+  });
+
+  it("speichert bei Fehlern ohne Error-Objekt keine Meldung", async () => {
+    const adapters = { ebusy: fakeEbusy(async () => Promise.reject("kaputt")) };
+    const { service } = createService([buildClub()], adapters);
+    await service.getDay("2027-01-07");
+    const health = service.sourceStatus()[0]?.health;
+    expect(health?.outcome).toBe("error");
+    expect(health).not.toHaveProperty("message");
+  });
+
+  it("prüft auf Wunsch alle Quellen der Saison am Cache vorbei", async () => {
+    let calls = 0;
+    const adapter = fakeEbusy(async () => {
+      calls += 1;
+      if (calls === 2) throw new Error("zweiter Abruf scheitert");
+      return buildSchedule();
+    });
+    const { service } = createService([buildClub({ facilities: [buildFacility(), outdoor] })], {
+      ebusy: adapter,
+    });
+
+    await service.getDay("2027-01-07");
+    const statuses = await service.checkSources();
+    // Halle zweimal abgefragt (Seite + Prüfung), Außenplatz außerhalb der Saison nie.
+    expect(adapter.fetchDay).toHaveBeenCalledTimes(2);
+    expect(statuses.map((s) => s.health?.outcome)).toEqual(["error", undefined]);
+  });
+});
+
+describe("AvailabilityService.hasLiveData", () => {
+  it("braucht einen Adapter und mindestens einen Tag in der Saison", () => {
+    const { service } = createService([buildClub()]);
+    const outdoor = buildFacility({ season: { from: "04-01", to: "10-31" } });
+    const link = buildFacility({ source: { provider: "manual" } });
+    expect(service.hasLiveData(buildFacility(), ["2027-01-07"])).toBe(true);
+    expect(service.hasLiveData(outdoor, ["2027-01-07"])).toBe(false);
+    expect(service.hasLiveData(outdoor, ["2027-01-07", "2027-04-01"])).toBe(true);
+    expect(service.hasLiveData(link, ["2027-01-07"])).toBe(false);
+  });
+});
+
+describe("AvailabilityService.prefetchDays", () => {
+  it("lädt per Adapter vor – nur gültige Tage in der Saison – und getDay schließt sich an", async () => {
+    const prefetchDays = vi.fn<NonNullable<ProviderAdapter<"ebusy">["prefetchDays"]>>(
+      async () => undefined,
+    );
+    const adapter = { ...fakeEbusy(), prefetchDays };
+    const outdoor = buildFacility({
+      id: "aussen",
+      kind: "outdoor",
+      season: { from: "01-08", to: "10-31" },
+    });
+    const { service } = createService([buildClub({ facilities: [buildFacility(), outdoor] })], {
+      ebusy: adapter,
+    });
+
+    await service.prefetchDays(["2027-01-06", "2027-01-07", "2027-01-08", "2027-02-01"]);
+    expect(prefetchDays).toHaveBeenCalledTimes(2);
+    expect(prefetchDays.mock.calls[0]?.[1]).toEqual(["2027-01-07", "2027-01-08"]);
+    expect(prefetchDays.mock.calls[1]?.[1]).toEqual(["2027-01-08"]);
+  });
+
+  it("tut nichts für Adapter ohne Vorladen oder ohne passende Tage", async () => {
+    const prefetchDays = vi.fn<NonNullable<ProviderAdapter<"ebusy">["prefetchDays"]>>(
+      async () => undefined,
+    );
+    const outdoor = buildFacility({ kind: "outdoor", season: { from: "04-01", to: "10-31" } });
+    const { service } = createService([buildClub({ facilities: [outdoor] })], {
+      ebusy: { ...fakeEbusy(), prefetchDays },
+    });
+    await service.prefetchDays(["2027-01-07"]);
+    const plain = createService([buildClub()]).service;
+    await expect(plain.prefetchDays(["2027-01-07"])).resolves.toBeUndefined();
+    expect(prefetchDays).not.toHaveBeenCalled();
+  });
+});
+
+describe("AvailabilityService – Bereich (scope)", () => {
+  const club = (id: string) =>
+    buildClub({
+      id,
+      name: id.toUpperCase(),
+      facilities: [
+        buildFacility({
+          source: { provider: "ebusy", host: `${id}.ebusy.de`, path: "/court-module/1" },
+        }),
+      ],
+    });
+  const clubs = [club("a"), club("b")];
+
+  it("lädt mit clubIds nur die genannten Vereine", async () => {
+    const adapter = fakeEbusy();
+    const { service } = createService(clubs, { ebusy: adapter });
+    const day = await service.getDay("2027-01-08", { clubIds: ["b"] });
+    expect(day.clubs.map((club) => club.club.id)).toEqual(["b"]);
+    expect(adapter.fetchDay).toHaveBeenCalledOnce();
+  });
+
+  it("lädt mit clubIds nur deren Quellen vor", async () => {
+    const prefetchDays = vi.fn<NonNullable<ProviderAdapter<"ebusy">["prefetchDays"]>>(
+      async () => undefined,
+    );
+    const { service } = createService(clubs, { ebusy: { ...fakeEbusy(), prefetchDays } });
+    await service.prefetchDays(["2027-01-08"], { clubIds: ["a"] });
+    expect(prefetchDays).toHaveBeenCalledOnce();
+  });
+});
+
 describe("scheduleTtlMs", () => {
   it("ist für heute und morgen kürzer als für spätere Tage", () => {
     expect(scheduleTtlMs("2027-01-07", "2027-01-07")).toBe(10 * 60 * 1000);

@@ -3,8 +3,10 @@ import {
   formatClock,
   formatDuration,
   formatRange,
+  formatSeason,
   GUEST_LABELS,
   relativeDayLabel,
+  shortDayLabel,
   statusMessage,
 } from "./format";
 
@@ -25,6 +27,16 @@ describe("Formatierung", () => {
     expect(relativeDayLabel("2027-01-07", "2027-01-07")).toBe("Heute");
     expect(relativeDayLabel("2027-01-08", "2027-01-07")).toBe("Morgen");
     expect(relativeDayLabel("2027-01-09", "2027-01-07")).toBe("Sa., 09.01.2027");
+  });
+
+  it("kürzt Tage für Tabellen", () => {
+    expect(shortDayLabel("2027-01-07", "2027-01-07")).toBe("Heute");
+    expect(shortDayLabel("2027-01-08", "2027-01-07")).toBe("Morgen");
+    expect(shortDayLabel("2027-01-09", "2027-01-07")).toBe("Sa. 09.01.");
+  });
+
+  it("schreibt Saisonzeiträume als Tag.Monat", () => {
+    expect(formatSeason({ from: "04-01", to: "10-31" })).toBe("01.04.–31.10.");
   });
 
   it("bietet heute bis +N Tage zur Auswahl", () => {
