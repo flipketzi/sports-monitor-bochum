@@ -6,6 +6,10 @@ import { MemoryCache } from "./cache";
 import {
   createAvailabilityService,
   getAvailabilityService,
+  createRainForecast,
+  getRainForecast,
+  isDemoMode,
+  offlineHttpClient,
   parseEnv,
   USER_AGENT,
 } from "./container";
@@ -16,6 +20,7 @@ describe("parseEnv", () => {
     expect(parseEnv({})).toEqual({
       SPORTS_MONITOR_MIN_REQUEST_INTERVAL_MS: 500,
       SPORTS_MONITOR_REQUEST_TIMEOUT_MS: 8000,
+      SPORTS_MONITOR_DEMO: false,
     });
   });
 
@@ -36,6 +41,28 @@ describe("Composition Root", () => {
 
   it("liefert prozessweit dieselbe Instanz", () => {
     expect(getAvailabilityService()).toBe(getAvailabilityService());
+    expect(getRainForecast()).toBe(getRainForecast());
+  });
+
+  it("nutzt im Demo-Modus erfundene Daten und kein Netzwerk", async () => {
+    expect(isDemoMode({})).toBe(false);
+    expect(isDemoMode({ SPORTS_MONITOR_DEMO: "1" })).toBe(true);
+    expect(() => isDemoMode({ SPORTS_MONITOR_DEMO: "ja" })).toThrow();
+
+    const service = createAvailabilityService({ SPORTS_MONITOR_DEMO: "1" });
+    const day = await service.getDay(service.today());
+    const indoor = day.clubs
+      .flatMap((club) => club.facilities)
+      .filter((f) => f.facility.kind === "indoor" && f.facility.provider !== "tennisclubnet")
+      .filter((f) => f.facility.provider !== "manual");
+    expect(indoor.every((facility) => facility.status === "ok")).toBe(true);
+    expect(indoor[0]?.bookingUrl).toMatch(/^https:\/\/example\.invalid\//);
+    await expect(offlineHttpClient.get("https://example.org/x")).rejects.toThrow(
+      "Demo-Modus: kein Netzwerkzugriff (example.org)",
+    );
+    expect(
+      await createRainForecast({ SPORTS_MONITOR_DEMO: "1" }).forDay(service.today()),
+    ).toBeUndefined();
   });
 
   it("nutzt einen als privat erkennbaren User-Agent", () => {
