@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { parsePosition, serializeStartPoint, START_COOKIE } from "@/domain/geo";
 import { getAvailabilityService } from "@/server/container";
+import { requireAccess } from "@/server/require-access";
 
 const ONE_YEAR_S = 365 * 24 * 60 * 60;
 
@@ -12,6 +13,7 @@ const ONE_YEAR_S = 365 * 24 * 60 * 60;
  * `lat`/`lon` (eigener Standort, wird gerundet) oder `clear`.
  */
 export async function setStartPointAction(form: FormData): Promise<void> {
+  await requireAccess();
   const store = await cookies();
   if (form.get("clear") !== null) {
     store.delete(START_COOKIE);

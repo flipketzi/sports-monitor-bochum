@@ -6,6 +6,8 @@ const fakeService = {
   registry: { ...buildRegistry(), places: [{ id: "mitte", name: "Mitte", lat: 51.48, lon: 7.22 }] },
 } as unknown as AvailabilityService;
 vi.mock("@/server/container", () => ({ getAvailabilityService: () => fakeService }));
+vi.mock("@/server/require-access", () => ({ requireAccess: () => requireAccess() }));
+const requireAccess = vi.fn(async () => {});
 
 const setCookie = vi.fn();
 const deleteCookie = vi.fn();
@@ -30,6 +32,12 @@ beforeEach(() => {
 });
 
 describe("setStartPointAction", () => {
+  it("bricht ohne Zugang ab, bevor etwas passiert", async () => {
+    requireAccess.mockRejectedValueOnce(new Error("Kein Zugang"));
+    await expect(setStartPointAction(form({ clear: "1" }))).rejects.toThrow("Kein Zugang");
+    expect(deleteCookie).not.toHaveBeenCalled();
+  });
+
   it("merkt sich einen bekannten Stadtteil", async () => {
     await setStartPointAction(form({ place: "mitte" }));
     expect(setCookie).toHaveBeenCalledWith(

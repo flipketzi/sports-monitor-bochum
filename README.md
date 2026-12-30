@@ -32,6 +32,16 @@ erscheinen mit ihren Kontaktinfos.
 Voraussetzung: **Node.js ≥ 22.12** (getestet mit 26, siehe `.nvmrc`; mit nvm-windows:
 `nvm use 26.15.1`).
 
+**Passwort festlegen:** Die App ist durch eine Passwortmaske geschützt. Lege dafür eine Datei
+`.env.local` an (wird nicht committet):
+
+```bash
+SPORTS_MONITOR_PASSWORD=dein-passwort
+```
+
+Nach der Eingabe bleibt der Browser 400 Tage entsperrt. Wird das Passwort geändert, müssen
+alle Browser es neu eingeben. Ohne gesetztes Passwort bleibt die App gesperrt.
+
 **Im Alltag (Windows):** Doppelklick auf `Tennis-starten.cmd`. Das Skript findet Node selbst,
 installiert und baut nur bei Bedarf, startet den Server und öffnet den Browser. Läuft die App
 schon, öffnet es nur den Browser. Beenden: Fenster schließen.
@@ -57,8 +67,9 @@ Die App ist für den **privaten Gebrauch** gedacht:
 - Pro Host gilt ein Ratenlimit, Antworten werden zwischengespeichert.
 - Personenbezogene Daten aus Buchungsplänen werden weder gespeichert noch geloggt.
 
-Bitte nicht ungeschützt ins Internet stellen – auf einem Server gehört die App hinter ein
-Passwort oder ein VPN.
+Auf einem Server die App nur über HTTPS betreiben (z. B. hinter Caddy oder nginx) und
+`SPORTS_MONITOR_PASSWORD` als Umgebungsvariable setzen. Das Zugangs-Cookie wird dann nur über
+HTTPS gesendet.
 
 ## Befehle
 
@@ -75,7 +86,7 @@ Passwort oder ein VPN.
 
 - **Vereine, Anlagen, Gastregeln, Saisons, Koordinaten, Startpunkte:** `data/clubs/bochum.json`.
   Die Datei wird beim Start validiert; Tippfehler führen zu einer klaren Fehlermeldung.
-- **Abrufverhalten** (Ratenlimit, Timeout …): Umgebungsvariablen, siehe `.env.example`.
+- **Passwort, Abrufverhalten** (Ratenlimit, Timeout …): Umgebungsvariablen, siehe `.env.example`.
 
 ## Aufbau
 

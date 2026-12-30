@@ -21,9 +21,17 @@ const fakeService = {
 } as unknown as AvailabilityService;
 
 vi.mock("@/server/container", () => ({ getAvailabilityService: () => fakeService }));
+vi.mock("@/server/require-access", () => ({ requireAccess: () => requireAccess() }));
+const requireAccess = vi.fn(async () => {});
 vi.mock("next/cache", () => ({ revalidatePath: (path: string) => revalidatePath(path) }));
 
 describe("/status", () => {
+  it("bricht ohne Zugang ab, bevor etwas passiert", async () => {
+    requireAccess.mockRejectedValueOnce(new Error("Kein Zugang"));
+    await expect(checkSourcesNow()).rejects.toThrow("Kein Zugang");
+    expect(checkSources).not.toHaveBeenCalled();
+  });
+
   it("rendert den Quellenstatus des Service", () => {
     render(<StatusPage />);
     expect(screen.getByText("Club A")).toBeInTheDocument();

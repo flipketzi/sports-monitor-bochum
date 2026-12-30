@@ -6,6 +6,8 @@ const fakeService = {
   registry: buildRegistry([buildClub({ id: "tc-a" }), buildClub({ id: "tc-b" })]),
 } as unknown as AvailabilityService;
 vi.mock("@/server/container", () => ({ getAvailabilityService: () => fakeService }));
+vi.mock("@/server/require-access", () => ({ requireAccess: () => requireAccess() }));
+const requireAccess = vi.fn(async () => {});
 
 const cookieJar = new Map<string, string>();
 const setCookie = vi.fn((name: string, value: string) => cookieJar.set(name, value));
@@ -28,6 +30,12 @@ beforeEach(() => {
 });
 
 describe("toggleFavoriteAction", () => {
+  it("bricht ohne Zugang ab, bevor etwas passiert", async () => {
+    requireAccess.mockRejectedValueOnce(new Error("Kein Zugang"));
+    await expect(toggleFavoriteAction("tc-a")).rejects.toThrow("Kein Zugang");
+    expect(setCookie).not.toHaveBeenCalled();
+  });
+
   it("nimmt Vereine auf und entfernt sie wieder (Cookie, ein Jahr, nur HTTP)", async () => {
     await toggleFavoriteAction("tc-b");
     await toggleFavoriteAction("tc-a");
