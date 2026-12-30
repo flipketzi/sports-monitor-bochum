@@ -1,0 +1,21 @@
+# Tennis-App auf dem Server. Der bestehende nginx (OneMore) leitet die Domain an sie weiter;
+# deshalb hängt der Container im selben Docker-Netz und veröffentlicht selbst keinen Port.
+name: sports-monitor
+
+services:
+  app:
+    build:
+      context: ..
+    image: sports-monitor:latest
+    restart: unless-stopped
+    # Enthält SPORTS_MONITOR_PASSWORD (liegt nur auf dem Server, nicht im Repo).
+    env_file: ../../.env
+    mem_limit: 768m
+    networks:
+      edge:
+        aliases: [sports-monitor]
+
+networks:
+  edge:
+    name: ${EDGE_NETWORK:-onemore_default}
+    external: true
