@@ -1,0 +1,425 @@
+{
+  "city": "Bochum",
+  "timeZone": "Europe/Berlin",
+  "clubs": [
+    {
+      "id": "tg-bochum-49",
+      "name": "TG Bochum 1949",
+      "district": "Ostfeldmark",
+      "address": "Ostfeldmark 11, 44793 Bochum",
+      "website": "https://tg49.de",
+      "facilities": [
+        {
+          "id": "halle",
+          "label": "Halle",
+          "kind": "indoor",
+          "surface": "Teppich",
+          "guests": {
+            "access": "yes",
+            "registrationRequired": true,
+            "note": "Gäste ca. 15–33 €/h je nach Uhrzeit (Winter), eBuSy-Registrierung nötig"
+          },
+          "source": { "provider": "ebusy", "host": "tg49.ebusy.de", "path": "/halle" }
+        },
+        {
+          "id": "aussen",
+          "label": "Außenplätze",
+          "kind": "outdoor",
+          "surface": "Sand",
+          "season": { "from": "04-01", "to": "10-31" },
+          "guests": {
+            "access": "yes",
+            "priceEurPerHour": 20,
+            "note": "Nichtmitglieder 20 €/h bei freien Plätzen (werktags 17–19 Uhr eingeschränkt)"
+          },
+          "source": { "provider": "ebusy", "host": "tg49.ebusy.de", "path": "/aussen" }
+        }
+      ]
+    },
+    {
+      "id": "tc-suedpark",
+      "name": "TC Südpark",
+      "district": "Wiemelhausen",
+      "website": "https://www.tc-suedpark.de",
+      "facilities": [
+        {
+          "id": "halle",
+          "label": "Halle & Traglufthalle",
+          "kind": "indoor",
+          "guests": {
+            "access": "yes",
+            "registrationRequired": true,
+            "note": "Halle ca. 15–29 €/h, eBuSy-Registrierung nötig (Gästepreis unbestätigt)"
+          },
+          "source": {
+            "provider": "ebusy",
+            "host": "tc-suedpark.ebusy.de",
+            "path": "/court-module/1348"
+          }
+        },
+        {
+          "id": "aussen",
+          "label": "Außenplätze",
+          "kind": "outdoor",
+          "surface": "Sand",
+          "season": { "from": "04-01", "to": "10-31" },
+          "guests": {
+            "access": "with-member",
+            "note": "Nur mit Mitglied, 10 € Gastgebühr, max. 3× pro Saison"
+          },
+          "source": {
+            "provider": "ebusy",
+            "host": "tc-suedpark.ebusy.de",
+            "path": "/lite-module/1727"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tc-weitmar-09",
+      "name": "TC Weitmar 09",
+      "district": "Weitmar",
+      "website": "https://tennis-bochum-tcweitmar09.de",
+      "facilities": [
+        {
+          "id": "halle",
+          "label": "Halle",
+          "kind": "indoor",
+          "guests": {
+            "access": "yes",
+            "registrationRequired": true,
+            "note": "Gäste willkommen, Preis nur in eBuSy sichtbar, +1 € Licht/h"
+          },
+          "source": {
+            "provider": "ebusy",
+            "host": "tennis-bochum-tcweitmar09.ebusy.de",
+            "path": "/court-module/435"
+          }
+        },
+        {
+          "id": "aussen",
+          "label": "Außenplätze",
+          "kind": "outdoor",
+          "surface": "Sand",
+          "season": { "from": "04-01", "to": "10-31" },
+          "guests": {
+            "access": "with-member",
+            "priceEurPerHour": 10,
+            "note": "Nur mit Mitglied (10 €/h) oder Schnupper-Mitgliedschaft 75 €/Sommer"
+          },
+          "source": {
+            "provider": "ebusy",
+            "host": "tennis-bochum-tcweitmar09.ebusy.de",
+            "path": "/lite-module/1734"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv-langendreer-04",
+      "name": "SV Langendreer 04/13",
+      "district": "Langendreer",
+      "address": "Am Leithenhaus 14, 44892 Bochum",
+      "website": "https://www.svlangendreer04.de",
+      "facilities": [
+        {
+          "id": "halle",
+          "label": "Halle",
+          "kind": "indoor",
+          "guests": {
+            "access": "yes",
+            "registrationRequired": true,
+            "note": "Gäste 21 €/h, 16–21 Uhr 28 € (Winter), Sommer 15 €/h; eBuSy-Registrierung"
+          },
+          "source": {
+            "provider": "ebusy",
+            "host": "svlangendreer04.ebusy.de",
+            "path": "/court-module/2891"
+          }
+        },
+        {
+          "id": "aussen",
+          "label": "Außenplätze",
+          "kind": "outdoor",
+          "season": { "from": "04-01", "to": "10-31" },
+          "guests": { "access": "no", "note": "Außenplätze nur für Mitglieder" },
+          "source": {
+            "provider": "ebusy",
+            "host": "svlangendreer04.ebusy.de",
+            "path": "/lite-module/2890"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tc-rw-werne",
+      "name": "TC Rot-Weiß Bochum-Werne",
+      "district": "Werne",
+      "address": "Werner Hellweg 566, 44894 Bochum",
+      "website": "https://www.tc-rw-bochum-werne.de",
+      "facilities": [
+        {
+          "id": "halle",
+          "label": "Halle",
+          "kind": "indoor",
+          "guests": {
+            "access": "yes",
+            "registrationRequired": true,
+            "note": "Halle ca. 14–23 €/h (Nichtmitglieder ggf. höher), samstags oft Turniere"
+          },
+          "source": {
+            "provider": "ebusy",
+            "host": "tc-rw-bochum-werne.ebusy.de",
+            "path": "/court-module/260"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tc-freigrafendamm",
+      "name": "TC Freigrafendamm",
+      "district": "Altenbochum",
+      "website": "https://tcf-bochum.de",
+      "facilities": [
+        {
+          "id": "halle",
+          "label": "Halle",
+          "kind": "indoor",
+          "guests": {
+            "access": "yes",
+            "registrationRequired": true,
+            "note": "Externe 19–27 €/h inkl. Licht, Book&Play-Registrierung"
+          },
+          "source": {
+            "provider": "bookandplay",
+            "url": "https://www.bookandplay.de/cgi-bin/WebObjects/BookAndPlay.woa/wa/directAccess?id=WTV-4010601"
+          }
+        },
+        {
+          "id": "aussen",
+          "label": "Außenplätze",
+          "kind": "outdoor",
+          "surface": "Sand",
+          "season": { "from": "04-01", "to": "10-31" },
+          "guests": { "access": "with-member", "note": "Nur mit Mitglied, 10 € Gastkarte" },
+          "source": {
+            "provider": "bookandplay",
+            "url": "https://www.bookandplay.de/cgi-bin/WebObjects/BookAndPlay.woa/wa/directAccess?id=WTV-4010601"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tc-rechen",
+      "name": "TC Rechen im Wiesental",
+      "district": "Innenstadt",
+      "website": "https://www.tc-rechen.de",
+      "facilities": [
+        {
+          "id": "halle",
+          "label": "Halle",
+          "kind": "indoor",
+          "guests": { "access": "no", "note": "Hallenbuchung nur für Mitglieder" },
+          "source": {
+            "provider": "bookandplay",
+            "url": "https://www.bookandplay.de/cgi-bin/WebObjects/BookAndPlay.woa/wa/directAccess?id=WTV-4010603"
+          }
+        },
+        {
+          "id": "aussen",
+          "label": "Außenplätze",
+          "kind": "outdoor",
+          "season": { "from": "04-01", "to": "10-31" },
+          "guests": { "access": "with-member", "note": "Nur mit Mitglied, 10 € pro Person" },
+          "source": {
+            "provider": "bookandplay",
+            "url": "https://www.bookandplay.de/cgi-bin/WebObjects/BookAndPlay.woa/wa/directAccess?id=WTV-4010603"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tg-friederika",
+      "name": "TG Friederika",
+      "district": "Altenbochum",
+      "website": "https://www.tgfriederika.de",
+      "facilities": [
+        {
+          "id": "aussen",
+          "label": "Außenplätze",
+          "kind": "outdoor",
+          "surface": "Sand",
+          "season": { "from": "04-01", "to": "10-31" },
+          "guests": { "access": "unknown", "note": "Gastregel unklar; Book&Play zeigt 10 €/h" },
+          "source": {
+            "provider": "bookandplay",
+            "url": "https://www.bookandplay.de/cgi-bin/WebObjects/BookAndPlay.woa/wa/platz_buchen?id=WTV-996633"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tc-rw-stiepel",
+      "name": "TC Rot-Weiß Stiepel 1925",
+      "district": "Stiepel",
+      "address": "Kemnader Str. 145, 44797 Bochum",
+      "website": "https://www.tcrwstiepel.de",
+      "facilities": [
+        {
+          "id": "halle",
+          "label": "Halle",
+          "kind": "indoor",
+          "guests": {
+            "access": "yes",
+            "registrationRequired": true,
+            "note": "Gäste 19–27 €/h (Winter), Sommer 12 €; Freischaltung durch Admin (bis 24 h)"
+          },
+          "source": {
+            "provider": "bookandplay",
+            "url": "https://www.bookandplay.de/cgi-bin/WebObjects/BookAndPlay.woa/wa/platz_buchen?id=WTV-3163"
+          }
+        },
+        {
+          "id": "aussen",
+          "label": "Außenplätze",
+          "kind": "outdoor",
+          "surface": "Sand",
+          "season": { "from": "04-01", "to": "10-31" },
+          "guests": { "access": "with-member", "note": "Nur mit Mitglied, 8 €, max. 3×" },
+          "source": {
+            "provider": "bookandplay",
+            "url": "https://www.bookandplay.de/cgi-bin/WebObjects/BookAndPlay.woa/wa/platz_buchen?id=WTV-3163"
+          }
+        }
+      ]
+    },
+    {
+      "id": "thc-vfl-bochum",
+      "name": "THC im VfL Bochum 1848",
+      "district": "Grumme",
+      "address": "Quellenweg 3, 44791 Bochum",
+      "website": "https://www.vflbochum-tennis.de",
+      "facilities": [
+        {
+          "id": "halle",
+          "label": "Halle",
+          "kind": "indoor",
+          "surface": "Teppich",
+          "guests": {
+            "access": "unknown",
+            "note": "Vermutlich für Gäste buchbar, ca. 24–28 €/h (unbestätigt)"
+          },
+          "source": {
+            "provider": "bookandplay",
+            "url": "https://www.bookandplay.de/cgi-bin/WebObjects/BookAndPlay.woa/wa/directAccess?id=WTV-5163&resGrp=380"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tc-gw-bochum",
+      "name": "TC Grün-Weiß Bochum 1973",
+      "district": "Ostfeldmark",
+      "website": "https://www.gwbo.de",
+      "facilities": [
+        {
+          "id": "halle",
+          "label": "Halle",
+          "kind": "indoor",
+          "guests": {
+            "access": "yes",
+            "registrationRequired": true,
+            "note": "Nichtmitglieder 16,50–25 €/h + 3 € Licht, eigene Registrierung"
+          },
+          "source": {
+            "provider": "activecourt",
+            "url": "https://tennishalle-bochum.de/reservations.php?type_id=1&page=1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tc-bw-harpen",
+      "name": "TC Blau-Weiß Harpen",
+      "district": "Harpen",
+      "address": "Gerther Str. 225, 44805 Bochum",
+      "website": "https://tcbwharpen.de",
+      "facilities": [
+        {
+          "id": "halle",
+          "label": "Halle",
+          "kind": "indoor",
+          "guests": {
+            "access": "yes",
+            "registrationRequired": true,
+            "note": "Nichtmitglieder 17–29 €/h (Winter), Sommer 12–16 €, eigene Registrierung"
+          },
+          "source": {
+            "provider": "activecourt",
+            "url": "https://tennishalle-harpen.de/reservations.php?type_id=1&page=1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tc-bochum-sued",
+      "name": "TC Bochum-Süd",
+      "district": "Linden",
+      "address": "Halfmannswiese 70, 44879 Bochum",
+      "website": "https://www.tc-bochum-sued.de",
+      "facilities": [
+        {
+          "id": "halle",
+          "label": "Halle",
+          "kind": "indoor",
+          "surface": "Teppich",
+          "guests": {
+            "access": "unknown",
+            "note": "Evtl. als Gast buchbar (~15 €/h Sommer), unbestätigt"
+          },
+          "source": {
+            "provider": "tennisclubnet",
+            "url": "https://www.tc-bochum-sued.de/Platzbuchung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tc-rw-wattenscheid",
+      "name": "TC Rot-Weiß Wattenscheid 1949",
+      "district": "Wattenscheid",
+      "address": "Berliner Str. 11, 44866 Bochum",
+      "website": "http://tcrwwat.de",
+      "facilities": [
+        {
+          "id": "halle",
+          "label": "Traglufthalle",
+          "kind": "indoor",
+          "surface": "Sand",
+          "guests": {
+            "access": "yes",
+            "note": "Telefonisch buchen; letzte bekannte Preise 16–19 €/h + Licht"
+          },
+          "source": {
+            "provider": "manual",
+            "url": "http://tcrwwat.de/halle/",
+            "contact": "Florian Buch, 0163 8805877"
+          }
+        },
+        {
+          "id": "aussen",
+          "label": "Außenplätze",
+          "kind": "outdoor",
+          "surface": "Sand",
+          "season": { "from": "04-01", "to": "10-31" },
+          "guests": {
+            "access": "yes",
+            "priceEurPerHour": 15,
+            "note": "Nichtmitglieder 15 €/h bar, wenn Plätze frei sind"
+          },
+          "source": { "provider": "manual", "url": "http://tcrwwat.de" }
+        }
+      ]
+    }
+  ]
+}

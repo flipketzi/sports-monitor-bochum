@@ -1,0 +1,316 @@
+# Umsetzungsplan: Sports Monitor – Tennisplatz-Verfügbarkeit Bochum
+
+> Stand: 30.12.2026 · Status: **Phase 1 abgeschlossen** (eBuSy live, 5 Hallen) · Nächster Schritt: Phase 2 (BookAndPlay)
+
+## 1. Ziel und Scope
+
+Eine schlanke Webanwendung, die **freie Tennisplatz-Zeiten der Bochumer Vereine an einem Ort bündelt**.
+Die Buchung selbst erfolgt **nicht** in der App, sondern per Deep-Link im jeweiligen Vereinssystem.
+
+**Im Scope (MVP)**
+
+- Übersicht freier Slots pro Tag über alle angebundenen Vereine
+- Filter: Datum, Zeitfenster, Halle/Freiplatz, Belag, „Gäste können buchen“
+- Pro Verein: Infos (Adresse, Gastregeln, Preis, falls bekannt) + Link „Beim Verein buchen“
+- Vereine ohne Online-System erscheinen als **Info-Eintrag** (Telefon/E-Mail/Website)
+
+**Bewusst außerhalb des Scopes (vorerst)**
+
+- Buchung, Bezahlung, Nutzerkonten
+- Speichern von Belegungsdaten über die Zwischenspeicherung hinaus (keine Historie)
+- Andere Städte (Architektur ist aber darauf ausgelegt)
+
+## 2. Rechercheergebnisse
+
+### 2.1 Vereine und Buchungssysteme in Bochum
+
+| #   | Verein                                           | Stadtteil    | Buchungssystem                                                                                            | Belegung öffentlich            | Gäste                                          | Plätze                          |
+| --- | ------------------------------------------------ | ------------ | --------------------------------------------------------------------------------------------------------- | ------------------------------ | ---------------------------------------------- | ------------------------------- |
+| 1   | TG Bochum 1949 (TG 49)                           | Ostfeldmark  | **eBuSy** – `tg49.ebusy.de/halle`, `/aussen`                                                              | ja (verifiziert)               | ja (20 €/h, Registrierung)                     | 13 außen + 3–4 Halle            |
+| 2   | TC Südpark                                       | Wiemelhausen | **eBuSy** – `tc-suedpark.ebusy.de/court-module/1348` (Halle), `/lite-module/1727` (außen + Traglufthalle) | ja                             | vermutl. mit Registrierung                     | 9 außen + Halle + Traglufthalle |
+| 3   | TC Weitmar 09                                    | Weitmar      | **eBuSy** – `tennis-bochum-tcweitmar09.ebusy.de/court-module/435` (Halle), `/lite-module/1734` (außen)    | ja                             | Halle: Registrierung; außen: 10 €/h Gastgebühr | außen + Halle                   |
+| 4   | SV Langendreer 04/13                             | Langendreer  | **eBuSy** – `svlangendreer04.ebusy.de/court-module/2891` (Halle), `/lite-module/2890` (außen)             | ja                             | unklar                                         | 3 Halle + außen                 |
+| 5   | TC RW Bochum-Werne                               | Werne        | **eBuSy** – `tc-rw-bochum-werne.ebusy.de/court-module/260`                                                | ja                             | ja (Nichtmitgliederpreise)                     | Halle + außen                   |
+| 6   | TC Freigrafendamm                                | Altenbochum  | **BookAndPlay** – `directAccess?id=WTV-4010601`                                                           | ja                             | ja (Halle)                                     | 8 außen + 1 Halle               |
+| 7   | TC Rechen im Wiesental                           | Innenstadt   | **BookAndPlay** – `directAccess?id=WTV-4010603`                                                           | ja                             | vermutl.                                       | 8 außen + 2 Halle               |
+| 8   | TG Friederika                                    | Altenbochum  | **BookAndPlay** – `platz_buchen?id=WTV-996633`                                                            | ja                             | ja                                             | Platz 1–6                       |
+| 9   | TC RW Stiepel 1925                               | Stiepel      | **BookAndPlay** – `platz_buchen?id=WTV-3163`                                                              | ja (verifiziert, inkl. Preise) | Halle ja; außen Gästeregelung                  | 12 Sand + 3 Halle               |
+| 10  | THC im VfL Bochum 1848                           | Grumme       | **BookAndPlay** – `directAccess?id=WTV-5163&resGrp=380`                                                   | ja                             | vermutl.                                       | außen + 3 Halle                 |
+| 11  | TC Grün-Weiß Bochum 1973                         | Ostfeldmark  | **Active-Court** (forumedia) – `tennishalle-bochum.de/reservations.php`                                   | ja                             | ja                                             | 9 außen + 3 Halle               |
+| 12  | TC Blau-Weiß Harpen                              | Harpen       | **Active-Court** – `tennishalle-harpen.de/reservations.php`                                               | ja                             | ja (Nichtmitgliederpreise)                     | 8 Sand + 3 Halle                |
+| 13  | TC Bochum-Süd                                    | Linden       | **tennis-club.net** (Jalix, SPA im iframe, `app.tennis-club.net/?tvid=6918`)                              | unklar                         | ja („als Gast buchen“)                         | 6 Sand + 2 Halle                |
+| 14  | TC RW Wattenscheid 1949                          | Wattenscheid | keins (Halle telefonisch/E-Mail)                                                                          | nein                           | ja                                             | 4 Sand, Traglufthalle           |
+| 15  | Hochschulsport RUB                               | Querenburg   | Hochschulsport-Buchungsportal (Semester-Slots)                                                            | teilweise                      | ja (15 €/Slot extern)                          | außen                           |
+| –   | TC Gerthe, Teutonia Riemke, RG Linden-Dahlhausen | –            | keins / unbekannt                                                                                         | –                              | meist nein                                     | außen                           |
+
+Wahrscheinlich inaktiv oder unklar: LTC Langendreer, TC Berger Mühle, TC BW 75, WTC Camp Sports (Tennis offenbar eingestellt).
+Öffentliche städtische Tennisplätze gibt es in Bochum nicht.
+Quellen: Stadt Bochum (Tennishallen/-freianlagen mit Betreiber), WTV nuLiga-Vereinssuche, sport-in-bochum.de, Vereinswebseiten.
+
+**Verteilung:** eBuSy 5 · BookAndPlay 5 · Active-Court 2 · tennis-club.net 1 · Hochschulsport 1 · ohne Online-System ca. 4.
+→ **Mit drei Adaptern (eBuSy, BookAndPlay, Active-Court) sind 12 von 13 Vereinen mit Online-System abgedeckt.**
+
+### 2.2 Technische Analyse der Plattformen
+
+| Plattform                                             | Datenzugriff                                                                                                                                                                                                                                                                                                                                                                 | Aufwand                                                         | robots.txt                                            | Bewertung                                         |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------- |
+| **eBuSy**                                             | Modul-URL mit `?selectedDate=MM/DD/YYYY` + Header `X-Requested-With: XMLHttpRequest` / `Accept: application/json` liefert **JSON**: `reservations[]` mit `court`, `date`, `fromTime`, `toTime`, `blocking`, `text`. Plätze (IDs/Namen), `dayBegin`/`dayEnd` und Raster (`minorClock`) stehen im HTML der Modulseite (`data-court`, `ebusy.lite.courtIds`). Kein Login nötig. | niedrig                                                         | **`Disallow: /`** (nur Startseite/Ressourcen erlaubt) | technisch ideal, rechtlich/organisatorisch klären |
+| **BookAndPlay**                                       | Serverseitig gerendertes HTML, Slots als `title="12:00-13:00, frei: 21,00 €"` bzw. `"…, belegt"`. Freie Slots **und Preise** sind direkt ablesbar. WebObjects-Session (`wosid`) per Cookie.                                                                                                                                                                                  | mittel (HTML-Parsing, Datumsnavigation per Session-Link klären) | nur `?wosid=` gesperrt                                | gut                                               |
+| **Active-Court** (forumedia)                          | HTML-Raster: `reservations.php?action=showReservations&type_id=1&sport_id=1&area_id=N&date=YYYY-MM-DD`, Status „frei“/„belegt“.                                                                                                                                                                                                                                              | mittel                                                          | **`Disallow: /reservations.php*`**                    | technisch gut, Erlaubnis einholen                 |
+| **tennis-club.net**                                   | JavaScript-SPA, internes API vermutlich JSON                                                                                                                                                                                                                                                                                                                                 | Spike nötig                                                     | offen                                                 | Phase 4, optional                                 |
+| **Playtomic** (nicht in Bochum genutzt, nur Referenz) | Inoffizielle API (`api.playtomic.io`) gibt es nicht mehr; Web-Endpunkte werden per CloudFront blockiert. Offizielle Third-Party-API nur mit Zugangsdaten des Vereins.                                                                                                                                                                                                        | –                                                               | `/api` gesperrt                                       | nur per Vereinskooperation                        |
+| **Eversports**                                        | Bot-Schutz (403). Bochumer Einträge sind wohl nur Verzeichnis-Einträge.                                                                                                                                                                                                                                                                                                      | –                                                               | –                                                     | nicht verfolgen                                   |
+
+### 2.3 Rechtliche und ethische Einordnung (wichtig)
+
+- Belegungsdaten gehören den **Vereinen** (Kunden der Plattformen). eBuSy und Active-Court schließen automatisierte Zugriffe per `robots.txt` aus.
+- Belegungen können **personenbezogene Daten** enthalten (eBuSy-Feld `text`, z. B. Spielernamen) → DSGVO-relevant.
+- **Entscheidung (aktualisiert 30.12.2026):** Die App läuft **ausschließlich lokal und privat** beim Nutzer, nicht öffentlich. Es werden deshalb keine Zustimmungen eingeholt. Es gelten weiterhin: sparsame, gecachte Abrufe (nur das, was man auch manuell im Browser ansehen würde) und das sofortige Verwerfen personenbezogener Felder. Falls die App doch einmal öffentlich werden soll, muss vorher das Zustimmungsmodell (ADR-07) umgesetzt werden.
+
+## 3. Architekturentscheidungen (ADRs)
+
+### ADR-01: Serverseitige Aggregation statt Abruf im Browser
+
+**Entscheidung:** Alle Quellen werden ausschließlich serverseitig abgefragt.
+**Begründung:** CORS verhindert Browserzugriffe. Ein Server erlaubt außerdem Caching, Rate-Limiting, eine einheitliche Normalisierung und das sofortige Verwerfen personenbezogener Felder. So belasten wir die Vereinssysteme nicht.
+
+### ADR-02: Tech-Stack – TypeScript-Fullstack mit Next.js
+
+**Entscheidung:** Ein Projekt mit **Next.js (App Router, aktuelle stabile Version) + TypeScript (strict)**.
+
+- UI: React Server Components + wenige Client-Komponenten, **Tailwind CSS**
+- Validierung: **Zod** (Vereinskonfiguration und Adapter-Ausgaben)
+- HTML-Parsing: **cheerio**
+- Datum/Zeit: **eigene, kleine Helfer auf Basis von `Intl`** (`src/domain/time.ts`), Zeitzone aus dem Vereinsregister (`Europe/Berlin`). Kalendertage als `YYYY-MM-DD`, Uhrzeiten als Minuten seit Mitternacht → keine Sommerzeitfehler, keine Zusatzabhängigkeit
+- HTTP: natives `fetch` mit eigenem Wrapper (Timeout, Retry, Rate-Limit pro Host, eigener User-Agent)
+- Tests: **Vitest** + Testing Library (Unit, Adapter mit Fixtures, Komponenten, Route/Seite), Coverage-Schwellen 95 % Zeilen/Funktionen/Anweisungen, 90 % Zweige (Build bricht darunter ab); **Playwright** (E2E, ab Phase 3)
+- Qualität: ESLint, Prettier, `tsc --noEmit` in CI
+
+**Begründung:** Eine Sprache, ein Deployment. API-Route und UI liegen im selben Repo. Das passt für eine „simple Webanwendung“ und lässt Raum zum Wachsen.
+**Verworfen:** separates Backend (Fastify) + SPA (mehr Betriebsaufwand ohne Nutzen). Python-Scraper + JS-Frontend (zwei Sprachen und zwei Deployments).
+
+### ADR-03: Adapter-Pattern pro Buchungsplattform
+
+**Entscheidung:** Jede Plattform bekommt einen Adapter mit einheitlichem Interface:
+
+```ts
+interface ProviderAdapter<C> {
+  id: "ebusy" | "bookandplay" | "activecourt" | "tennisclubnet" | "link";
+  configSchema: z.ZodType<C>; // Validierung der Vereinskonfig
+  fetchDay(cfg: C, date: LocalDate, ctx: FetchContext): Promise<FacilityDay>;
+  bookingUrl(cfg: C, date: LocalDate): string; // Deep-Link zum Buchen
+}
+```
+
+**Begründung:** Plattformen ändern sich unabhängig voneinander. Ein kaputter Adapter darf nur seine Vereine betreffen (Fehler werden pro Verein isoliert, siehe ADR-06). Neue Städte brauchen in der Regel nur neue Konfigurationseinträge, keinen neuen Code.
+
+### ADR-04: Vereinsregister als versionierte Konfiguration (kein CMS, keine DB)
+
+**Entscheidung:** `data/clubs/bochum.json` (Zod-validiert beim Build und beim Start). Pro Verein: Stammdaten + eine Liste von **Facilities** (z. B. „Halle“, „Außenplätze“), jeweils mit `provider` + providerspezifischer Konfiguration + Metadaten (Belag, indoor, Gastregeln, Preise, `consent`-Status).
+
+```jsonc
+{
+  "id": "tc-suedpark",
+  "name": "TC Südpark",
+  "district": "Wiemelhausen",
+  "address": "…",
+  "geo": [51.46, 7.22],
+  "website": "https://www.tc-suedpark.de",
+  "consent": "pending", // none | pending | granted → steuert Live-Abruf in Prod
+  "facilities": [
+    {
+      "id": "halle",
+      "label": "Halle",
+      "indoor": true,
+      "surface": "Teppich",
+      "provider": "ebusy",
+      "config": { "host": "tc-suedpark.ebusy.de", "path": "/court-module/1348" },
+      "guests": { "allowed": true, "note": "Registrierung erforderlich" },
+    },
+  ],
+}
+```
+
+**Begründung:** Für etwa 15–20 Vereine ist eine Datenbank überdimensioniert. Änderungen laufen über Git (reviewbar, nachvollziehbar). Später kann man auf SQLite/Postgres migrieren, das Schema bleibt gleich.
+
+### ADR-05: Normalisiertes Domänenmodell
+
+```ts
+type SlotStatus = "free" | "booked" | "blocked" | "unknown";
+interface Court {
+  id: string;
+  name: string;
+  indoor: boolean;
+  surface?: string;
+}
+interface Slot {
+  courtId: string;
+  start: string /*ISO, Europe/Berlin*/;
+  end: string;
+  status: SlotStatus;
+  priceEur?: number;
+}
+interface FacilityDay {
+  clubId: string;
+  facilityId: string;
+  date: string;
+  courts: Court[];
+  slots: Slot[];
+  bookingUrl: string;
+  fetchedAt: string;
+  source: ProviderId;
+}
+```
+
+- Adapter liefern **Belegungen**. Freie Slots ergeben sich aus Öffnungszeiten (`dayBegin`/`dayEnd`) und Raster minus Belegungen. BookAndPlay liefert „frei“ direkt.
+- **Datensparsamkeit:** Adapter verwerfen Freitexte und Namen (`text`, `additionalPlayers` …) sofort. Sie verlassen den Adapter nie und werden nie geloggt.
+- Vergangene Slots des heutigen Tages werden ausgeblendet.
+
+### ADR-07 (vorgezogen, weil grundlegend): Fair-Use, Zustimmung nur bei Veröffentlichung
+
+**Aktueller Modus: privat und lokal (keine Zustimmungen nötig).**
+
+- Eigener User-Agent (`SportsMonitor/0.1 (private, non-commercial)`)
+- **Max. 1 Request/Sekunde pro Host**, max. 2 parallel; Abruf nur bei Bedarf (ADR-06), kein Crawlen auf Vorrat
+- Konfiguration `LIVE_FETCH_POLICY=all` (Standard im lokalen Betrieb)
+
+**Nur falls die App später öffentlich werden soll:** Feld `consent` pro Verein (`none|pending|granted`) + `LIVE_FETCH_POLICY=consented`. Dann werden nur freigegebene Vereine live abgefragt, alle anderen erscheinen als Link. Das Feld ist im Schema optional vorgesehen, damit dieser Umstieg ohne Umbau möglich bleibt.
+
+### ADR-06: Abruf on demand + Server-Cache statt Crawler + Datenbank
+
+**Entscheidung:** Eine Anfrage `GET /api/availability?date=YYYY-MM-DD` löst parallel (begrenzt) die Abrufe aller Facilities für diesen Tag aus.
+
+- **Cache** pro `(facility, date)`, TTL 10 min (heute/morgen) bzw. 30 min (später). Hinter einem `Cache`-Interface: zuerst In-Memory-LRU, bei Bedarf Redis.
+- **Request-Coalescing:** gleichzeitige Anfragen auf denselben Schlüssel teilen sich einen Abruf.
+- **Stale-while-revalidate:** Bei Fehlern wird der letzte Stand mit Hinweis „Stand: HH:MM“ angezeigt.
+- **Fehlerisolation:** `Promise.allSettled`. Pro Facility gibt es einen Status `ok | stale | error`, die UI zeigt das an.
+- Vorausschau: max. 14 Tage.
+
+**Begründung:** Minimale Last auf den Vereinssystemen, keine personenbezogene Datenhaltung, keine DB für das MVP. Ein Crawler mit Datenbank lohnt sich erst für Benachrichtigungen („Platz wird frei“).
+
+### ADR-08: Lokaler Betrieb (aktualisiert 30.12.2026)
+
+**Entscheidung:** Die App läuft lokal auf dem Rechner des Nutzers: `npm run build && npm start` (bzw. `npm run dev` beim Entwickeln), erreichbar unter `http://localhost:3000`. Optional gibt es ein `docker compose up` für den Dauerbetrieb im Hintergrund. Kein Server, keine Domain, kein TLS, kein Impressum.
+**Begründung:** Die App ist ausschließlich zur privaten Nutzung gedacht. Ein langlebiger Node-Prozess hält den In-Memory-Cache. Es gibt keine Hosting-Kosten.
+**Option:** Zugriff vom Handy im selben WLAN über `http://<PC-IP>:3000` (Start mit `--hostname 0.0.0.0`). Bewusst nicht ins Internet freigeben.
+
+### ADR-09: Qualitätssicherung für Scraper
+
+- **Fixture-Tests:** echte HTML/JSON-Antworten (anonymisiert) unter `tests/fixtures/<provider>/` → Parser-Tests laufen offline und deterministisch.
+- **Canary-Check:** `npm run check:providers` fragt je Facility live einen Tag ab und meldet Strukturänderungen (später als täglicher GitHub-Actions-Job mit Benachrichtigung).
+- Logging über eine schmale `Logger`-Schnittstelle (`src/server/logger.ts`, aktuell Konsole; austauschbar z. B. gegen pino) ohne personenbezogene Inhalte. Metriken: Dauer und Fehlerquote pro Provider.
+
+### ADR-10: UI/UX-Grundsätze
+
+- Mobile-first: Man prüft Plätze unterwegs.
+- **Hauptansicht „Freie Plätze“:** Datum (Heute/Morgen/Kalender) + Zeitfenster (z. B. 18–21 Uhr) → Liste nach Verein gruppiert, je Verein eine kompakte Zeitleiste pro Platz. Ein Klick führt per Deep-Link zum Buchungssystem mit vorausgewähltem Datum.
+- Filter: Halle/außen, Belag, „Gäste erlaubt“, Stadtteil. Sortierung: meiste freie Slots oder Entfernung (optional Geolocation, nur clientseitig).
+- Filter werden in der URL abgebildet (teilbare Links). Barrierefreiheit (Kontraste, Tastatur, ARIA). Deutsch als Standardsprache.
+- Kein Tracking, keine Cookies.
+- **Halle und Freiplätze gleichwertig:** Beide werden immer angezeigt, mit Umschalter „Alle / Halle / Draußen“ (Standard: Alle). Freiplätze haben Saisonzeiten (meist ca. April bis Oktober). Außerhalb der Saison zeigt die App „Freiplatzsaison noch nicht begonnen“ statt einer leeren Liste.
+- **Nutzer ist Nichtmitglied:** Der Filter „Für Gäste buchbar“ ist **standardmäßig aktiv**. Jeder Eintrag zeigt die Gastregel (z. B. „Gast: 20 €/h, eBuSy-Registrierung nötig“ oder „nur mit Mitglied“). Plätze, die nur Mitglieder buchen dürfen, werden ausgeblendet bzw. bei deaktiviertem Filter klar markiert.
+
+## 4. Projektstruktur (Stand Phase 1)
+
+```
+sports-monitor/
+├─ data/clubs/bochum.json            # Vereinsregister inkl. Gastregeln & Saisons (ADR-04)
+├─ src/
+│  ├─ app/                           # Next.js App Router: page.tsx, api/availability/route.ts
+│  ├─ components/                    # React-Komponenten + format.ts (Anzeigetexte)
+│  ├─ config/                        # Zod-Schemas, Register-Loader, Saisonlogik
+│  ├─ domain/                        # reine Logik: Zeit, Intervalle, freie Zeiten, Query, Filter
+│  ├─ providers/                     # Adapter-Schnittstelle, Registry, Fehler
+│  │  └─ ebusy/                      # source-Schema, URLs, Layout-/Belegungs-Parser, Adapter
+│  ├─ server/                        # Service, Cache, HTTP-Client, Rate-Limiter, Composition Root
+│  └─ testing/                       # Test-Builder + FakeHttpClient (nicht in Coverage)
+├─ tests/fixtures/ebusy/             # echte, anonymisierte eBuSy-Antworten
+├─ scripts/check-providers.ts        # Canary: npm run check:providers
+└─ UMSETZUNGSPLAN.md, README.md
+```
+
+**Abhängigkeitsrichtung:** `app`/`components` → `server` → `providers` → `domain`/`config`. Die Domäne kennt weder HTTP noch React; Adapter bekommen HTTP-Client und Cache injiziert (`FetchContext`) und sind dadurch ohne Netzwerk testbar.
+
+**Neue Plattform anbinden (Checkliste):**
+
+1. `src/providers/<name>/source.ts`: Zod-Schema der Konfiguration, in `src/config/sources.ts` aufnehmen (ersetzt den bisherigen Link-Eintrag).
+2. Parser + `adapter.ts` implementieren (`ProviderAdapter<"name">`), echte Antworten anonymisiert unter `tests/fixtures/<name>/` ablegen und dagegen testen.
+3. In `src/providers/registry.ts` bei `defaultAdapters` eintragen.
+4. Facilities in `data/clubs/bochum.json` umstellen, `npm run check:providers` ausführen.
+
+## 5. Phasenplan
+
+### Phase 0 – Grundlagen und Klärung (parallel zu Phase 1)
+
+- [x] Git-Repo initialisieren, Next.js-Projekt aufsetzen (TS strict, ESLint, Prettier, Vitest)
+- [ ] CI (GitHub Actions: `npm run check`) – sobald ein Remote-Repo existiert
+- [x] Vereinsregister `bochum.json` aus Tabelle 2.1 anlegen, Zod-Schema schreiben (14 Vereine, 22 Facilities)
+- [x] **Gastregeln recherchieren (hohe Priorität, da Nutzer Nichtmitglied):** pro Verein und Facility, ob Gäste buchen dürfen, Gastpreis, Registrierungspflicht, ggf. „nur mit Mitglied“. Saisonzeiten der Freiplätze erfassen. → erledigt (Stand 12/2026). Freiplatz-Saison vorerst einheitlich 01.04.–31.10.; genaue Eröffnungstermine jährlich prüfen.
+- ~~Zustimmungsanfragen an die Vereine~~ entfällt (privater, lokaler Betrieb, siehe ADR-07)
+
+### Phase 1 – Walking Skeleton mit eBuSy (5 Vereine)
+
+- [x] Domänenmodell + Slot-Berechnung (Raster, Öffnungszeiten, Belegungen → freie Slots), mit Unit-Tests
+- [x] HTTP-Client (Timeout 8 s, 1 Retry, Rate-Limit pro Host, User-Agent)
+- [x] eBuSy-Adapter: (a) Modulseite parsen → Plätze, `dayBegin`/`dayEnd`, `minorClock`; (b) JSON-Reservierungen holen; (c) personenbezogene Felder verwerfen; (d) Deep-Link `…?currentDate=MM/DD/YYYY`. `court-module`, `lite-module` und die Alias-Pfade (`/halle`) beachten.
+- [x] Aggregator + Cache + `/api/availability`
+- [x] Minimal-UI: Datumsauswahl + Liste freier Slots
+- **Definition of Done:** Alle 5 eBuSy-Vereine zeigen für heute bis +7 Tage korrekte freie Slots. Stichprobe: manueller Abgleich mit den Vereinsseiten. ✅ (30.12.2026, Abgleich TC RW Werne am 07.01.2027)
+- Bereits vorgezogen aus Phase 3/4: Filter (Zeitfenster, Halle/draußen, Gäste, Mindestdauer), Status-/Stand-Anzeige, Link-Einträge für nicht angebundene Vereine, Canary-Skript, `.env.example`
+- **Erkenntnisse aus der Umsetzung:**
+  - Die Außen-Module von TC Weitmar 09 und SV Langendreer leiten ohne Login auf die Anmeldung um → Status „Login erforderlich“ (beide sind laut Gastregel ohnehin nicht für Nichtmitglieder buchbar).
+  - eBuSy liefert teils Belegungen des Folgetags mit (Langendreer) und Tagesenden nach Mitternacht (`dayEnd: "00:00"`) → abgedeckt und getestet.
+  - TG 49 außen zeigt im Winter alle Plätze ohne Belegung → ohne Saisonkonfiguration wären das falsche „freie“ Plätze. Saisonangaben sind deshalb für live abgefragte Freiplätze Pflicht (Test in `config.test.ts`).
+  - Das Layout (Plätze/Öffnungszeiten) wird pro Wochentag 12 h gecacht → pro Tag und Facility meist nur ein Request.
+  - eBuSy zeigt Preise teils ohne Login (`priceZones`, `?prices-for=<id>`); Kandidat für eine spätere Preisanzeige.
+
+### Phase 2 – BookAndPlay (5 Vereine)
+
+- [ ] Spike: Datumsnavigation (Parameter oder Session-Link), Ressourcengruppen (`resGrp`), Halle/außen
+- [ ] Adapter + Fixture-Tests. Preise aus `title` übernehmen.
+- **DoD:** 10 Vereine live
+
+### Phase 3 – Active-Court + UI-Ausbau
+
+- [ ] Active-Court-Adapter (`area_id` = Platzgruppen)
+- [ ] Filter (Zeitfenster, Halle/außen, Belag, Gäste), Vereinsdetailseite, Status- und Stand-Anzeige, Leer- und Fehlerzustände
+- [ ] Link-Einträge für Vereine ohne Online-System (Wattenscheid, Gerthe, …)
+- [ ] Playwright-E2E für die Hauptflows
+- **DoD:** 12 Vereine live + Info-Einträge, mobil gut bedienbar
+
+### Phase 4 – Lokaler Dauerbetrieb und Robustheit
+
+- [ ] Start-Skripte (`npm start`), optional `docker-compose.yml`, `.env.example`
+- [ ] `npm run check:providers` (Canary, manuell oder per geplanter Aufgabe), Logging, Statusseite `/status` (welche Quelle funktioniert)
+- [ ] Optional: tennis-club.net-Spike (TC Bochum-Süd), RUB-Hochschulsport
+
+### Phase 5 – Ideen für später
+
+- Favoriten (lokal im Browser), „Benachrichtige mich, wenn 18–20 Uhr frei wird“ (braucht Crawler + DB + Push/E-Mail)
+- Kartenansicht, weitere Städte (Essen, Dortmund, Herne → gleiche Plattformen, nur Konfiguration)
+- Weitere Sportarten (Padel, Badminton) über dieselbe Adapter-Architektur
+
+## 6. Risiken
+
+| Risiko                                                                                        | Wahrscheinlichkeit | Auswirkung | Gegenmaßnahme                                                                                          |
+| --------------------------------------------------------------------------------------------- | ------------------ | ---------- | ------------------------------------------------------------------------------------------------------ |
+| Plattform sperrt den Abruf (rein privat geringes Risiko)                                      | niedrig            | mittel     | geringe Frequenz, Link-Fallback; bei Veröffentlichung Zustimmungsmodell (ADR-07)                       |
+| HTML- oder JSON-Struktur ändert sich                                                          | mittel             | mittel     | Adapter-Isolation, Fixture-Tests, Canary-Check                                                         |
+| IP-Blockade / WAF                                                                             | niedrig–mittel     | mittel     | geringe Frequenz, Cache, feste IP, ehrlicher User-Agent                                                |
+| Falsche Anzeige („frei“, aber Platz gesperrt, z. B. Sommer-Freiplätze im Winter, Medenspiele) | mittel             | mittel     | Saisonzeiten in der Konfiguration, Hinweis „Verbindlich ist die Vereinsseite“, Anzeige des Datenstands |
+| Personenbezogene Daten gelangen in Logs/UI                                                    | niedrig            | hoch       | Verwerfen im Adapter + Test, der das absichert                                                         |
+| Gastbuchungsregeln unklar                                                                     | hoch               | niedrig    | Feld `guests` pflegen, sonst „Bitte beim Verein erfragen“                                              |
+
+## 7. Getroffene Produktentscheidungen (30.12.2026)
+
+1. **Betrieb:** Nur lokal und privat beim Nutzer, nicht öffentlich → keine Zustimmungen, kein Hosting (ADR-07, ADR-08)
+2. **Platzarten:** Halle und Freiplätze gleichwertig (ADR-10)
+3. **Nutzer ist kein Vereinsmitglied** → Gastbuchbarkeit ist ein zentrales Merkmal: Filter standardmäßig aktiv, Gastregeln sind Pflichtfelder in der Recherche (ADR-10, Phase 0)
+
+Keine offenen Fragen.
+
+## 8. Änderungsprotokoll
+
+- 30.12.2026 – Erstfassung: Recherche Bochum, Plattformanalyse, ADR-01 bis ADR-10, Phasenplan
+- 30.12.2026 – Produktentscheidungen: lokaler, privater Betrieb (keine Zustimmungen, kein VPS), Halle + Freiplätze, Fokus auf Gastbuchbarkeit
+- 30.12.2026 – Phase 1 umgesetzt: Projektgerüst, Domäne, Vereinsregister mit Gastregeln, eBuSy-Adapter, Service mit Cache, UI, API, 220+ Tests (100 % Zeilenabdeckung). ADR-02/09 präzisiert (Intl statt date-fns, Logger-Schnittstelle statt pino).

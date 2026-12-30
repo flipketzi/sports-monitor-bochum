@@ -1,0 +1,112 @@
+import { buildClub, buildFacility, buildRegistry } from "@/testing/builders";
+import { loadRegistry, parseRegistry } from "./registry";
+import { isInSeason } from "./season";
+import { facilitySchema } from "./schema";
+
+describe("Vereinsregister data/clubs/bochum.json", () => {
+  it("ist gültig", () => {
+    const registry = loadRegistry();
+    expect(registry.city).toBe("Bochum");
+    expect(registry.clubs.length).toBeGreaterThan(10);
+  });
+
+  it("wird nur einmal geparst", () => {
+    expect(loadRegistry()).toBe(loadRegistry());
+  });
+
+  it("enthält Halle und Freiplätze", () => {
+    const kinds = new Set(loadRegistry().clubs.flatMap((c) => c.facilities.map((f) => f.kind)));
+    expect(kinds).toEqual(new Set(["indoor", "outdoor"]));
+  });
+
+  it("hinterlegt für jede Freiplatz-Facility mit Live-Abfrage eine Saison", () => {
+    const outdoorWithoutSeason = loadRegistry()
+      .clubs.flatMap((club) => club.facilities.map((facility) => ({ club, facility })))
+      .filter(({ facility }) => facility.kind === "outdoor" && facility.source.provider === "ebusy")
+      .filter(({ facility }) => !facility.season)
+      .map(({ club, facility }) => `${club.id}/${facility.id}`);
+    expect(outdoorWithoutSeason).toEqual([]);
+  });
+});
+
+describe("parseRegistry", () => {
+  it("akzeptiert ein minimales Register", () => {
+    expect(parseRegistry(buildRegistry())).toEqual(buildRegistry());
+  });
+
+  it("meldet doppelte Vereins- und Facility-IDs", () => {
+    const club = buildClub({ facilities: [buildFacility(), buildFacility()] });
+    expect(() => parseRegistry(buildRegistry([club, club]), "test.json")).toThrow(
+      /test\.json[\s\S]*Doppelte Vereins-ID: test-club[\s\S]*Doppelte Facility-ID "halle"/,
+    );
+  });
+
+  it("lehnt unbekannte Felder ab (Tippfehler-Schutz)", () => {
+    const club = { ...buildClub(), webiste: "https://x.de" };
+    expect(() => parseRegistry(buildRegistry([club]))).toThrow(/webiste/);
+  });
+
+  it("lehnt einen Verein ohne Facilities ab", () => {
+    expect(() => parseRegistry(buildRegistry([buildClub({ facilities: [] })]))).toThrow();
+  });
+});
+
+describe("facilitySchema", () => {
+  const parse = (overrides: object) =>
+    facilitySchema.safeParse({ ...buildFacility(), ...overrides });
+
+  it.each([
+    [{ provider: "ebusy", host: "tc.ebusy.de", path: "/court-module/1" }, true],
+    [{ provider: "ebusy", host: "evil.example.com", path: "/court-module/1" }, false],
+    [{ provider: "ebusy", host: "tc.ebusy.de", path: "court-module" }, false],
+    [{ provider: "ebusy", host: "tc.ebusy.de", path: "/x", extra: 1 }, false],
+    [{ provider: "bookandplay", url: "https://www.bookandplay.de/x" }, true],
+    [{ provider: "bookandplay", url: "keine-url" }, false],
+    [{ provider: "manual" }, true],
+    [{ provider: "manual", contact: "Tel. 0234 123" }, true],
+    [{ provider: "unbekannt", url: "https://x.de" }, false],
+  ])("Quelle %j gültig: %s", (source, valid) => {
+    expect(parse({ source }).success).toBe(valid);
+  });
+
+  it.each([
+    [{ from: "04-01", to: "10-31" }, true],
+    [{ from: "10-01", to: "04-30" }, true],
+    [{ from: "02-30", to: "10-31" }, false],
+    [{ from: "4-1", to: "10-31" }, false],
+  ])("Saison %j gültig: %s", (season, valid) => {
+    expect(parse({ season }).success).toBe(valid);
+  });
+
+  it("verlangt eine gültige Gastregel", () => {
+    expect(parse({ guests: { access: "vielleicht" } }).success).toBe(false);
+    expect(parse({ guests: { access: "yes", priceEurPerHour: -5 } }).success).toBe(false);
+  });
+});
+
+describe("isInSeason", () => {
+  const summer = { from: "04-01", to: "10-31" };
+  const winter = { from: "10-01", to: "04-30" };
+
+  it("gilt ohne Saison immer", () => {
+    expect(isInSeason(undefined, "2027-01-07")).toBe(true);
+  });
+
+  it.each([
+    ["2027-03-31", false],
+    ["2027-04-01", true],
+    ["2027-10-31", true],
+    ["2027-11-01", false],
+  ])("Sommersaison am %s: %s", (date, expected) => {
+    expect(isInSeason(summer, date)).toBe(expected);
+  });
+
+  it.each([
+    ["2027-01-07", true],
+    ["2027-04-30", true],
+    ["2027-05-01", false],
+    ["2027-10-01", true],
+  ])("jahresübergreifende Wintersaison am %s: %s", (date, expected) => {
+    expect(isInSeason(winter, date)).toBe(expected);
+  });
+});
