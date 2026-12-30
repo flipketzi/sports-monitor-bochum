@@ -32,7 +32,7 @@ export function buildClub(overrides: Partial<Club> = {}): Club {
 }
 
 export function buildRegistry(clubs: Club[] = [buildClub()]): Registry {
-  return { city: "Bochum", timeZone: "Europe/Berlin", clubs };
+  return { city: "Bochum", timeZone: "Europe/Berlin", places: [], clubs };
 }
 
 export function buildSchedule(overrides: Partial<DaySchedule> = {}): DaySchedule {

@@ -10,7 +10,7 @@ describe("parseQuery", () => {
 
   it("liest alle Parameter aus URLSearchParams", () => {
     const params = new URLSearchParams(
-      "date=2027-01-09&from=18&to=21&kind=outdoor&guests=all&min=90",
+      "date=2027-01-09&from=18&to=21&kind=outdoor&guests=all&min=90&fav=only&sort=distance",
     );
     expect(parseQuery(params, today)).toEqual({
       date: "2027-01-09",
@@ -19,6 +19,8 @@ describe("parseQuery", () => {
       kind: "outdoor",
       guests: "all",
       minDuration: 90,
+      favorites: "only",
+      sort: "distance",
     });
   });
 
@@ -28,7 +30,16 @@ describe("parseQuery", () => {
 
   it("fällt bei ungültigen Werten still auf Standards zurück", () => {
     const query = parseQuery(
-      { date: "gestern", from: "x", to: "99", kind: "beach", guests: "maybe", min: "45" },
+      {
+        date: "gestern",
+        from: "x",
+        to: "99",
+        kind: "beach",
+        guests: "maybe",
+        min: "45",
+        fav: "ja",
+        sort: "name",
+      },
       today,
     );
     expect(query).toEqual(defaultQuery(today));
@@ -55,6 +66,8 @@ describe("toSearchParams / queryHref", () => {
     expect(queryHref(defaultQuery(today), today)).toBe("/");
     const query = { ...defaultQuery(today), date: "2027-01-08", fromHour: 18, toHour: 21 };
     expect(queryHref(query, today)).toBe("/?date=2027-01-08&from=18&to=21");
+    expect(queryHref(query, today, "/woche")).toBe("/woche?date=2027-01-08&from=18&to=21");
+    expect(queryHref(defaultQuery(today), today, "/woche")).toBe("/woche");
   });
 
   it("ist die Umkehrung von parseQuery", () => {
@@ -65,6 +78,8 @@ describe("toSearchParams / queryHref", () => {
       kind: "indoor" as const,
       guests: "all" as const,
       minDuration: 120,
+      favorites: "only" as const,
+      sort: "distance" as const,
     };
     expect(parseQuery(toSearchParams(query, today), today)).toEqual(query);
   });

@@ -3,11 +3,15 @@ import { addDays, diffDays, isIsoDate, type IsoDate } from "./time";
 
 export const KIND_FILTERS = ["all", "indoor", "outdoor"] as const;
 export const GUEST_FILTERS = ["only", "all"] as const;
+export const FAVORITE_FILTERS = ["all", "only"] as const;
+export const SORT_ORDERS = ["free", "distance", "price"] as const;
 export const MIN_DURATIONS = [30, 60, 90, 120] as const;
 export const MAX_DAYS_AHEAD = 14;
 
 export type KindFilter = (typeof KIND_FILTERS)[number];
 export type GuestFilter = (typeof GUEST_FILTERS)[number];
+export type FavoriteFilter = (typeof FAVORITE_FILTERS)[number];
+export type SortOrder = (typeof SORT_ORDERS)[number];
 
 /** Filter der Übersicht. Alle Werte sind in der URL abgebildet (teilbare Links). */
 export interface AvailabilityQuery {
@@ -20,10 +24,26 @@ export interface AvailabilityQuery {
   guests: GuestFilter;
   /** Mindestlänge eines freien Fensters in Minuten. */
   minDuration: number;
+  /** "only": nur als Favorit markierte Vereine. */
+  favorites: FavoriteFilter;
+  /**
+   * "free": meiste freie Zeit zuerst; "distance": nächste zuerst (braucht einen Startpunkt);
+   * "price": günstigster freier Platz zuerst (nur Tagesansicht, Vereine ohne Preis am Ende).
+   */
+  sort: SortOrder;
 }
 
 export function defaultQuery(today: IsoDate): AvailabilityQuery {
-  return { date: today, fromHour: 6, toHour: 24, kind: "all", guests: "only", minDuration: 60 };
+  return {
+    date: today,
+    fromHour: 6,
+    toHour: 24,
+    kind: "all",
+    guests: "only",
+    minDuration: 60,
+    favorites: "all",
+    sort: "free",
+  };
 }
 
 type RawParams = URLSearchParams | Record<string, string | string[] | undefined>;
@@ -68,6 +88,8 @@ export function parseQuery(params: RawParams, today: IsoDate): AvailabilityQuery
       "min",
       defaults.minDuration,
     ),
+    favorites: pick(z.enum(FAVORITE_FILTERS), "fav", defaults.favorites),
+    sort: pick(z.enum(SORT_ORDERS), "sort", defaults.sort),
   };
 }
 
@@ -89,10 +111,12 @@ export function toSearchParams(query: AvailabilityQuery, today: IsoDate): URLSea
   if (query.kind !== defaults.kind) params.set("kind", query.kind);
   if (query.guests !== defaults.guests) params.set("guests", query.guests);
   if (query.minDuration !== defaults.minDuration) params.set("min", String(query.minDuration));
+  if (query.favorites !== defaults.favorites) params.set("fav", query.favorites);
+  if (query.sort !== defaults.sort) params.set("sort", query.sort);
   return params;
 }
 
-export function queryHref(query: AvailabilityQuery, today: IsoDate): string {
+export function queryHref(query: AvailabilityQuery, today: IsoDate, path = "/"): string {
   const search = toSearchParams(query, today).toString();
-  return search ? `/?${search}` : "/";
+  return search ? `${path}?${search}` : path;
 }

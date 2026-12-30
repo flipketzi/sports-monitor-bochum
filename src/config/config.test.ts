@@ -37,6 +37,22 @@ describe("Vereinsregister data/clubs/bochum.json", () => {
     expect(outdoorWithoutSeason).toEqual([]);
   });
 
+  it("kennt für jeden Verein Adresse und Lage innerhalb Bochums", () => {
+    for (const club of loadRegistry().clubs) {
+      expect(club.address, club.id).toMatch(/\b4\d{4} Bochum$/);
+      expect(club.geo?.lat, club.id).toBeGreaterThan(51.4);
+      expect(club.geo?.lat, club.id).toBeLessThan(51.54);
+      expect(club.geo?.lon, club.id).toBeGreaterThan(7.1);
+      expect(club.geo?.lon, club.id).toBeLessThan(7.35);
+    }
+  });
+
+  it("bietet Stadtteile als Startpunkte", () => {
+    const places = loadRegistry().places;
+    expect(places.length).toBeGreaterThan(20);
+    expect(places.map((place) => place.name)).toContain("Innenstadt");
+  });
+
   it("verweist nur auf vorhandene Logo-Dateien", () => {
     const missing = loadRegistry()
       .clubs.flatMap((club) => (club.logo ? [club.logo] : []))
@@ -63,6 +79,22 @@ describe("parseRegistry", () => {
     const club = buildClub({ facilities: [buildFacility(), buildFacility()] });
     expect(() => parseRegistry(buildRegistry([club, club]), "test.json")).toThrow(
       /test\.json[\s\S]*Doppelte Vereins-ID: test-club[\s\S]*Doppelte Facility-ID "halle"/,
+    );
+  });
+
+  it("meldet doppelte Startpunkte und ergänzt fehlende als leere Liste", () => {
+    const place = { id: "mitte", name: "Mitte", lat: 51.48, lon: 7.22 };
+    expect(() => parseRegistry({ ...buildRegistry(), places: [place, place] })).toThrow(
+      /Doppelte Startpunkt-ID: mitte/,
+    );
+    const withoutPlaces: Partial<ReturnType<typeof buildRegistry>> = buildRegistry();
+    delete withoutPlaces.places;
+    expect(parseRegistry(withoutPlaces).places).toEqual([]);
+  });
+
+  it("prüft Koordinaten", () => {
+    expect(() => parseRegistry(buildRegistry([buildClub({ geo: { lat: 120, lon: 7 } })]))).toThrow(
+      /Ungültiges Vereinsregister/,
     );
   });
 

@@ -39,11 +39,26 @@ export const facilitySchema = z.strictObject({
   source: facilitySourceSchema,
 });
 
+/** WGS84-Koordinaten (Dezimalgrad). */
+export const geoSchema = z.strictObject({
+  lat: z.number().min(-90).max(90),
+  lon: z.number().min(-180).max(180),
+});
+
+/** Wählbarer Startpunkt für Entfernungen, z. B. ein Stadtteil-Mittelpunkt. */
+export const placeSchema = z.strictObject({
+  id: slug,
+  name: z.string().min(1),
+  ...geoSchema.shape,
+});
+
 export const clubSchema = z.strictObject({
   id: slug,
   name: z.string().min(1),
   district: z.string().min(1),
   address: z.string().min(1).optional(),
+  /** Lage der Anlage (für Entfernung und Routenlink). */
+  geo: geoSchema.optional(),
   website: z.url().optional(),
   /** Vereinslogo unter `public/logos/`, z. B. `/logos/tc-rechen.png`. */
   logo: z
@@ -63,11 +78,18 @@ export const registrySchema = z
   .strictObject({
     city: z.string().min(1),
     timeZone: z.string().min(1),
+    /** Stadtmitte – Bezugspunkt der Regenvorhersage (eine Abfrage für die ganze Stadt). */
+    center: geoSchema.optional(),
+    /** Startpunkte für die Entfernungsanzeige (Stadtteile). */
+    places: z.array(placeSchema).default([]),
     clubs: z.array(clubSchema).min(1),
   })
   .superRefine((registry, ctx) => {
     for (const id of findDuplicates(registry.clubs.map((club) => club.id))) {
       ctx.addIssue({ code: "custom", message: `Doppelte Vereins-ID: ${id}`, path: ["clubs"] });
+    }
+    for (const id of findDuplicates(registry.places.map((place) => place.id))) {
+      ctx.addIssue({ code: "custom", message: `Doppelte Startpunkt-ID: ${id}`, path: ["places"] });
     }
     registry.clubs.forEach((club, index) => {
       for (const id of findDuplicates(club.facilities.map((facility) => facility.id))) {
@@ -86,3 +108,5 @@ export type GuestPolicy = z.infer<typeof guestPolicySchema>;
 export type Facility = z.infer<typeof facilitySchema>;
 export type Club = z.infer<typeof clubSchema>;
 export type Registry = z.infer<typeof registrySchema>;
+export type GeoPoint = z.infer<typeof geoSchema>;
+export type Place = z.infer<typeof placeSchema>;

@@ -1,12 +1,190 @@
 {
   "city": "Bochum",
   "timeZone": "Europe/Berlin",
+  "center": {
+    "lat": 51.4818,
+    "lon": 7.2197
+  },
+  "places": [
+    {
+      "id": "altenbochum",
+      "name": "Altenbochum",
+      "lat": 51.473,
+      "lon": 7.2472
+    },
+    {
+      "id": "bergen",
+      "name": "Bergen",
+      "lat": 51.5161,
+      "lon": 7.2399
+    },
+    {
+      "id": "dahlhausen",
+      "name": "Dahlhausen",
+      "lat": 51.4314,
+      "lon": 7.1471
+    },
+    {
+      "id": "ehrenfeld",
+      "name": "Ehrenfeld",
+      "lat": 51.4709,
+      "lon": 7.216
+    },
+    {
+      "id": "eppendorf",
+      "name": "Eppendorf",
+      "lat": 51.4545,
+      "lon": 7.1708
+    },
+    {
+      "id": "gerthe",
+      "name": "Gerthe",
+      "lat": 51.5181,
+      "lon": 7.2865
+    },
+    {
+      "id": "grumme",
+      "name": "Grumme",
+      "lat": 51.5,
+      "lon": 7.2331
+    },
+    {
+      "id": "hamme",
+      "name": "Hamme",
+      "lat": 51.4913,
+      "lon": 7.193
+    },
+    {
+      "id": "harpen",
+      "name": "Harpen",
+      "lat": 51.4938,
+      "lon": 7.2781
+    },
+    {
+      "id": "hiltrop",
+      "name": "Hiltrop",
+      "lat": 51.5154,
+      "lon": 7.2596
+    },
+    {
+      "id": "hofstede",
+      "name": "Hofstede",
+      "lat": 51.5054,
+      "lon": 7.1971
+    },
+    {
+      "id": "hordel",
+      "name": "Hordel",
+      "lat": 51.4997,
+      "lon": 7.168
+    },
+    {
+      "id": "innenstadt",
+      "name": "Innenstadt",
+      "lat": 51.4818,
+      "lon": 7.2197
+    },
+    {
+      "id": "kornharpen",
+      "name": "Kornharpen",
+      "lat": 51.4908,
+      "lon": 7.2682
+    },
+    {
+      "id": "laer",
+      "name": "Laer",
+      "lat": 51.469,
+      "lon": 7.2716
+    },
+    {
+      "id": "langendreer",
+      "name": "Langendreer",
+      "lat": 51.4722,
+      "lon": 7.3212
+    },
+    {
+      "id": "leithe",
+      "name": "Leithe",
+      "lat": 51.4792,
+      "lon": 7.1107
+    },
+    {
+      "id": "linden",
+      "name": "Linden",
+      "lat": 51.4275,
+      "lon": 7.1686
+    },
+    {
+      "id": "querenburg",
+      "name": "Querenburg",
+      "lat": 51.45,
+      "lon": 7.2712
+    },
+    {
+      "id": "riemke",
+      "name": "Riemke",
+      "lat": 51.5115,
+      "lon": 7.2128
+    },
+    {
+      "id": "sevinghausen",
+      "name": "Sevinghausen",
+      "lat": 51.461,
+      "lon": 7.1251
+    },
+    {
+      "id": "steinkuhl",
+      "name": "Steinkuhl",
+      "lat": 51.4587,
+      "lon": 7.2542
+    },
+    {
+      "id": "stiepel",
+      "name": "Stiepel",
+      "lat": 51.4273,
+      "lon": 7.2409
+    },
+    {
+      "id": "wattenscheid",
+      "name": "Wattenscheid",
+      "lat": 51.4817,
+      "lon": 7.1357
+    },
+    {
+      "id": "weitmar",
+      "name": "Weitmar",
+      "lat": 51.4495,
+      "lon": 7.1991
+    },
+    {
+      "id": "werne",
+      "name": "Werne",
+      "lat": 51.4884,
+      "lon": 7.3053
+    },
+    {
+      "id": "westenfeld",
+      "name": "Westenfeld",
+      "lat": 51.4706,
+      "lon": 7.1482
+    },
+    {
+      "id": "wiemelhausen",
+      "name": "Wiemelhausen",
+      "lat": 51.4588,
+      "lon": 7.2274
+    }
+  ],
   "clubs": [
     {
       "id": "tg-bochum-49",
       "name": "TG Bochum 1949",
       "district": "Ostfeldmark",
       "address": "Ostfeldmark 11, 44793 Bochum",
+      "geo": {
+        "lat": 51.4672,
+        "lon": 7.1714
+      },
       "website": "https://tg49.de",
       "logo": "/logos/tg-bochum-49.png",
       "facilities": [
@@ -52,6 +230,11 @@
       "id": "tc-suedpark",
       "name": "TC Südpark",
       "district": "Wiemelhausen",
+      "address": "Stiepeler Str. 69c, 44799 Bochum",
+      "geo": {
+        "lat": 51.4516,
+        "lon": 7.2419
+      },
       "website": "https://www.tc-suedpark.de",
       "logo": "/logos/tc-suedpark.svg",
       "facilities": [
@@ -95,6 +278,11 @@
       "id": "tc-weitmar-09",
       "name": "TC Weitmar 09",
       "district": "Weitmar",
+      "address": "Erbstollen 14, 44797 Bochum",
+      "geo": {
+        "lat": 51.4382,
+        "lon": 7.2134
+      },
       "website": "https://tennis-bochum-tcweitmar09.de",
       "logo": "/logos/tc-weitmar-09.png",
       "facilities": [
@@ -140,6 +328,10 @@
       "name": "SV Langendreer 04/13",
       "district": "Langendreer",
       "address": "Am Leithenhaus 14, 44892 Bochum",
+      "geo": {
+        "lat": 51.4778,
+        "lon": 7.3289
+      },
       "website": "https://www.svlangendreer04.de",
       "logo": "/logos/sv-langendreer-04.png",
       "facilities": [
@@ -183,6 +375,10 @@
       "name": "TC Rot-Weiß Bochum-Werne",
       "district": "Werne",
       "address": "Werner Hellweg 566, 44894 Bochum",
+      "geo": {
+        "lat": 51.4935,
+        "lon": 7.3186
+      },
       "website": "https://www.tc-rw-bochum-werne.de",
       "logo": "/logos/tc-rw-werne.png",
       "facilities": [
@@ -207,6 +403,11 @@
       "id": "tc-freigrafendamm",
       "name": "TC Freigrafendamm",
       "district": "Altenbochum",
+      "address": "Wirmerstr. 14, 44803 Bochum",
+      "geo": {
+        "lat": 51.4769,
+        "lon": 7.2468
+      },
       "website": "https://tcf-bochum.de",
       "logo": "/logos/tc-freigrafendamm.png",
       "facilities": [
@@ -264,6 +465,11 @@
       "id": "tc-rechen",
       "name": "TC Rechen im Wiesental",
       "district": "Innenstadt",
+      "address": "Wiesenstr. 15, 44789 Bochum",
+      "geo": {
+        "lat": 51.4577,
+        "lon": 7.2148
+      },
       "website": "https://www.tc-rechen.de",
       "logo": "/logos/tc-rechen.png",
       "facilities": [
@@ -305,6 +511,11 @@
       "id": "tg-friederika",
       "name": "TG Friederika",
       "district": "Altenbochum",
+      "address": "Paulstr. 43, 44803 Bochum",
+      "geo": {
+        "lat": 51.4614,
+        "lon": 7.2379
+      },
       "website": "https://www.tgfriederika.de",
       "facilities": [
         {
@@ -324,7 +535,9 @@
             "provider": "bookandplay",
             "clubId": "WTV-996633",
             "tab": "Freiplätze",
-            "ignoreCourts": ["Bouleplatz"]
+            "ignoreCourts": [
+              "Bouleplatz"
+            ]
           }
         }
       ]
@@ -334,6 +547,10 @@
       "name": "TC Rot-Weiß Stiepel 1925",
       "district": "Stiepel",
       "address": "Kemnader Str. 145, 44797 Bochum",
+      "geo": {
+        "lat": 51.4347,
+        "lon": 7.2293
+      },
       "website": "https://www.tcrwstiepel.de",
       "logo": "/logos/tc-rw-stiepel.png",
       "facilities": [
@@ -378,6 +595,10 @@
       "name": "THC im VfL Bochum 1848",
       "district": "Grumme",
       "address": "Quellenweg 3, 44791 Bochum",
+      "geo": {
+        "lat": 51.4911,
+        "lon": 7.2388
+      },
       "website": "https://www.vflbochum-tennis.de",
       "logo": "/logos/thc-vfl-bochum.png",
       "facilities": [
@@ -402,6 +623,11 @@
       "id": "tc-gw-bochum",
       "name": "TC Grün-Weiß Bochum 1973",
       "district": "Ostfeldmark",
+      "address": "Im Zugfeld 74, 44793 Bochum",
+      "geo": {
+        "lat": 51.4976,
+        "lon": 7.165
+      },
       "website": "https://www.gwbo.de",
       "logo": "/logos/tc-gw-bochum.png",
       "facilities": [
@@ -427,6 +653,10 @@
       "name": "TC Blau-Weiß Harpen",
       "district": "Harpen",
       "address": "Gerther Str. 225, 44805 Bochum",
+      "geo": {
+        "lat": 51.5053,
+        "lon": 7.2849
+      },
       "website": "https://tcbwharpen.de",
       "logo": "/logos/tc-bw-harpen.png",
       "facilities": [
@@ -452,6 +682,10 @@
       "name": "TC Bochum-Süd",
       "district": "Linden",
       "address": "Halfmannswiese 70, 44879 Bochum",
+      "geo": {
+        "lat": 51.4302,
+        "lon": 7.1603
+      },
       "website": "https://www.tc-bochum-sued.de",
       "logo": "/logos/tc-bochum-sued.png",
       "facilities": [
@@ -476,6 +710,10 @@
       "name": "TC Rot-Weiß Wattenscheid 1949",
       "district": "Wattenscheid",
       "address": "Berliner Str. 11, 44866 Bochum",
+      "geo": {
+        "lat": 51.48,
+        "lon": 7.129
+      },
       "website": "http://tcrwwat.de",
       "logo": "/logos/tc-rw-wattenscheid.png",
       "facilities": [
