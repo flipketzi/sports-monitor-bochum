@@ -5,14 +5,21 @@ import { clampDate, queryHref, type AvailabilityQuery } from "@/domain/query";
 import { addDays, formatGermanDate, type IsoDate } from "@/domain/time";
 import { BallArt, ChevronIcon, CourtArt } from "./art";
 import { ClubCard } from "./ClubCard";
+import type { RainHour } from "@/domain/weather";
+import type { FavoriteControl } from "./Favorites";
+import { ViewOptions, type LocationControl } from "./ViewOptions";
 import { FilterBar } from "./FilterBar";
 import { relativeDayLabel } from "./format";
+import { SiteNav } from "./SiteHeader";
 
 interface AvailabilityViewProps {
   day: DayAvailability;
   query: AvailabilityQuery;
   today: IsoDate;
   timeZone: string;
+  favorites?: FavoriteControl;
+  location?: LocationControl;
+  rain?: RainHour[] | undefined;
 }
 
 function summarize(day: DayAvailability) {
@@ -27,7 +34,15 @@ function summarize(day: DayAvailability) {
 const dayLinkClass =
   "grid size-10 place-items-center rounded-full bg-court-line/10 text-court-line hover:bg-court-line/20 focus-visible:outline-2 focus-visible:outline-ball aria-disabled:pointer-events-none aria-disabled:opacity-30";
 
-export function AvailabilityView({ day, query, today, timeZone }: AvailabilityViewProps) {
+export function AvailabilityView({
+  day,
+  query,
+  today,
+  timeZone,
+  favorites,
+  location,
+  rain,
+}: AvailabilityViewProps) {
   const { clubs, windows } = summarize(day);
   const previous = clampDate(addDays(query.date, -1), today);
   const next = clampDate(addDays(query.date, 1), today);
@@ -38,7 +53,10 @@ export function AvailabilityView({ day, query, today, timeZone }: AvailabilityVi
     <>
       <header className="relative isolate overflow-hidden bg-court text-court-line">
         <CourtArt className="absolute top-1/2 -right-24 -z-10 hidden w-[46rem] -translate-y-1/2 rotate-[-8deg] text-court-line/15 md:block" />
-        <div className="mx-auto max-w-[100rem] px-4 pt-8 pb-6 sm:px-8 lg:pt-12">
+        <div className="mx-auto max-w-[100rem] px-4 pt-5 pb-6 sm:px-8">
+          <div className="mb-4 flex justify-end lg:mb-2">
+            <SiteNav current="/" />
+          </div>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="flex items-center gap-4">
               <BallArt className="ball-drop size-12 shrink-0 sm:size-16" />
@@ -105,15 +123,35 @@ export function AvailabilityView({ day, query, today, timeZone }: AvailabilityVi
           </p>
         </div>
 
+        {(favorites || location) && (
+          <ViewOptions
+            query={query}
+            today={today}
+            path="/"
+            favorites={favorites?.favorites}
+            location={location}
+            priceSort
+          />
+        )}
+
         {day.clubs.length === 0 ? (
           <p className="rounded-xl border border-dashed border-line p-8 text-center text-ink-muted">
-            Keine Anlage passt zu den Filtern. Versuche „Alle“ bei Platzart oder „Buchbar für:
-            Alle“.
+            {query.favorites === "only" && favorites?.favorites.size === 0
+              ? "Noch keine Favoriten. Markiere Vereine mit dem Stern neben dem Namen."
+              : "Keine Anlage passt zu den Filtern. Versuche „Alle“ bei Platzart oder „Buchbar für: Alle“."}
           </p>
         ) : (
           <div className="space-y-3">
             {day.clubs.map((club) => (
-              <ClubCard key={club.club.id} availability={club} timeZone={timeZone} axis={axis} />
+              <ClubCard
+                key={club.club.id}
+                availability={club}
+                timeZone={timeZone}
+                axis={axis}
+                {...(favorites ? { favorites } : {})}
+                start={location?.start}
+                rain={rain}
+              />
             ))}
           </div>
         )}

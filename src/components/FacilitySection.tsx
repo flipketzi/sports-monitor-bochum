@@ -1,6 +1,8 @@
 import { useId, type CSSProperties } from "react";
 import type { FacilityAvailability } from "@/domain/availability";
 import type { TimeRange } from "@/domain/model";
+import { formatPriceSpan, priceSpan } from "@/domain/prices";
+import { rainyRanges, type RainHour } from "@/domain/weather";
 import { ExternalIcon, IndoorIcon, OutdoorIcon } from "./art";
 import { formatClock, formatRange, GUEST_LABELS, KIND_LABELS, statusMessage } from "./format";
 import { axisHours, axisLabels, barPosition } from "./timeline";
@@ -19,6 +21,8 @@ interface FacilitySectionProps {
   timeZone: string;
   /** Sichtbarer Zeitraum der Zeitleisten (entspricht dem Filter „Von/Bis“). */
   axis?: TimeRange;
+  /** Stündliche Regenvorhersage (nur für Freiplätze übergeben). */
+  rain?: RainHour[] | undefined;
 }
 
 /**
@@ -29,12 +33,14 @@ export function FacilitySection({
   availability,
   timeZone,
   axis = DEFAULT_AXIS,
+  rain,
 }: FacilitySectionProps) {
   const { facility, courts, status, bookingUrl, bookingUrlHasDate, fetchedAt } = availability;
   const message = statusMessage(status, courts.length > 0);
   const headingId = useId();
   const KindIcon = facility.kind === "indoor" ? IndoorIcon : OutdoorIcon;
   const trackStyle = { backgroundSize: `${100 / axisHours(axis)}% 100%` } satisfies CSSProperties;
+  const hasPrices = courts.some((entry) => priceSpan(entry.prices, entry.free) !== undefined);
 
   return (
     <section aria-labelledby={headingId} className="py-4 first:pt-0 last:pb-0">
@@ -73,58 +79,74 @@ export function FacilitySection({
               </span>
             ))}
           </div>
+          {rain && <RainRow hours={rain} axis={axis} />}
           <ul className="space-y-1.5" aria-label={`Freie Zeiten ${facility.label}`}>
-            {courts.map(({ court, free }) => (
-              <li
-                key={court.id}
-                className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-0"
-              >
-                <span className="text-sm leading-tight text-ink sm:w-32 sm:shrink-0 sm:pr-3">
-                  {court.name}
-                  {court.description && (
-                    <span className="block text-xs text-ink-muted">{court.description}</span>
-                  )}
-                </span>
-                <span
-                  className="flex min-h-8 flex-1 flex-wrap gap-1.5 rounded-md sm:relative sm:block sm:h-8 sm:bg-track sm:bg-[linear-gradient(to_right,var(--color-track-tick)_1px,transparent_1px)]"
-                  style={trackStyle}
+            {courts.map(({ court, free, prices }) => {
+              const courtPrice = priceSpan(prices, free);
+              return (
+                <li
+                  key={court.id}
+                  className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-0"
                 >
-                  {free.map((range) => {
-                    const { left, width } = barPosition(range, axis);
-                    const label = formatRange(range);
-                    const position = {
-                      "--left": `${left}%`,
-                      "--width": `${width}%`,
-                    } as CSSProperties;
-                    const barClass =
-                      "inline-flex h-8 items-center justify-center overflow-hidden whitespace-nowrap rounded-md bg-ball px-2 text-sm font-semibold font-stretch-condensed tabular-nums text-on-ball sm:absolute sm:inset-y-0 sm:left-(--left) sm:w-(--width) sm:px-1 sm:text-xs 2xl:text-sm";
-                    return bookingUrl ? (
-                      <a
-                        key={range.start}
-                        href={bookingUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title={`${court.name}: frei ${label} – beim Verein buchen`}
-                        className={`${barClass} hover:bg-ball-strong focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-court`}
-                        style={position}
-                      >
-                        {label}
-                      </a>
-                    ) : (
-                      <span
-                        key={range.start}
-                        title={`frei ${label}`}
-                        className={barClass}
-                        style={position}
-                      >
-                        {label}
+                  <span className="text-sm leading-tight text-ink sm:w-32 sm:shrink-0 sm:pr-3">
+                    {court.name}
+                    {court.description && (
+                      <span className="block text-xs text-ink-muted">{court.description}</span>
+                    )}
+                    {courtPrice && (
+                      <span className="block text-xs text-ink-muted tabular-nums">
+                        {formatPriceSpan(courtPrice)}
                       </span>
-                    );
-                  })}
-                </span>
-              </li>
-            ))}
+                    )}
+                  </span>
+                  <span
+                    className="flex min-h-8 flex-1 flex-wrap gap-1.5 rounded-md sm:relative sm:block sm:h-8 sm:bg-track sm:bg-[linear-gradient(to_right,var(--color-track-tick)_1px,transparent_1px)]"
+                    style={trackStyle}
+                  >
+                    {free.map((range) => {
+                      const { left, width } = barPosition(range, axis);
+                      const label = formatRange(range);
+                      const windowPrice = priceSpan(prices, [range]);
+                      const priceNote = windowPrice ? `, ${formatPriceSpan(windowPrice)}` : "";
+                      const position = {
+                        "--left": `${left}%`,
+                        "--width": `${width}%`,
+                      } as CSSProperties;
+                      const barClass =
+                        "inline-flex h-8 items-center justify-center overflow-hidden whitespace-nowrap rounded-md bg-ball px-2 text-sm font-semibold font-stretch-condensed tabular-nums text-on-ball sm:absolute sm:inset-y-0 sm:left-(--left) sm:w-(--width) sm:px-1 sm:text-xs 2xl:text-sm";
+                      return bookingUrl ? (
+                        <a
+                          key={range.start}
+                          href={bookingUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={`${court.name}: frei ${label}${priceNote} – beim Verein buchen`}
+                          className={`${barClass} hover:bg-ball-strong focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-court`}
+                          style={position}
+                        >
+                          {label}
+                        </a>
+                      ) : (
+                        <span
+                          key={range.start}
+                          title={`frei ${label}${priceNote}`}
+                          className={barClass}
+                          style={position}
+                        >
+                          {label}
+                        </span>
+                      );
+                    })}
+                  </span>
+                </li>
+              );
+            })}
           </ul>
+          {hasPrices && (
+            <p className="mt-2 text-xs text-ink-muted">
+              €/h laut Buchungssystem ohne Anmeldung, ohne Gewähr; Gastpreise können abweichen.
+            </p>
+          )}
         </div>
       )}
 
@@ -157,5 +179,37 @@ export function FacilitySection({
         {fetchedAt && <span>Stand {formatClock(fetchedAt, timeZone)} Uhr</span>}
       </div>
     </section>
+  );
+}
+
+/** Dezente Regenzeile über den Zeitleisten der Freiplätze (Open-Meteo, Wahrscheinlichkeit ≥ 50 %). */
+function RainRow({ hours, axis }: { hours: RainHour[]; axis: TimeRange }) {
+  const ranges = rainyRanges(hours, axis);
+  if (ranges.length === 0) {
+    return <p className="mb-1.5 text-xs text-ink-muted sm:ml-32">Kein Regen erwartet</p>;
+  }
+  const summary = ranges
+    .map((range) => `${formatRange(range)} Uhr (bis ${range.probability} %)`)
+    .join(", ");
+  return (
+    <div className="mb-1.5 flex flex-col gap-1 sm:flex-row sm:items-center">
+      <span className="text-xs font-semibold text-rain sm:w-32 sm:shrink-0 sm:pr-3">
+        Regenrisiko
+      </span>
+      <span className="text-xs text-rain sm:sr-only">{summary}</span>
+      <span aria-hidden="true" className="relative hidden h-2 flex-1 sm:block">
+        {ranges.map((range) => {
+          const { left, width } = barPosition(range, axis);
+          return (
+            <span
+              key={range.start}
+              title={`Regen wahrscheinlich ${formatRange(range)} (bis ${range.probability} %)`}
+              className="absolute inset-y-0 rounded-full bg-rain/70"
+              style={{ left: `${left}%`, width: `${width}%` }}
+            />
+          );
+        })}
+      </span>
+    </div>
   );
 }

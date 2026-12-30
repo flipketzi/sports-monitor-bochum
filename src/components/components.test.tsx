@@ -11,6 +11,70 @@ const today = "2027-01-07";
 const TZ = "Europe/Berlin";
 
 describe("FacilitySection", () => {
+  it("zeigt Preise je Platz und je Zeitfenster samt Hinweis", () => {
+    const availability = buildFacilityAvailability({
+      courts: [
+        {
+          court: { id: "1", name: "Platz 1" },
+          free: [
+            { start: 18 * 60, end: 20 * 60 },
+            { start: 21 * 60, end: 22 * 60 },
+          ],
+          prices: [
+            { start: 18 * 60, end: 19 * 60, cents: 1900 },
+            { start: 19 * 60, end: 20 * 60, cents: 2100 },
+          ],
+        },
+      ],
+    });
+    render(<FacilitySection availability={availability} timeZone={TZ} />);
+    expect(screen.getByText("19–21 €/h")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "18:00–20:00" })).toHaveAttribute(
+      "title",
+      "Platz 1: frei 18:00–20:00, 19–21 €/h – beim Verein buchen",
+    );
+    expect(screen.getByRole("link", { name: "21:00–22:00" })).toHaveAttribute(
+      "title",
+      "Platz 1: frei 21:00–22:00 – beim Verein buchen",
+    );
+    expect(screen.getByText(/€\/h laut Buchungssystem ohne Anmeldung/)).toBeInTheDocument();
+  });
+
+  it("markiert wahrscheinlichen Regen über den Zeitleisten", () => {
+    const rain = [
+      { start: 17 * 60, probability: 40, mm: 0.1 },
+      { start: 18 * 60, probability: 70, mm: 0.8 },
+      { start: 19 * 60, probability: 90, mm: 2 },
+    ];
+    const { container } = render(
+      <FacilitySection availability={buildFacilityAvailability()} timeZone={TZ} rain={rain} />,
+    );
+    expect(screen.getByText("Regenrisiko")).toBeInTheDocument();
+    expect(screen.getByText("18:00–20:00 Uhr (bis 90 %)")).toBeInTheDocument();
+    const band = container.querySelector('[title^="Regen wahrscheinlich 18:00–20:00"]');
+    expect(parseFloat((band as HTMLElement).style.left)).toBeCloseTo(66.67, 1);
+    expect(parseFloat((band as HTMLElement).style.width)).toBeCloseTo(11.11, 1);
+  });
+
+  it("meldet trockenes Wetter und zeigt ohne Vorhersage nichts", () => {
+    const { unmount } = render(
+      <FacilitySection
+        availability={buildFacilityAvailability()}
+        timeZone={TZ}
+        rain={[{ start: 18 * 60, probability: 10, mm: 0 }]}
+      />,
+    );
+    expect(screen.getByText("Kein Regen erwartet")).toBeInTheDocument();
+    unmount();
+    render(<FacilitySection availability={buildFacilityAvailability()} timeZone={TZ} />);
+    expect(screen.queryByText(/Regen/)).not.toBeInTheDocument();
+  });
+
+  it("zeigt ohne Preise keinen Preishinweis", () => {
+    render(<FacilitySection availability={buildFacilityAvailability()} timeZone={TZ} />);
+    expect(screen.queryByText(/laut Buchungssystem/)).not.toBeInTheDocument();
+  });
+
   it("zeigt Plätze mit freien Zeitfenstern, Gastregel, Buchungslink und Stand", () => {
     const availability = buildFacilityAvailability(
       {
@@ -123,17 +187,39 @@ describe("ClubCard", () => {
     expect(container.querySelector("img")?.getAttribute("src")).toBe("/logos/tc-test.svg");
   });
 
-  it("verlinkt den Vereinsnamen und zeigt die Adresse", () => {
+  it("verlinkt Vereinsseite und Website und zeigt die Adresse", () => {
     const club = buildClubAvailability({ website: "https://tc.de", address: "Weg 1, Bochum" });
     render(<ClubCard availability={club} timeZone={TZ} />);
-    expect(screen.getByRole("link", { name: "TC Test" })).toHaveAttribute("href", "https://tc.de");
+    expect(screen.getByRole("link", { name: "TC Test" })).toHaveAttribute(
+      "href",
+      "/verein/test-club",
+    );
+    expect(screen.getByRole("link", { name: "Website" })).toHaveAttribute("href", "https://tc.de");
     expect(screen.getByText("Weg 1, Bochum")).toBeInTheDocument();
+  });
+
+  it("zeigt Entfernung ab dem Startpunkt und verlinkt die Route", () => {
+    const club = buildClubAvailability({ geo: { lat: 51.4936, lon: 7.2868 } });
+    render(
+      <ClubCard
+        availability={club}
+        timeZone={TZ}
+        start={{ lat: 51.4787, lon: 7.2232, label: "Hbf" }}
+      />,
+    );
+    expect(screen.getByText("ca. 4,7 km")).toHaveAttribute("title", "Luftlinie ab Hbf");
+    expect(screen.getByRole("link", { name: "Route" })).toHaveAttribute(
+      "href",
+      "https://www.google.com/maps/dir/?api=1&destination=51.4936,7.2868",
+    );
   });
 
   it("zeigt ohne Website und Adresse Namen und Stadtteil", () => {
     render(<ClubCard availability={buildClubAvailability()} timeZone={TZ} />);
     expect(screen.getByRole("heading", { level: 2, name: "TC Test" })).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "TC Test" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Website" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Route" })).not.toBeInTheDocument();
+    expect(screen.queryByText(/km$/)).not.toBeInTheDocument();
     expect(screen.getByText("Mitte")).toBeInTheDocument();
   });
 });
@@ -159,6 +245,14 @@ describe("FilterBar", () => {
     expect(screen.getByRole("radio", { name: "Halle" })).toBeChecked();
     expect(screen.getByRole("radio", { name: "Alle" })).not.toBeChecked();
     expect(within(screen.getByLabelText("Tag")).getAllByRole("option")).toHaveLength(15);
+  });
+
+  it("kann ohne Tagesauswahl an ein anderes Ziel senden", () => {
+    render(
+      <FilterBar query={defaultQuery(today)} today={today} action="/woche" showDate={false} />,
+    );
+    expect(screen.getByRole("form", { name: "Filter" })).toHaveAttribute("action", "/woche");
+    expect(screen.queryByLabelText("Tag")).not.toBeInTheDocument();
   });
 });
 
@@ -191,6 +285,33 @@ describe("AvailabilityView", () => {
     render(<AvailabilityView day={buildDay([])} query={query} today={today} timeZone={TZ} />);
     expect(screen.getByText("Keine freien Zeitfenster für diese Auswahl.")).toBeInTheDocument();
     expect(screen.getByText(/Keine Anlage passt zu den Filtern/)).toBeInTheDocument();
+  });
+
+  it("bietet mit Favoriten Stern und Umschalter und erklärt leere Favoriten", () => {
+    const control = { favorites: new Set<string>(), toggle: async () => undefined };
+    const { unmount } = render(
+      <AvailabilityView
+        day={buildDay()}
+        query={query}
+        today={today}
+        timeZone={TZ}
+        favorites={control}
+      />,
+    );
+    expect(screen.getByRole("button", { name: "TC Test als Favorit" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Nur Favoriten \(0\)/ })).toBeInTheDocument();
+    unmount();
+
+    render(
+      <AvailabilityView
+        day={buildDay([])}
+        query={{ ...query, favorites: "only" }}
+        today={today}
+        timeZone={TZ}
+        favorites={control}
+      />,
+    );
+    expect(screen.getByText(/Noch keine Favoriten/)).toBeInTheDocument();
   });
 
   it("navigiert zwischen Tagen und deaktiviert den Vortag von heute", () => {
