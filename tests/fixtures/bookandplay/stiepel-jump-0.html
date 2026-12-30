@@ -1,0 +1,3110 @@
+<!doctype html>
+<html lang="de">
+
+	<head>
+	
+		<title>Plätze buchen - TC Rot-Weiß Stiepel 1925 e.V. | BOOKANDPLAY.de</title>
+		
+		<meta charset="UTF-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+    	<meta name="viewport" content="width=device-width, initial-scale=1">
+	
+	    <!-- Meta Tag für Facebook Insights http://www.seoinc.com/seo-blog/how-to-add-facebook-insights-to-your-website/ -->
+	    <meta property="fb:page_id" content="155475384097" />
+	    
+	    <meta name="google-site-verification" content="BjDyw34KeRVmNqaLG3vG21L_5hpkA-oOHltKr-EHk40" />
+		<meta name="google-site-verification" content="JWB0iOIhElijE8ExvsgXn4RAasPLpAR-TATclJl0srU" />		
+		<meta name="google-site-verification" content="WQFqZSAQGwjPI3BqhSnHwzCOLVgrlke4x30dI81aq5s" />
+		
+		
+    	        	    	
+        <!-- News Ticker -->
+        <script async src="/bookandplay/js/ticker.js"></script>
+        <!-- Uhr -->  
+        <script async src="/bookandplay/js/clock.js"></script>
+    	    	
+        	<!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+	    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+		<script src="/bookandplay/bootstrap/js/bootstrap.js"></script>
+		
+		<!-- Leafletjs -->
+		<link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.1/dist/leaflet.css" integrity="sha512-Rksm5RenBEKSKFjgI3a41vrjkw4EVPlJ3+OiI65vTjIdo9brlAacEuKOiQ5OFh7cOI1bkDwLqdLw3Zg0cRJAAQ==" crossorigin=""/>	    
+	    <script src="https://unpkg.com/leaflet@1.3.1/dist/leaflet.js" integrity="sha512-/Nsx9X4HebavoBvEBuyp3I7od5tA0UzAxs+j83KgC8PU0kgB4XiK4Lfe4y4cgBtaRJQEIFCW+oC506aPT2L1zw==" crossorigin=""></script>
+    	
+	    <!-- Cookie Consent -->
+	    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.css" />
+	   
+	    <!-- Bootstrap -->		
+		<link rel="stylesheet" href="/bookandplay/bootstrap/css/bap-bootstrap.css" media="all">
+		<link rel="stylesheet" href="/bookandplay/default/style-new.css" media="all">
+		<link rel="stylesheet" href="/bookandplay/screen-new.css" media="all">		
+		<link rel="stylesheet" href="/bookandplay/css/matrix-new.css" media="all">		
+		<link rel="stylesheet" media="all" href="/bookandplay/css/default/custom.css"></link>	
+
+	    <meta name="description" content="Mit BOOKANDPLAY können Sie unkompliziert und schnell Tennisplätze buchen. Finde und buche Tennisplätze in deiner Nähe. Reserviere einen Tennisplatz zur gewünschten Uhrzeit in deinem Umkreis. Hast Du Lust in Hamburg Tennis zu spielen, dann reserviere einen Tennisplatz mit BOOKANDPLAY. Buche zu jeder Zeit einen Platz in Hamburg egal, ob Außenanlage oder Tennishalle. Mit unserem online Buchungssystem BOOKANDPLAY können Vereine ganz einfach Ihre Tennisanlagen oder Tennishallen verwalten, Rechnungen schreiben, Lastschriften ziehen oder Kreditkartenzahlungen abwickeln. Das Zutrittskontrollsystem und die Videoüberwachung von BOOKANDPLAY erhöhen die Sicherheit der Tennisanlagen um ein Vielfaches und die automatische Lichtsteuerung sorgt für eine erhebliche Reduktion der Energiekosten.">
+	    <meta name="author" content="BOOKANDPLAY GmbH">
+	    <meta name="keywords" content="Book and Play, BookAndPlay, Onlinebuchungssystem, Online, buchen, reservieren, verwalten, Verwaltung, Buchung, Reservierung, Buchungssystem, Onlineverwaltung, Onlinebuchung, Reservierungssystem, Tennis, Tennisplatz, Tennisplätze, Tennisanlage, Tennishalle, Tennisverein, Sportanlagen, Hallenbelegung, Platzbuchung">
+	    
+	    
+	    
+	    
+	   	    
+	   	<link rel="icon" type="image/ico" href="/bookandplay/default/favicon.ico" sizes="16x16">	   	
+	   	<link rel="apple-touch-icon" href="/bookandplay/default/logo_tennis_ball.png">
+		<meta name="apple-mobile-web-app-title" content="bookandplay">
+				
+		
+	   	
+	   	<!-- eigene Fonts -->
+	    
+<link rel="stylesheet" href="/bookandplay/css/fonts.css">
+
+	   	
+	   	
+	   	<style type="text/css">
+		html {
+			height: 100%;
+		}
+
+		input.invalid {
+			background: #ffe5f0;
+			border: 1px solid #DE1920;
+		}
+
+		select.invalid {
+			background: #ffe5f0;
+			border: 1px solid #DE1920;
+		}
+		
+		@-moz-document url-prefix() {
+		  fieldset { display: table-cell; }
+		}
+		
+		@media (min-width: 1068px) {
+		ul.nav li.dropdown:hover ul.dropdown-menu{
+			display: block;
+			margin-top:0px
+		}
+		}
+		
+ 
+	    </style>
+	    		
+		<script>
+			
+			function hideButtonAndShowBusyImage (buttonId, busyImageId) {
+				
+				Element.hide(buttonId); 
+				Element.show(busyImageId);
+			}
+			
+		</script>
+			    
+	    <script>
+			function goToPreviousPage() {
+			    window.history.back();
+			}
+		</script>
+		
+		<!-- Bootstrap Modal Dialog schliessen -->
+		<script>
+			var jQuery = jQuery.noConflict();
+			function hideModal() {
+			
+			   	jQuery('.modal').removeClass('show').addClass('fade');;
+			}
+		</script>
+		
+		<!-- eye-able -->
+		<script async src="https://cdn.eye-able.com/configs/www.bookandplay.de.js"></script>
+		<script async src="https://cdn.eye-able.com/public/js/eyeAble.js"></script>	   
+	<script src="/WebObjects/ACResourceApp.woa/Frameworks/Ajax.framework/WebServerResources/prototype.js"></script>
+<script src="/WebObjects/ACResourceApp.woa/Frameworks/Ajax.framework/WebServerResources/wonder.js"></script>
+<script src="/WebObjects/ACResourceApp.woa/Frameworks/Ajax.framework/WebServerResources/effects.js"></script>
+<script src="/WebObjects/ACResourceApp.woa/Frameworks/Ajax.framework/WebServerResources/modalbox.js"></script>
+<link rel="stylesheet" type="text/css" href="/WebObjects/ACResourceApp.woa/Frameworks/Ajax.framework/WebServerResources/modalbox.css"/>
+</head>
+	
+	<body onload="setTimeOfClock(1798631883328,'clockDiv'); startticker('&lt;div style=\&quot;color:#FF0000\&quot;&gt;&lt;\/div&gt;', null);">
+	
+		
+		<div class="hidden-print">
+			<header>
+	
+	
+		<nav class="navbar navbar-default" role="navigation">
+			<div class="container-fluid">
+			    
+			    <div class="row">
+			    	
+				    <div class="col-xs-6">
+			    		
+			    		<a class="navbar-brand height--50px" style="padding: 5px 0px; margin-left: 0px;" href="/cgi-bin/WebObjects/BookAndPlay.woa/wa/home"><img alt="Das BOOKANDPLAY Logo" height="100%" src="/bookandplay/default/new/Logo_variant3_small.png" /></a>
+			    	</div>
+			    	<div class="col-xs-6" align="right">
+			    		<div class="hidden-xs">
+					    	<a class="greenBox" style="line-height: 50px; padding: 5px 30px;" href="/cgi-bin/WebObjects/BookAndPlay.woa/wo/0.0.0.39.1.1.5.0">Anmelden</a>
+					    	<div style="margin-left: 20px; display: inline-block;" class="lineheight--50px hidden-xs" name = "clockDiv" id = "clockDiv"></div>
+				    	</div>
+				    	<div class="visible-xs">
+				    		<a class="greenBox" style="line-height: 50px; padding: 5px 10px;" href="/cgi-bin/WebObjects/BookAndPlay.woa/wo/0.0.0.39.1.1.7.0">Anmelden</a>
+				    	</div>
+				    </div>
+				    
+			    </div>
+			   
+			</div>
+		</nav>
+	
+	
+		
+	
+
+
+	
+	
+	<script>openAMD_deleteAccount = function(titleBarText) {
+    options = {centerVertically:true, height:160, title:'Verein löschen', locked:true, afterHide:function(v) {  AUL.request('/cgi-bin/WebObjects/BookAndPlay.woa/ajax/0.0.0.39.1.5.close', null, null, null);}, transitions:false};
+    if (titleBarText) options.title = titleBarText;
+    Modalbox.show('/cgi-bin/WebObjects/BookAndPlay.woa/ajax/0.0.0.39.1.5.open', options);
+}
+</script>
+	
+	<script>openAMD_deleteAccountNotAllowed = function(titleBarText) {
+    options = {centerVertically:true, height:200, title:'Aktive Buchungen vorhanden', locked:true, afterHide:function(v) {  AUL.request('/cgi-bin/WebObjects/BookAndPlay.woa/ajax/0.0.0.39.1.7.close', null, null, null);}, transitions:false};
+    if (titleBarText) options.title = titleBarText;
+    Modalbox.show('/cgi-bin/WebObjects/BookAndPlay.woa/ajax/0.0.0.39.1.7.open', options);
+}
+</script>
+	
+</header>
+		</div>
+		
+		
+		<main style = "min-height: 760px; padding-top: 50px;">
+			<div style = "padding-bottom: 30px;">
+			
+				
+	
+	<div style="padding: 10px;">
+		
+		<div class="hidden-print">
+		
+			
+			<div class="container-fluid" style="padding-bottom: 0px;">
+			  <div class="row">
+			    
+			    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+					<myClubSection>
+						
+						<div class="row">
+			    
+				   			<div class="col-sm-12 col-md-12 col-lg-12 hidden-xs">
+							<b>Ihr Club: TC Rot-Weiß Stiepel 1925 e.V.</b>
+							&nbsp;&bull;&nbsp;
+							Kemnader Str. 145, 44797 Bochum &bull; 0000 000000&nbsp;&bull;&nbsp;
+							kontakt@example.invalid
+							
+								&nbsp;&bull;&nbsp;<a target="_blank" href="http://www.tcrwstiepel.de">www.tcrwstiepel.de</a>
+							
+							</div>
+							
+							<div class="col-xs-12 visible-xs">
+								<a data-toggle="collapse" href="#collapseMandantInfo" aria-expanded="false" aria-controls="collapseMandantInfo">
+								  	<b>TC Rot-Weiß Stiepel 1925 e.V. <span class="caret"></span></b>
+								</a>
+								<div class="collapse" id="collapseMandantInfo">
+								    Kemnader Str. 145, 44797 Bochum &bull; 0000 000000 &bull; 
+									kontakt@example.invalid
+									
+										&nbsp;&bull;&nbsp;<a target="_blank" href="http://www.tcrwstiepel.de">www.tcrwstiepel.de</a>
+									
+								</div>
+							</div>
+							
+							
+								<div class="col-xs-12">
+									<div id="info_ticker"></div>
+								</div>
+							
+						
+						</div>
+						
+					</myClubSection>
+				</div>
+				
+			  </div>
+			</div>
+			
+		</div>
+		
+		<div class="visible-print-block" style="padding-bottom: 10px;">
+			<div>
+				<div style="float: left;"><img alt="Das BOOKANDPLAY Logo" style="height: 42px;" src="/bookandplay/default/new/Logo_variant3_small.png" /></div>
+				
+					<div style="float: right; font-size: 130%; font-weight: bold; padding-top: 10px;">TC Rot-Weiß Stiepel 1925 e.V.</div>
+				
+				<div style="clear: both;"></div>
+			</div>
+		</div>
+		
+		
+
+	<script>
+	function requestMatrixFullScreen() {
+		var docElm = document.getElementById('bookingMatrix');
+	    if (docElm.requestFullscreen) {
+	    	docElm.requestFullscreen();
+	    }
+	    else if (docElm.mozRequestFullScreen) {
+	    	docElm.mozRequestFullScreen();
+	    }
+	    else if (docElm.webkitRequestFullScreen) {
+	    	docElm.webkitRequestFullScreen();
+	    }
+	    else if (docElm.msRequestFullscreen) {
+	    	docElm.msRequestFullscreen();
+	    }
+	}
+	
+	function cancelMatrixFullScreen() {
+		if (document.exitFullscreen) {
+			document.exitFullscreen();
+		}
+	    else if (document.mozCancelFullScreen) {
+	    	document.mozCancelFullScreen();
+	    }
+		else if (document.webkitCancelFullScreen) {
+			document.webkitCancelFullScreen();
+		}
+	    else if (document.msExitFullscreen) {
+	    	document.msExitFullscreen();
+	    }
+	}
+</script>
+
+<script>
+	// https://getflywheel.com/layout/add-sticky-back-top-button-website/
+	var jQuery = jQuery.noConflict();
+	jQuery(document).ready(function() {
+	 
+		var offset = 120;
+		
+		jQuery(".back-to-top").css("display","none");
+		
+		jQuery(window).scroll(function( $ ) {
+		 
+			if (jQuery(this).scrollTop() >= offset) {
+			
+				jQuery(".back-to-top").css("display","inline-block");
+			 
+			} else {
+			 
+				jQuery(".back-to-top").css("display","none");
+			}
+		 
+		});
+		
+	});
+	
+		
+	function showBookButton() {
+	   
+		var scrollTop = jQuery( window ).scrollTop();
+        if (scrollTop > 110) {
+			
+			jQuery(".back-to-top").css("display","inline-block");
+		}
+		else {
+			jQuery(".back-to-top").css("display","none");
+		}
+	}
+	
+		
+		
+</script>
+
+
+
+<div id = "bookingMatrix">
+
+<div  id="BAPBookingTemplateNCUpCon" updateUrl="/cgi-bin/WebObjects/BookAndPlay.woa/ajax/0.0.0.41.7.1.1">
+
+
+	<div style = "position: relative; width: 100%;">
+		
+		<!-- -------------- FULL SCREEN MODE -------------- -->
+		
+		<div class="showOnFullScreen">
+			<div style = "position: absolute;">
+				<span style = "font-weight: bold; font-size: 140%;"><font style = "color: #255C35;">www.BOOK</font><font style = "color: #57993E;">AND</font><font style = "color: #255C35; font-style: italic;">PLAY.de</font></span>
+			</div>
+			<div style = "font-weight: bold; font-size: 150%; color: #555; margin-bottom: 15px;"><center>TC Rot-Weiß Stiepel 1925 e.V.</center></div>
+			
+		</div>
+	
+	
+		<div class="visible-print-block">
+			
+				<span style="font-size: 120%;"><b>Tagesansicht: </b>Mi, 30.12.2026</span>
+			
+			
+		</div>
+	
+	
+		<div class="container-fluid hidden-print">
+		  <div class="row">
+		    
+		    <div class="col-sm-12 col-md-6 col-md-push-3" style="padding-top: 5px; padding-bottom: 10px;">
+		    	<div class="hidden-xs">	<!-- Quelle css3: http://thecodeplayer.com/walkthrough/jquery-multi-step-form-with-progress-bar -->
+	
+	<div style = "position: relative; margin-bottom: 0px;">
+		
+		
+		
+			
+			
+			
+			
+			
+				<div id="progressNumber" style = "float: left; width: 33.0%;" title = "Platz auswählen">
+					
+					<div  class = "active">
+						1
+					</div>
+					<center><font style = "text-align: center; color: #777777; font-weight: bold;">Platz auswählen</font></center>
+					
+				</div>
+			
+			
+		
+		
+		
+			
+			
+				<div id = "progressLine" style="float: left;">
+				<div class = "" style = "margin-left: -16.5%; width: 33.0%;"></div>
+				</div>
+			
+			
+			
+			
+				<div id="progressNumber" style = "float: left; width: 33.0%;" title = "Berechnung">
+					
+					<div  class = "">
+						2
+					</div>
+					<center><font style = "text-align: center; color: #777777;">Berechnung</font></center>
+					
+				</div>
+			
+			
+		
+		
+		
+			
+			
+				<div id = "progressLine" style="float: left;">
+				<div class = "" style = "margin-left: -16.5%; width: 33.0%;"></div>
+				</div>
+			
+			
+			
+			
+				<div id="progressNumber" style = "float: left; width: 33.0%;" title = "Bestätigung">
+					
+					<div  class = "">
+						3
+					</div>
+					<center><font style = "text-align: center; color: #777777;">Bestätigung</font></center>
+					
+				</div>
+			
+			
+		
+		
+		
+	</div>
+	<div style="clear: both;"></div></div>
+		    	
+		    	
+				
+		    </div>
+		  	
+		  	<div class="clearfix visible-xs-block"></div>
+		  	
+		    <div class="col-xs-12 col-sm-6 col-md-3 col-md-pull-6 text-xs-center">
+		    
+		    	<!-- -------------- OPTION Tagesansicht / Wochenansicht -------------- -->
+			
+				
+					<a updateContainerID="BAPBookingTemplateNCUpCon" class="plain" href="/cgi-bin/WebObjects/BookAndPlay.woa/wo/0.0.0.41.7.1.1.17.1">
+						<div class = "greenBoldFont" style="min-width: 255px;">Zur Wochenansicht wechseln&nbsp;</div>
+					</a>
+				
+				
+				
+				
+				<div style="margin-top: 10px;">
+				<!-- -------------- DATUMAUSWAHL -------------- -->
+				
+				
+					<a  href="javascript:void(0);" onclick="new Ajax.Updater('BAPBookingTemplateNCUpCon', '/cgi-bin/WebObjects/BookAndPlay.woa/ajax/0.0.0.41.7.1.1.23.1', {asynchronous:true, method:'get', evalScripts:true});Effect.Appear('bookingMatrix', { from: 0.5, to: 1, duration: 0.3 })" title="einen Tag zurück">
+						<div id = "arrow_left" style = "display: inline-block;"></div>
+					</a>
+				
+				
+				
+				
+				<div style = "display: inline-block; padding-left: 5px; padding-right: 5px; position: relative;">
+					<a  href="javascript:void(0);" onclick="new Ajax.Updater('calendarUpConId', '/cgi-bin/WebObjects/BookAndPlay.woa/ajax/0.0.0.41.7.1.1.27', {asynchronous:true, method:'get', evalScripts:true});showCover();" class="big-btn grau" style="font-weight: normal; color: black; height: 32px; line-height: 33px; text-decoration: none; background-color: #E7E7E7; width: 155px;">
+				
+						<div style = "position: absolute; left: 20px;">Mi, 30.12.2026</div>
+						<div style = "position: absolute; right: 20px;"><img width="18px" alt="Hier kann ein Kalender aufgerufen werden" border="0" id="showcalendar" style="vertical-align:middle; padding-bottom: 5px;" src="/bookandplay/default/calendar.png" /></div>
+						
+					</a>
+				</div>
+				
+				
+					<a  href="javascript:void(0);" onclick="new Ajax.Updater('BAPBookingTemplateNCUpCon', '/cgi-bin/WebObjects/BookAndPlay.woa/ajax/0.0.0.41.7.1.1.29.1', {asynchronous:true, method:'get', evalScripts:true});Effect.Appear('bookingMatrix', { from: 0.5, to: 1, duration: 0.3 })" title="einen Tag vorwärts">
+						<div id = "arrow_right" style = "display: inline-block;"></div>
+					</a>
+				
+				
+				
+				
+				
+				</div>
+		   
+		    </div>
+		    
+		    
+		    
+			    <div class="col-sm-6 col-md-3 col-xs-12 text-xs-center" align="right" style="padding-top: 5px;">
+										
+					<!-- Weiter Button -->
+					
+											 
+						<div class="grey_button_arrow_right book-button-margin-top" id="book_button" style="display: inline-block;">Auswahl buchen</div>						
+					
+					
+				</div>
+				
+			
+		    
+		  </div>
+		  
+		</div>
+		
+		
+		
+		
+		 
+		<!-- -------------- KALENDER -------------- -->
+		
+		<div  id="calendarUpConId" updateUrl="/cgi-bin/WebObjects/BookAndPlay.woa/ajax/0.0.0.41.7.1.1.39">
+		
+		
+		
+		</div><script>AUC.register('calendarUpConId');</script>
+		
+		<!-- -------------- ANLAGEAUSWAHL -------------- -->
+				
+		
+
+			<div style = "margin-bottom: -6px; width: 100%; position: relative; z-index: 0;">
+				
+				
+					
+					<div style = "display: inline-block; margin-left: -2px; margin-right: -2px; width: 50%; bottom: 0; margin-top: 5px; height: 33px; font-size: 110%; font-weight: bold;">
+						
+						
+							<div class = "cardtab-onselect" title = "Tennishalle">
+								Tennishalle
+							</div>
+						
+						
+					</div>
+					
+				
+					
+					<div style = "display: inline-block; margin-left: -2px; margin-right: -2px; width: 50%; bottom: 0; margin-top: 10px; height: 28px;">
+						
+						<a  href="javascript:void(0);" onclick="AUL.update('BAPBookingTemplateNCUpCon', {}, '0.0.0.41.7.1.1.43.1.1.5');" style="text-decoration: none;">
+							<div class = "cardtab" title = "Außenplätze">
+								Außenplätze
+							</div>
+						</a>
+						
+					</div>
+					
+				
+				
+			</div>
+		
+		
+					
+
+
+		<!-- -------------- BOOKING MATRIX -------------- -->
+		
+    	
+    		
+    			<div class = "cardtab-content" style = "margin-bottom: 20px; border: 2px solid #666;">
+
+<div style="margin: 0 10px;">
+
+<div  id="BAPBookingDayViewNC" updateUrl="/cgi-bin/WebObjects/BookAndPlay.woa/ajax/0.0.0.41.7.1.1.47.1.1.3">
+
+	<div style = "height: 35px; display: flex; align-items: center; justify-content: center;">
+	
+    	
+		
+		
+			
+			
+			
+			
+				
+			
+			
+		
+		
+	</div>
+
+	
+	
+	
+	
+	
+	<!-- -------------- BOOKING MATRIX -------------- -->
+		
+	
+	
+		
+			
+		<!-- #fdfdfd, #EACECE, #FCEDC2, #FFF4D6, #E78D3E, #FFD7B5 -->
+		
+		<div style = "z-index: 0; background-color: #FFFFFF;">
+		
+		<div class="container-fluid">
+		
+		<div class="row" style="margin-right: 0; margin-left: 0;">
+			
+			
+			<div class="col-xs-2 col-sm-2 col-md-1 col-lg-1" style="padding-right: 0; padding-left: 0;">
+			
+				
+				<!-- ------------- VORHERIGE PLÄTZE ------------- -->
+				<div style = "height: 32px; margin-right: 2px;" align="right">
+
+				   	
+					&nbsp;
+
+				</div>
+				
+				
+				<!-- ------------- STUNDENSPALTE LINKS ------------- -->
+				
+				<div class="hidden-xs hidden-sm" style = "text-align: center; padding-top: 1px; margin-right: 2px;">
+				
+				   	
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		06:00 - 07:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		07:00 - 08:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		08:00 - 09:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		09:00 - 10:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		10:00 - 11:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		11:00 - 12:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		12:00 - 13:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		13:00 - 14:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		14:00 - 15:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		15:00 - 16:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		16:00 - 17:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		17:00 - 18:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		18:00 - 19:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		19:00 - 20:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		20:00 - 21:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		21:00 - 22:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		22:00 - 23:00
+				        	</div>
+				        </div>
+					        
+				    
+				  
+				</div>
+				
+				<div class="visible-xs visible-sm" style = "text-align: center; padding-top: 1px; margin-right: 2px;">
+				
+				   	
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		06:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		07:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		08:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		09:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		10:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		11:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		12:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		13:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		14:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		15:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		16:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		17:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		18:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		19:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		20:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		21:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		22:00
+				        	</div>
+				        </div>
+					        
+				    
+				  
+				</div>
+			</div>
+			
+			
+			
+			<div class="col-xs-10 col-sm-10 col-md-10 col-lg-10" style="overflow-x: auto; padding-right: 0; padding-left: 0;">
+			
+				<div style="min-width: 300px;">
+				
+				
+				<!-- ------------------------------- HEADER - PLÄTZE ------------------------------- -->
+				
+				<table id = "bookingMatrix" class = "bookingmatrixbig" width = "100%" height="34px">
+					
+					<tr>
+						     
+					    
+							<td width = "33%" class = "dayofweek-header-big">
+						    	<div class = "resource-header" style = "margin: 0 2px; font-weight: normal; height: 32px;" title = "Hallenplatz A">
+						        	<nobr>Hallenplatz A</nobr>
+						        </div>
+						    </td>
+						
+							<td width = "33%" class = "dayofweek-header-big">
+						    	<div class = "resource-header" style = "margin: 0 2px; font-weight: normal; height: 32px;" title = "Hallenplatz B">
+						        	<nobr>Hallenplatz B</nobr>
+						        </div>
+						    </td>
+						
+							<td width = "33%" class = "dayofweek-header-big">
+						    	<div class = "resource-header" style = "margin: 0 2px; font-weight: normal; height: 32px;" title = "Wingfield / Platz C">
+						        	<nobr>Wingfield / Platz C</nobr>
+						        </div>
+						    </td>
+						
+					     
+					</tr>
+					
+				  
+					<tr>
+					    
+					    
+				    	<!-- ------------- PLÄTZE ------------- -->
+				    	
+					    
+					    <td >
+					    
+					    <div style = "width: 100%; float: left; padding: 0 2px;">
+					
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "06:00-07:00, Reinigung/Gesperrt" 
+					              	     style = "height:28px; margin-top:1px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												Reinigung/Gesperrt
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "07:00-08:00, Reinigung/Gesperrt" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												Reinigung/Gesperrt
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					            
+								
+					            	<div style = "height:28px; margin-top:0px;" 
+					            	     class = "entryblocked-expired">
+					            		
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					            	    &nbsp;
+					            	    </div>
+					           		</div>
+					        	
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					            
+								
+					            	<div style = "height:28px; margin-top:0px;" 
+					            	     class = "entryblocked-expired">
+					            		
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					            	    &nbsp;
+					            	    </div>
+					           		</div>
+					        	
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "10:00-11:00, belegt" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												belegt
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "11:00-12:00, belegt" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-single">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#FF8372; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												belegt
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "12:00-13:00, belegt" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-single">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												belegt
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "13:00-14:00, R2S" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												R2S
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "14:00-15:00, R2S" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												R2S
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "15:00-16:00, R2S" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												R2S
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "16:00-17:00, R2S" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												R2S
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "17:00-18:00, R2S" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												R2S
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "18:00-19:00, R2S" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												R2S
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "19:00-20:00, R2S" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												R2S
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "20:00-21:00, belegt" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												belegt
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "21:00-22:00, RUB" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												RUB
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "22:00-23:00, RUB" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												RUB
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					    </div>    
+					    </td>
+					    
+					    <td >
+					    
+					    <div style = "width: 100%; float: left; padding: 0 2px;">
+					
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "06:00-07:00, Reinigung/Gesperrt" 
+					              	     style = "height:28px; margin-top:1px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												Reinigung/Gesperrt
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "07:00-08:00, Reinigung/Gesperrt" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												Reinigung/Gesperrt
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					            
+								
+					            	<div style = "height:28px; margin-top:0px;" 
+					            	     class = "entryblocked-expired">
+					            		
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					            	    &nbsp;
+					            	    </div>
+					           		</div>
+					        	
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					            
+								
+					            	<div style = "height:28px; margin-top:0px;" 
+					            	     class = "entryblocked-expired">
+					            		
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					            	    &nbsp;
+					            	    </div>
+					           		</div>
+					        	
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "10:00-11:00, R2S" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												R2S
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					            
+								
+					            	<div style = "height:28px; margin-top:0px;" 
+					            	     class = "entryblocked-expired">
+					            		
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					            	    &nbsp;
+					            	    </div>
+					           		</div>
+					        	
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+					        
+					               
+							    
+							    <!-- fb, 12.10.2020, neue Abfrage ob eingeloggt -->
+
+                                    <a href="/cgi-bin/WebObjects/BookAndPlay.woa/wo/0.0.0.41.7.1.1.47.1.1.3.9.23.1.1.6.1.3.2">
+                                  
+                                        <!-- fb, 26.3.18 - die Zellen habe ich in NCs gesteckt -->
+                                        
+                                             <div class="entry-border-white" style="height:28px;margin-top:0px;" title="12:00-13:00, frei: 21,00 €">
+	<div style = "width: 100%; height: 100%; border-top: 2px solid white;text-align:center;">
+		&nbsp;
+			
+	</div> 	
+ </div>
+                                        
+                                        
+                                        
+                                                                        
+                                    </a>
+							    	
+						    
+						    
+						       	
+						    
+						    
+					        
+					        
+					        
+					        
+					               
+							    
+							    <!-- fb, 12.10.2020, neue Abfrage ob eingeloggt -->
+
+                                    <a href="/cgi-bin/WebObjects/BookAndPlay.woa/wo/0.0.0.41.7.1.1.47.1.1.3.9.23.1.1.7.1.3.2">
+                                  
+                                        <!-- fb, 26.3.18 - die Zellen habe ich in NCs gesteckt -->
+                                        
+                                             <div class="entry-border-white" style="height:28px;margin-top:0px;" title="13:00-14:00, frei: 21,00 €">
+	<div style = "width: 100%; height: 100%; border-top: 2px solid white;text-align:center;">
+		&nbsp;
+			
+	</div> 	
+ </div>
+                                        
+                                        
+                                        
+                                                                        
+                                    </a>
+							    	
+						    
+						    
+						       	
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "14:00-15:00, R2S" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												R2S
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "15:00-16:00, R2S" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												R2S
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "16:00-17:00, R2S" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												R2S
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "17:00-18:00, R2S" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												R2S
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "18:00-19:00, R2S" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												R2S
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "19:00-20:00, belegt" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												belegt
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "20:00-21:00, belegt" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												belegt
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "21:00-22:00, belegt" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												belegt
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+					        
+					               
+							    
+							    <!-- fb, 12.10.2020, neue Abfrage ob eingeloggt -->
+
+                                    <a href="/cgi-bin/WebObjects/BookAndPlay.woa/wo/0.0.0.41.7.1.1.47.1.1.3.9.23.1.1.16.1.3.2">
+                                  
+                                        <!-- fb, 26.3.18 - die Zellen habe ich in NCs gesteckt -->
+                                        
+                                             <div class="entry-border-white" style="height:28px;margin-top:0px;" title="22:00-23:00, frei: 19,00 €">
+	<div style = "width: 100%; height: 100%; border-top: 2px solid white;text-align:center;">
+		&nbsp;
+			
+	</div> 	
+ </div>
+                                        
+                                        
+                                        
+                                                                        
+                                    </a>
+							    	
+						    
+						    
+						       	
+						    
+						    
+					        
+					    </div>    
+					    </td>
+					    
+					    <td >
+					    
+					    <div style = "width: 100%; float: left; padding: 0 2px;">
+					
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "06:00-07:00, Reinigung/Gesperrt" 
+					              	     style = "height:28px; margin-top:1px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												Reinigung/Gesperrt
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "07:00-08:00, Reinigung/Gesperrt" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												Reinigung/Gesperrt
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					            
+								
+					            	<div style = "height:28px; margin-top:0px;" 
+					            	     class = "entryblocked-expired">
+					            		
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					            	    &nbsp;
+					            	    </div>
+					           		</div>
+					        	
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					            
+								
+					            	<div style = "height:28px; margin-top:0px;" 
+					            	     class = "entryblocked-expired">
+					            		
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					            	    &nbsp;
+					            	    </div>
+					           		</div>
+					        	
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					            
+								
+					            	<div style = "height:28px; margin-top:0px;" 
+					            	     class = "entryblocked-expired">
+					            		
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					            	    &nbsp;
+					            	    </div>
+					           		</div>
+					        	
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "11:00-12:00, belegt" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-single">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												belegt
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "12:00-13:00, belegt" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-single">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												belegt
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "13:00-14:00, R2S" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												R2S
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "14:00-15:00, R2S" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												R2S
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "15:00-16:00, R2S" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												R2S
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "16:00-17:00, R2S" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												R2S
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "17:00-18:00, belegt" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												belegt
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "18:00-19:00, belegt" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												belegt
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "19:00-20:00, belegt" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												belegt
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					              	<div title = "20:00-21:00, belegt" 
+					              	     style = "height:28px; margin-top:0px;" 
+					              	     class = "entrybooked-subscription">
+					              	     
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					              	     
+											
+												<div style = "border: 1px solid white; float: left; min-width: 15px; height: 15px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color:#1490FC; margin-right: 5px; margin-bottom: 0px;"></div>
+											
+											
+											<div style = "float: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-top: 3px; padding-right: 5px;">
+												belegt
+											</div>
+											<div style = "clear: left;"></div>
+										 
+										</div>
+										
+					              	</div>
+					            
+					            
+								
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+					        
+					               
+							    
+							    <!-- fb, 12.10.2020, neue Abfrage ob eingeloggt -->
+
+                                    <a href="/cgi-bin/WebObjects/BookAndPlay.woa/wo/0.0.0.41.7.1.1.47.1.1.3.9.23.2.1.15.1.3.2">
+                                  
+                                        <!-- fb, 26.3.18 - die Zellen habe ich in NCs gesteckt -->
+                                        
+                                             <div class="entry-border-white" style="height:28px;margin-top:0px;" title="21:00-22:00, frei: 21,00 €">
+	<div style = "width: 100%; height: 100%; border-top: 2px solid white;text-align:center;">
+		&nbsp;
+			
+	</div> 	
+ </div>
+                                        
+                                        
+                                        
+                                                                        
+                                    </a>
+							    	
+						    
+						    
+						       	
+						    
+						    
+					        
+					        
+					        
+					        
+					               
+							    
+							    <!-- fb, 12.10.2020, neue Abfrage ob eingeloggt -->
+
+                                    <a href="/cgi-bin/WebObjects/BookAndPlay.woa/wo/0.0.0.41.7.1.1.47.1.1.3.9.23.2.1.16.1.3.2">
+                                  
+                                        <!-- fb, 26.3.18 - die Zellen habe ich in NCs gesteckt -->
+                                        
+                                             <div class="entry-border-white" style="height:28px;margin-top:0px;" title="22:00-23:00, frei: 21,00 €">
+	<div style = "width: 100%; height: 100%; border-top: 2px solid white;text-align:center;">
+		&nbsp;
+			
+	</div> 	
+ </div>
+                                        
+                                        
+                                        
+                                                                        
+                                    </a>
+							    	
+						    
+						    
+						       	
+						    
+						    
+					        
+					    </div>    
+					    </td>
+					    
+				    
+				  </tr>
+				  
+				</table>
+				
+				</div>
+			</div>
+			
+			
+			
+			
+			<div class="col-md-1 col-lg-1 visible-md visible-lg" style="padding-right: 0; padding-left: 0;">
+				
+				<!-- ------------- WEITERE PLÄTZE ------------- -->
+				<div style = "height: 32px; margin-left: 2px;" align="left">
+			
+					
+					&nbsp;
+					
+				</div>
+				
+				<!-- ------------- STUNDENSPALTE RECHTS ------------- -->
+				<div style = "text-align: center; padding-top: 1px; margin-left: 2px;">
+			    
+			    
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		06:00 - 07:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		07:00 - 08:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		08:00 - 09:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		09:00 - 10:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		10:00 - 11:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		11:00 - 12:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		12:00 - 13:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		13:00 - 14:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		14:00 - 15:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		15:00 - 16:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		16:00 - 17:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		17:00 - 18:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		18:00 - 19:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		19:00 - 20:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		20:00 - 21:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		21:00 - 22:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		22:00 - 23:00
+				        	</div>
+				        </div>
+					        
+				    
+			    
+			    
+				</div>
+			</div>
+		
+			<!-- ------------- display on smallest screen ------------- -->
+			
+			
+		</div>
+		
+		</div>	
+		
+		</div>
+			
+	
+	
+	
+		<div class="row" style = "padding: 20px 0;">
+		
+			<div class="col-xs-12 col-md-6" style="margin-bottom: 20px;">
+			
+				
+					<div style = "padding-top: 5px;">
+						Die minimale Buchungszeit beträgt 60 Minuten&nbsp; | &nbsp;Ausgewählte Buchungen: 0
+					</div>
+				
+				
+				
+				
+				<br>Beschreibung: Unsere Halle bietet 3 Tennisplätze mit Teppichboden. Bitte ausschließlich Tennisschuhe mit glatter Sohle tragen!<br>Maximale Anzahl Buchungen am Tag: 2
+				
+			</div>
+			
+			
+			<div class="col-xs-12 col-md-6">
+	
+	
+	<div class="row">
+		<div class="col-xs-6 col-md-3">
+			<div style="margin: 5px 0;">
+				<div class="entryselected-border-white" style="vertical-align: top; display: inline-block; width:20px;">&nbsp;</div> ausgewählt
+			</div>
+		</div>
+		<div class="col-xs-6 col-md-3">
+			<div style="margin: 5px 0;">
+				<div class="entrybooked-single" style="vertical-align: top; display: inline-block; width:20px;">&nbsp;</div> Einzel
+			</div>
+			
+			<div style="margin: 5px 0;">
+				<div class="entrybooked-block" style="vertical-align: top; display: inline-block; width:20px;">&nbsp;</div> Block
+			</div>
+			
+			<div style="margin: 5px 0;">
+				<div class="entrybooked-subscription" style="vertical-align: top; display: inline-block; width:20px;">&nbsp;</div> Abonnement
+			</div>
+		</div>
+		
+		<div class="col-xs-6 col-md-3">
+			<div style="margin: 5px 0;">
+				<div class="entryblocked-border-white" style="vertical-align: top; display: inline-block; width:20px;">&nbsp;</div> blockiert
+			</div>
+			
+			<div style="margin: 5px 0;">
+				<div class="entryblocked-expired" style="vertical-align: top; display: inline-block; width:20px;">&nbsp;</div> abgelaufen
+			</div>
+			
+			<div style="margin: 5px 0;">
+				<div class="entryunbookable-border-white" style="vertical-align: top; display: inline-block; width:20px;">&nbsp;</div> von Ihrem Browser nicht buchbar
+			</div>
+		</div>
+		
+		
+			<div class="col-xs-6 col-md-3">
+				<div style="margin: 5px 0;">
+					<div class="entrybooked-extraprice" style="vertical-align: top; display: inline-block; width:20px;">&nbsp;</div> Sonderpreis
+				</div>
+				
+				<div style="margin: 5px 0;">
+					<div class="entrybooked-studentprice" style="vertical-align: top; display: inline-block; width:20px;">&nbsp;</div> Studentenpreis
+				</div>
+			</div>
+		
+		
+		
+	</div>
+	
+	
+	
+		
+		<div class="row" style="margin-top: 20px;">
+			<div class="col-xs-6 col-md-3">
+				<div style = "float: left; margin-top: 0px; width: 16px; height: 16px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color: #1490FC;"></div>
+				<div style = "float: left; margin-left: 10px; margin-right: 30px;"> Mitglied</div>
+			</div>
+			<div class="col-xs-6 col-md-3">
+				<div style = "float: left; margin-top: 0px; width: 16px; height: 16px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color: #FF8372;"></div>
+				<div style = "float: left; margin-left: 10px; margin-right: 20px;"> Gast</div>
+			</div>
+		</div>
+	
+	
+</div> 
+
+<div style = "clear: both;"></div>
+
+
+
+			
+		</div>	
+	
+	
+
+</div><script>AUC.register('BAPBookingDayViewNC');</script>
+
+</div>
+</div>
+    		
+    		
+    		
+    	
+    	
+    	
+		    
+	</div>
+	
+
+
+
+</div><script>AUC.register('BAPBookingTemplateNCUpCon');</script>
+
+
+<script>openAMD_e_0_0_41_7_1_3 = function(titleBarText) {
+    options = {centerVertically:true, height:220, title:'Lastschrift erforderlich', locked:true, afterHide:function(v) {  AUL.request('/cgi-bin/WebObjects/BookAndPlay.woa/ajax/0.0.0.41.7.1.3.close', null, null, null);}, transitions:false};
+    if (titleBarText) options.title = titleBarText;
+    Modalbox.show('/cgi-bin/WebObjects/BookAndPlay.woa/ajax/0.0.0.41.7.1.3.open', options);
+}
+</script>
+
+
+
+</div>
+
+
+<script>
+function printpage() {
+	
+	window.print();  
+}
+</script>
+
+
+
+
+				
+	</div>
+
+				
+			</div>
+		</main>
+		
+		
+		<footer class="hidden-print">
+		
+			<div style = "padding-top: 25px; padding-bottom: 25px; padding-left: 35px; padding-right: 35px; text-align: center; color: black;">
+				<div>
+					 <a style="color: black;" href="/cgi-bin/WebObjects/BookAndPlay.woa/wa/ueber_uns">Über BOOKAND<i>PLAY</i></a>&nbsp;&nbsp;|
+					 &nbsp;<a style="color: black;" href="/cgi-bin/WebObjects/BookAndPlay.woa/wa/was_uns_wichtig_ist">Was uns wichtig ist</a>&nbsp;|
+					 &nbsp;<a style="color: black;" href="/cgi-bin/WebObjects/BookAndPlay.woa/wa/referenzen">Referenzen</a>&nbsp;|
+                     &nbsp;<a style="color: black;" href="/cgi-bin/WebObjects/BookAndPlay.woa/wa/agb">AGB</a>&nbsp;|
+                     &nbsp;<a style="color: black;" href="/cgi-bin/WebObjects/BookAndPlay.woa/wa/datenschutz">Datenschutz</a>&nbsp;|
+					 &nbsp;<a style="color: black;" href="/cgi-bin/WebObjects/BookAndPlay.woa/wa/impressum">Kontakt</a>
+				</div>
+				
+				
+					<div style = "padding-top: 20px;">
+						
+						<div class="row">
+						
+							<div class="col-xs-12 col-sm-12 col-md-5 col-lg-5 text-xs-center text-sm-center text-md-right text-lg-right" style="margin-bottom: 20px;">
+								<span style="margin: 0 10px;">
+									<a href="https://www.raeber.de/" target="_blank" title="R&auml;ber"><img style = "border: none;" src="/bookandplay/default/raeber_logo.jpg" alt="Hier geht es zu unserem Technologiepartner Räber" height="40" /></a>
+								</span>
+                                <span style="margin: 0 10px;">
+                                    <img style = "border: none;" src="/bookandplay/default/new/paypal_logo_100px.png" height="25" alt="PayPal Logo"/>
+                                </span>
+                                <span style="margin: 0 10px;">
+                                    <a href="https://weluma-gmbh.de/" target="_blank"><img style = "border: none;" src="/bookandplay/partner/weluma.png" alt="Logo der Partnerfirma Weluma" height="25" /></a>
+                                </span>
+                                
+                                <br>
+                                <span class="hidden-xs" style="font-size: 90%; margin: 26px 120px;">
+                                    <nobr>Unsere Technologiepartner</nobr>
+                                </span>
+                            
+							</div>
+							
+	                        <div class="col-xs-12 col-sm-12 col-md-2 col-lg-2 text-xs-center text-sm-center text-md-center text-lg-center" style="margin-bottom: 20px;">
+	                            <!-- ProvenExpert Bewertungssiegel -->
+	                            <a href="https://www.provenexpert.com/bookandplay-gmbh/?utm_source=Widget&amp;utm_medium=Widget&amp;utm_campaign=Widget" title="Kundenbewertungen &amp; Erfahrungen zu BOOKANDPLAY GMBH. Mehr Infos anzeigen." target="_blank" style="text-decoration:none;"><img src="https://images.provenexpert.com/ba/93/6fd3bd12898299557cebd0f99978/widget_landscape_110_de_0.png" alt="Erfahrungen &amp; Bewertungen zu BOOKANDPLAY GMBH" width="110" height="92" style="border:0" /></a>
+	                            <!-- ProvenExpert Bewertungssiegel -->                        
+	                        </div>
+							
+							<div class="col-xs-12 col-sm-12 col-md-5 col-lg-5 text-xs-center text-sm-center text-md-left text-lg-left">
+								<div style="display: inline-block; margin: 0 10px; vertical-align: top;">
+							    	<a href="https://play.google.com/store/apps/details?id=bookandplay.tennis.booking2" target="_blank" title = "Android-App"><img style = "border: none;" src="/bookandplay/default/googleplay-icon.png" alt="Hier geht es zum Google Play Store" height="40" /></a>
+								</div>
+								<div style="display: inline-block; margin: 0 10px; vertical-align: top;">
+							    	<a href="https://itunes.apple.com/de/app/bookandplay/id490966488?l=de&ls=1&mt=8" target="_blank" title = "iPhone-App"><img style = "border: none;" src="/bookandplay/default/iPhoneApp-download-DE.png" alt="Hier geht es zum Apple App Store" height="40" /></a>
+								</div>
+							</div>
+						
+						</div>
+					
+					</div>				
+				
+				
+				<div style = "padding-top: 20px; font-size: 11px;">
+					Copyright © 2026 by BOOKAND<i>PLAY</i> GmbH
+				</div>
+				
+			</div>
+
+		</footer>
+		
+		
+	
+        		
+                        
+	</body>
+</html>

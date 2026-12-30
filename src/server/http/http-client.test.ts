@@ -31,6 +31,7 @@ describe("FetchHttpClient", () => {
       status: 200,
       contentType: "text/html",
       body: "<html>",
+      setCookies: [],
     });
     const init = fetchImpl.mock.calls[0]![1]!;
     expect(init.headers).toMatchObject({
@@ -45,6 +46,17 @@ describe("FetchHttpClient", () => {
     Object.defineProperty(response, "url", { value: "https://a.de/login" });
     const { http } = client(vi.fn<typeof fetch>().mockResolvedValue(response));
     expect((await http.get("https://a.de/x")).url).toBe("https://a.de/login");
+  });
+
+  it("gibt Set-Cookie-Header einzeln weiter", async () => {
+    const headers = new Headers();
+    headers.append("set-cookie", "wosid=abc; Path=/");
+    headers.append("set-cookie", "woinst=11");
+    const { http } = client(vi.fn<typeof fetch>().mockResolvedValue(new Response("", { headers })));
+    expect((await http.get("https://a.de/x")).setCookies).toEqual([
+      "wosid=abc; Path=/",
+      "woinst=11",
+    ]);
   });
 
   it("liefert einen leeren Content-Type, wenn der Header fehlt", async () => {

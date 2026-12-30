@@ -29,7 +29,7 @@ describe("bindAdapter", () => {
 
   it("liefert undefined für Plattformen ohne Adapter", () => {
     expect(
-      bindAdapter(defaultAdapters, { provider: "bookandplay", url: "https://b.de" }),
+      bindAdapter(defaultAdapters, { provider: "activecourt", url: "https://b.de" }),
     ).toBeUndefined();
   });
 
@@ -42,7 +42,7 @@ describe("fallbackBookingUrl", () => {
   it("nutzt die URL der Quelle, sonst die Vereinswebsite", () => {
     const website = "https://verein.de";
     expect(
-      fallbackBookingUrl({ provider: "bookandplay", url: "https://b.de/x" }, { website }),
+      fallbackBookingUrl({ provider: "activecourt", url: "https://b.de/x" }, { website }),
     ).toBe("https://b.de/x");
     expect(fallbackBookingUrl({ provider: "manual" }, { website })).toBe(website);
     expect(fallbackBookingUrl({ provider: "manual" }, {})).toBeUndefined();

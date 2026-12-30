@@ -52,11 +52,12 @@ describe("checkProviders", () => {
         buildFacility({ id: "kaputt" }),
         buildFacility({ id: "link", source: { provider: "manual" } }),
         buildFacility({ id: "string" }),
+        buildFacility({ id: "winter", kind: "outdoor", season: { from: "04-01", to: "10-31" } }),
       ],
     }),
   ]);
 
-  it("prüft nur Facilities mit Adapter und meldet Fehler einzeln", async () => {
+  it("prüft nur Facilities mit Adapter, überspringt Saisonpausen und meldet Fehler einzeln", async () => {
     const fetchDay = vi
       .fn<ProviderAdapter<"ebusy">["fetchDay"]>()
       .mockResolvedValueOnce(
@@ -74,16 +75,25 @@ describe("checkProviders", () => {
     );
 
     expect(results).toEqual([
-      { club: "a", facility: "gut", provider: "ebusy", ok: true, courts: 1, occupancies: 1 },
-      { club: "a", facility: "kaputt", provider: "ebusy", ok: false, error: "Login erforderlich" },
-      { club: "a", facility: "string", provider: "ebusy", ok: false, error: "kein Error" },
+      { club: "a", facility: "gut", provider: "ebusy", status: "ok", courts: 1, occupancies: 1 },
+      {
+        club: "a",
+        facility: "kaputt",
+        provider: "ebusy",
+        status: "error",
+        error: "Login erforderlich",
+      },
+      { club: "a", facility: "string", provider: "ebusy", status: "error", error: "kein Error" },
+      { club: "a", facility: "winter", provider: "ebusy", status: "skipped" },
     ]);
+    expect(fetchDay).toHaveBeenCalledTimes(3);
     expect(formatCheckReport(results)).toBe(
       [
-        "OK    a/gut (ebusy): 1 Plätze, 1 Belegungen",
+        "OK     a/gut (ebusy): 1 Plätze, 1 Belegungen",
         "FEHLER a/kaputt (ebusy): Login erforderlich",
         "FEHLER a/string (ebusy): kein Error",
-        "1/3 Quellen erreichbar",
+        "SKIP   a/winter (ebusy): außerhalb der Saison",
+        "1/3 Quellen erreichbar, 1 übersprungen",
       ].join("\n"),
     );
   });

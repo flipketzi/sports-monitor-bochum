@@ -1,0 +1,1175 @@
+
+
+
+	<div style = "position: relative; width: 100%;">
+		
+		<!-- -------------- FULL SCREEN MODE -------------- -->
+		
+		<div class="showOnFullScreen">
+			<div style = "position: absolute;">
+				<span style = "font-weight: bold; font-size: 140%;"><font style = "color: #255C35;">www.BOOK</font><font style = "color: #57993E;">AND</font><font style = "color: #255C35; font-style: italic;">PLAY.de</font></span>
+			</div>
+			<div style = "font-weight: bold; font-size: 150%; color: #555; margin-bottom: 15px;"><center>TC Freigrafendamm Bochum e.V.</center></div>
+			
+		</div>
+	
+	
+		<div class="visible-print-block">
+			
+				<span style="font-size: 120%;"><b>Tagesansicht: </b>Mi, 30.12.2026</span>
+			
+			
+		</div>
+	
+	
+		<div class="container-fluid hidden-print">
+		  <div class="row">
+		    
+		    <div class="col-sm-12 col-md-6 col-md-push-3" style="padding-top: 5px; padding-bottom: 10px;">
+		    	<div class="hidden-xs">	<!-- Quelle css3: http://thecodeplayer.com/walkthrough/jquery-multi-step-form-with-progress-bar -->
+	
+	<div style = "position: relative; margin-bottom: 0px;">
+		
+		
+		
+			
+			
+			
+			
+			
+				<div id="progressNumber" style = "float: left; width: 33.0%;" title = "Platz auswählen">
+					
+					<div  class = "active">
+						1
+					</div>
+					<center><font style = "text-align: center; color: #777777; font-weight: bold;">Platz auswählen</font></center>
+					
+				</div>
+			
+			
+		
+		
+		
+			
+			
+				<div id = "progressLine" style="float: left;">
+				<div class = "" style = "margin-left: -16.5%; width: 33.0%;"></div>
+				</div>
+			
+			
+			
+			
+				<div id="progressNumber" style = "float: left; width: 33.0%;" title = "Berechnung">
+					
+					<div  class = "">
+						2
+					</div>
+					<center><font style = "text-align: center; color: #777777;">Berechnung</font></center>
+					
+				</div>
+			
+			
+		
+		
+		
+			
+			
+				<div id = "progressLine" style="float: left;">
+				<div class = "" style = "margin-left: -16.5%; width: 33.0%;"></div>
+				</div>
+			
+			
+			
+			
+				<div id="progressNumber" style = "float: left; width: 33.0%;" title = "Bestätigung">
+					
+					<div  class = "">
+						3
+					</div>
+					<center><font style = "text-align: center; color: #777777;">Bestätigung</font></center>
+					
+				</div>
+			
+			
+		
+		
+		
+	</div>
+	<div style="clear: both;"></div></div>
+		    	
+		    	
+				
+		    </div>
+		  	
+		  	<div class="clearfix visible-xs-block"></div>
+		  	
+		    <div class="col-xs-12 col-sm-6 col-md-3 col-md-pull-6 text-xs-center">
+		    
+		    	<!-- -------------- OPTION Tagesansicht / Wochenansicht -------------- -->
+			
+				
+					<a updateContainerID="BAPBookingTemplateNCUpCon" class="plain" href="/cgi-bin/WebObjects/BookAndPlay.woa/wo/2.0.0.41.7.1.1.17.1">
+						<div class = "greenBoldFont" style="min-width: 255px;">Zur Wochenansicht wechseln&nbsp;</div>
+					</a>
+				
+				
+				
+				
+				<div style="margin-top: 10px;">
+				<!-- -------------- DATUMAUSWAHL -------------- -->
+				
+				
+					<a  href="javascript:void(0);" onclick="new Ajax.Updater('BAPBookingTemplateNCUpCon', '/cgi-bin/WebObjects/BookAndPlay.woa/ajax/2.0.0.41.7.1.1.23.1', {asynchronous:true, method:'get', evalScripts:true});Effect.Appear('bookingMatrix', { from: 0.5, to: 1, duration: 0.3 })" title="einen Tag zurück">
+						<div id = "arrow_left" style = "display: inline-block;"></div>
+					</a><script src="/WebObjects/ACResourceApp.woa/Frameworks/Ajax.framework/WebServerResources/prototype.js"></script>
+<script src="/WebObjects/ACResourceApp.woa/Frameworks/Ajax.framework/WebServerResources/effects.js"></script>
+<script src="/WebObjects/ACResourceApp.woa/Frameworks/Ajax.framework/WebServerResources/wonder.js"></script>
+
+				
+				
+				
+				
+				<div style = "display: inline-block; padding-left: 5px; padding-right: 5px; position: relative;">
+					<a  href="javascript:void(0);" onclick="new Ajax.Updater('calendarUpConId', '/cgi-bin/WebObjects/BookAndPlay.woa/ajax/2.0.0.41.7.1.1.27', {asynchronous:true, method:'get', evalScripts:true});showCover();" class="big-btn grau" style="font-weight: normal; color: black; height: 32px; line-height: 33px; text-decoration: none; background-color: #E7E7E7; width: 155px;">
+				
+						<div style = "position: absolute; left: 20px;">Mi, 30.12.2026</div>
+						<div style = "position: absolute; right: 20px;"><img width="18px" alt="Hier kann ein Kalender aufgerufen werden" border="0" id="showcalendar" style="vertical-align:middle; padding-bottom: 5px;" src="/bookandplay/default/calendar.png" /></div>
+						
+					</a>
+				</div>
+				
+				
+					<a  href="javascript:void(0);" onclick="new Ajax.Updater('BAPBookingTemplateNCUpCon', '/cgi-bin/WebObjects/BookAndPlay.woa/ajax/2.0.0.41.7.1.1.29.1', {asynchronous:true, method:'get', evalScripts:true});Effect.Appear('bookingMatrix', { from: 0.5, to: 1, duration: 0.3 })" title="einen Tag vorwärts">
+						<div id = "arrow_right" style = "display: inline-block;"></div>
+					</a>
+				
+				
+				
+				
+				
+				</div>
+		   
+		    </div>
+		    
+		    
+		    
+			    <div class="col-sm-6 col-md-3 col-xs-12 text-xs-center" align="right" style="padding-top: 5px;">
+										
+					<!-- Weiter Button -->
+					
+											 
+						<div class="grey_button_arrow_right book-button-margin-top" id="book_button" style="display: inline-block;">Auswahl buchen</div>						
+					
+					
+				</div>
+				
+			
+		    
+		  </div>
+		  
+		</div>
+		
+		
+		
+		
+		 
+		<!-- -------------- KALENDER -------------- -->
+		
+		<div  id="calendarUpConId" updateUrl="/cgi-bin/WebObjects/BookAndPlay.woa/ajax/2.0.0.41.7.1.1.39">
+		
+		
+		
+		</div><script>AUC.register('calendarUpConId');</script>
+		
+		<!-- -------------- ANLAGEAUSWAHL -------------- -->
+				
+		
+
+			<div style = "margin-bottom: -6px; width: 100%; position: relative; z-index: 0;">
+				
+				
+					
+					<div style = "display: inline-block; margin-left: -2px; margin-right: -2px; width: 33%; bottom: 0; margin-top: 10px; height: 28px;">
+						
+						<a  href="javascript:void(0);" onclick="AUL.update('BAPBookingTemplateNCUpCon', {}, '2.0.0.41.7.1.1.43.1.0.5');" style="text-decoration: none;">
+							<div class = "cardtab" title = "Aussenplätze">
+								Aussenplätze
+							</div>
+						</a>
+						
+					</div>
+					
+				
+					
+					<div style = "display: inline-block; margin-left: -2px; margin-right: -2px; width: 33%; bottom: 0; margin-top: 10px; height: 28px;">
+						
+						<a  href="javascript:void(0);" onclick="AUL.update('BAPBookingTemplateNCUpCon', {}, '2.0.0.41.7.1.1.43.1.1.5');" style="text-decoration: none;">
+							<div class = "cardtab" title = "Hallenplatz">
+								Hallenplatz
+							</div>
+						</a>
+						
+					</div>
+					
+				
+					
+					<div style = "display: inline-block; margin-left: -2px; margin-right: -2px; width: 33%; bottom: 0; margin-top: 5px; height: 33px; font-size: 110%; font-weight: bold;">
+						
+						
+							<div class = "cardtab-onselect" title = "Allwetterplatz">
+								Allwetterplatz
+							</div>
+						
+						
+					</div>
+					
+				
+				
+			</div>
+		
+		
+					
+
+
+		<!-- -------------- BOOKING MATRIX -------------- -->
+		
+    	
+    		
+    			<div class = "cardtab-content" style = "margin-bottom: 20px; border: 2px solid #666;">
+
+<div style="margin: 0 10px;">
+
+<div  id="BAPBookingDayViewNC" updateUrl="/cgi-bin/WebObjects/BookAndPlay.woa/ajax/2.0.0.41.7.1.1.47.1.1.3">
+
+	<div style = "height: 35px; display: flex; align-items: center; justify-content: center;">
+	
+    	
+		
+		
+			
+			
+			
+			
+				
+			
+			
+		
+		
+	</div>
+
+	
+	
+	
+	
+	
+	<!-- -------------- BOOKING MATRIX -------------- -->
+		
+	
+	
+		
+			
+		<!-- #fdfdfd, #EACECE, #FCEDC2, #FFF4D6, #E78D3E, #FFD7B5 -->
+		
+		<div style = "z-index: 0; background-color: #FFFFFF;">
+		
+		<div class="container-fluid">
+		
+		<div class="row" style="margin-right: 0; margin-left: 0;">
+			
+			
+			<div class="col-xs-2 col-sm-2 col-md-1 col-lg-1" style="padding-right: 0; padding-left: 0;">
+			
+				
+				<!-- ------------- VORHERIGE PLÄTZE ------------- -->
+				<div style = "height: 32px; margin-right: 2px;" align="right">
+
+				   	
+					&nbsp;
+
+				</div>
+				
+				
+				<!-- ------------- STUNDENSPALTE LINKS ------------- -->
+				
+				<div class="hidden-xs hidden-sm" style = "text-align: center; padding-top: 1px; margin-right: 2px;">
+				
+				   	
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		08:00 - 09:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		09:00 - 10:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		10:00 - 11:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		11:00 - 12:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		12:00 - 13:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		13:00 - 14:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		14:00 - 15:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		15:00 - 16:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		16:00 - 17:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		17:00 - 18:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		18:00 - 19:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		19:00 - 20:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		20:00 - 21:00
+				        	</div>
+				        </div>
+					        
+				    
+				  
+				</div>
+				
+				<div class="visible-xs visible-sm" style = "text-align: center; padding-top: 1px; margin-right: 2px;">
+				
+				   	
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		08:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		09:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		10:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		11:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		12:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		13:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		14:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		15:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		16:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		17:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		18:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		19:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 45pxpx; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		20:00
+				        	</div>
+				        </div>
+					        
+				    
+				  
+				</div>
+			</div>
+			
+			
+			
+			<div class="col-xs-10 col-sm-10 col-md-10 col-lg-10" style="overflow-x: auto; padding-right: 0; padding-left: 0;">
+			
+				<div style="min-width: 300px;">
+				
+				
+				<!-- ------------------------------- HEADER - PLÄTZE ------------------------------- -->
+				
+				<table id = "bookingMatrix" class = "bookingmatrixbig" width = "100%" height="34px">
+					
+					<tr>
+						     
+					    
+							<td width = "100%" class = "dayofweek-header-big">
+						    	<div class = "resource-header" style = "margin: 0 2px; font-weight: normal; height: 32px;" title = "Allwetterplatz">
+						        	<nobr>Allwetterplatz</nobr>
+						        </div>
+						    </td>
+						
+					     
+					</tr>
+					
+				  
+					<tr>
+					    
+					    
+				    	<!-- ------------- PLÄTZE ------------- -->
+				    	
+					    
+					    <td >
+					    
+					    <div style = "width: 100%; float: left; padding: 0 2px;">
+					
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					            
+								
+					            	<div style = "height:28px; margin-top:1px;" 
+					            	     class = "entryblocked-expired">
+					            		
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					            	    &nbsp;
+					            	    </div>
+					           		</div>
+					        	
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					            
+								
+					            	<div style = "height:28px; margin-top:0px;" 
+					            	     class = "entryblocked-expired">
+					            		
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					            	    &nbsp;
+					            	    </div>
+					           		</div>
+					        	
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					            
+								
+					            	<div style = "height:28px; margin-top:0px;" 
+					            	     class = "entryblocked-expired">
+					            		
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					            	    &nbsp;
+					            	    </div>
+					           		</div>
+					        	
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+						       	
+						    
+						         
+					            
+					            
+								
+					            	<div style = "height:28px; margin-top:0px;" 
+					            	     class = "entryblocked-expired">
+					            		
+					            		<div style = "width: 100%; height: 100%; border-top: 2px solid white; display:flex; align-items:center; padding-left: 5px;">
+					            	    &nbsp;
+					            	    </div>
+					           		</div>
+					        	
+					          
+					        	
+					          
+								
+						        
+						        
+						        
+						    
+						    
+					        
+					        
+					        
+					        
+					               
+							    
+							    <!-- fb, 12.10.2020, neue Abfrage ob eingeloggt -->
+
+                                    <a href="/cgi-bin/WebObjects/BookAndPlay.woa/wo/2.0.0.41.7.1.1.47.1.1.3.9.23.0.1.4.1.3.2">
+                                  
+                                        <!-- fb, 26.3.18 - die Zellen habe ich in NCs gesteckt -->
+                                        
+                                             <div class="entry-border-white" style="height:28px;margin-top:0px;" title="12:00-13:00, frei: 7,00 €">
+	<div style = "width: 100%; height: 100%; border-top: 2px solid white;text-align:center;">
+		&nbsp;
+			
+	</div> 	
+ </div>
+                                        
+                                        
+                                        
+                                                                        
+                                    </a>
+							    	
+						    
+						    
+						       	
+						    
+						    
+					        
+					        
+					        
+					        
+					               
+							    
+							    <!-- fb, 12.10.2020, neue Abfrage ob eingeloggt -->
+
+                                    <a href="/cgi-bin/WebObjects/BookAndPlay.woa/wo/2.0.0.41.7.1.1.47.1.1.3.9.23.0.1.5.1.3.2">
+                                  
+                                        <!-- fb, 26.3.18 - die Zellen habe ich in NCs gesteckt -->
+                                        
+                                             <div class="entry-border-white" style="height:28px;margin-top:0px;" title="13:00-14:00, frei: 7,00 €">
+	<div style = "width: 100%; height: 100%; border-top: 2px solid white;text-align:center;">
+		&nbsp;
+			
+	</div> 	
+ </div>
+                                        
+                                        
+                                        
+                                                                        
+                                    </a>
+							    	
+						    
+						    
+						       	
+						    
+						    
+					        
+					        
+					        
+					        
+					               
+							    
+							    <!-- fb, 12.10.2020, neue Abfrage ob eingeloggt -->
+
+                                    <a href="/cgi-bin/WebObjects/BookAndPlay.woa/wo/2.0.0.41.7.1.1.47.1.1.3.9.23.0.1.6.1.3.2">
+                                  
+                                        <!-- fb, 26.3.18 - die Zellen habe ich in NCs gesteckt -->
+                                        
+                                             <div class="entry-border-white" style="height:28px;margin-top:0px;" title="14:00-15:00, frei: 7,00 €">
+	<div style = "width: 100%; height: 100%; border-top: 2px solid white;text-align:center;">
+		&nbsp;
+			
+	</div> 	
+ </div>
+                                        
+                                        
+                                        
+                                                                        
+                                    </a>
+							    	
+						    
+						    
+						       	
+						    
+						    
+					        
+					        
+					        
+					        
+					               
+							    
+							    <!-- fb, 12.10.2020, neue Abfrage ob eingeloggt -->
+
+                                    <a href="/cgi-bin/WebObjects/BookAndPlay.woa/wo/2.0.0.41.7.1.1.47.1.1.3.9.23.0.1.7.1.3.2">
+                                  
+                                        <!-- fb, 26.3.18 - die Zellen habe ich in NCs gesteckt -->
+                                        
+                                             <div class="entry-border-white" style="height:28px;margin-top:0px;" title="15:00-16:00, frei: 7,00 €">
+	<div style = "width: 100%; height: 100%; border-top: 2px solid white;text-align:center;">
+		&nbsp;
+			
+	</div> 	
+ </div>
+                                        
+                                        
+                                        
+                                                                        
+                                    </a>
+							    	
+						    
+						    
+						       	
+						    
+						    
+					        
+					        
+					        
+					        
+					               
+							    
+							    <!-- fb, 12.10.2020, neue Abfrage ob eingeloggt -->
+
+                                    <a href="/cgi-bin/WebObjects/BookAndPlay.woa/wo/2.0.0.41.7.1.1.47.1.1.3.9.23.0.1.8.1.3.2">
+                                  
+                                        <!-- fb, 26.3.18 - die Zellen habe ich in NCs gesteckt -->
+                                        
+                                             <div class="entry-border-white" style="height:28px;margin-top:0px;" title="16:00-17:00, frei: 8,00 €">
+	<div style = "width: 100%; height: 100%; border-top: 2px solid white;text-align:center;">
+		&nbsp;
+			
+	</div> 	
+ </div>
+                                        
+                                        
+                                        
+                                                                        
+                                    </a>
+							    	
+						    
+						    
+						       	
+						    
+						    
+					        
+					        
+					        
+					        
+					               
+							    
+							    <!-- fb, 12.10.2020, neue Abfrage ob eingeloggt -->
+
+                                    <a href="/cgi-bin/WebObjects/BookAndPlay.woa/wo/2.0.0.41.7.1.1.47.1.1.3.9.23.0.1.9.1.3.2">
+                                  
+                                        <!-- fb, 26.3.18 - die Zellen habe ich in NCs gesteckt -->
+                                        
+                                             <div class="entry-border-white" style="height:28px;margin-top:0px;" title="17:00-18:00, frei: 8,00 €">
+	<div style = "width: 100%; height: 100%; border-top: 2px solid white;text-align:center;">
+		&nbsp;
+			
+	</div> 	
+ </div>
+                                        
+                                        
+                                        
+                                                                        
+                                    </a>
+							    	
+						    
+						    
+						       	
+						    
+						    
+					        
+					        
+					        
+					        
+					               
+							    
+							    <!-- fb, 12.10.2020, neue Abfrage ob eingeloggt -->
+
+                                    <a href="/cgi-bin/WebObjects/BookAndPlay.woa/wo/2.0.0.41.7.1.1.47.1.1.3.9.23.0.1.10.1.3.2">
+                                  
+                                        <!-- fb, 26.3.18 - die Zellen habe ich in NCs gesteckt -->
+                                        
+                                             <div class="entry-border-white" style="height:28px;margin-top:0px;" title="18:00-19:00, frei: 8,00 €">
+	<div style = "width: 100%; height: 100%; border-top: 2px solid white;text-align:center;">
+		&nbsp;
+			
+	</div> 	
+ </div>
+                                        
+                                        
+                                        
+                                                                        
+                                    </a>
+							    	
+						    
+						    
+						       	
+						    
+						    
+					        
+					        
+					        
+					        
+					               
+							    
+							    <!-- fb, 12.10.2020, neue Abfrage ob eingeloggt -->
+
+                                    <a href="/cgi-bin/WebObjects/BookAndPlay.woa/wo/2.0.0.41.7.1.1.47.1.1.3.9.23.0.1.11.1.3.2">
+                                  
+                                        <!-- fb, 26.3.18 - die Zellen habe ich in NCs gesteckt -->
+                                        
+                                             <div class="entry-border-white" style="height:28px;margin-top:0px;" title="19:00-20:00, frei: 8,00 €">
+	<div style = "width: 100%; height: 100%; border-top: 2px solid white;text-align:center;">
+		&nbsp;
+			
+	</div> 	
+ </div>
+                                        
+                                        
+                                        
+                                                                        
+                                    </a>
+							    	
+						    
+						    
+						       	
+						    
+						    
+					        
+					        
+					        
+					        
+					               
+							    
+							    <!-- fb, 12.10.2020, neue Abfrage ob eingeloggt -->
+
+                                    <a href="/cgi-bin/WebObjects/BookAndPlay.woa/wo/2.0.0.41.7.1.1.47.1.1.3.9.23.0.1.12.1.3.2">
+                                  
+                                        <!-- fb, 26.3.18 - die Zellen habe ich in NCs gesteckt -->
+                                        
+                                             <div class="entry-border-white" style="height:28px;margin-top:0px;" title="20:00-21:00, frei: 8,00 €">
+	<div style = "width: 100%; height: 100%; border-top: 2px solid white;text-align:center;">
+		&nbsp;
+			
+	</div> 	
+ </div>
+                                        
+                                        
+                                        
+                                                                        
+                                    </a>
+							    	
+						    
+						    
+						       	
+						    
+						    
+					        
+					    </div>    
+					    </td>
+					    
+				    
+				  </tr>
+				  
+				</table>
+				
+				</div>
+			</div>
+			
+			
+			
+			
+			<div class="col-md-1 col-lg-1 visible-md visible-lg" style="padding-right: 0; padding-left: 0;">
+				
+				<!-- ------------- WEITERE PLÄTZE ------------- -->
+				<div style = "height: 32px; margin-left: 2px;" align="left">
+			
+					
+					&nbsp;
+					
+				</div>
+				
+				<!-- ------------- STUNDENSPALTE RECHTS ------------- -->
+				<div style = "text-align: center; padding-top: 1px; margin-left: 2px;">
+			    
+			    
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		08:00 - 09:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		09:00 - 10:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		10:00 - 11:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		11:00 - 12:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		12:00 - 13:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		13:00 - 14:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		14:00 - 15:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		15:00 - 16:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		16:00 - 17:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		17:00 - 18:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		18:00 - 19:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		19:00 - 20:00
+				        	</div>
+				        </div>
+					        
+				    
+				      
+				        <div style = "height:28px; border-top: 2px solid white;">
+				        	<div style = "min-width: 85px; width: 100%; height: 100%; display:flex; justify-content:center; align-items:center; color: #ffffff;" class = "hour hour-color">
+				        		20:00 - 21:00
+				        	</div>
+				        </div>
+					        
+				    
+			    
+			    
+				</div>
+			</div>
+		
+			<!-- ------------- display on smallest screen ------------- -->
+			
+			
+		</div>
+		
+		</div>	
+		
+		</div>
+			
+	
+	
+	
+		<div class="row" style = "padding: 20px 0;">
+		
+			<div class="col-xs-12 col-md-6" style="margin-bottom: 20px;">
+			
+				
+					<div style = "padding-top: 5px;">
+						Die minimale Buchungszeit beträgt 60 Minuten&nbsp; | &nbsp;Ausgewählte Buchungen: 0
+					</div>
+				
+				
+				
+				
+				<br>Maximale Anzahl zukünftiger Buchungen: 2<br>Maximale Anzahl Buchungen am Tag: 1<br>Maximale Anzahl Buchungen pro Woche: 3
+				
+			</div>
+			
+			
+			<div class="col-xs-12 col-md-6">
+	
+	
+	<div class="row">
+		<div class="col-xs-6 col-md-3">
+			<div style="margin: 5px 0;">
+				<div class="entryselected-border-white" style="vertical-align: top; display: inline-block; width:20px;">&nbsp;</div> ausgewählt
+			</div>
+		</div>
+		<div class="col-xs-6 col-md-3">
+			<div style="margin: 5px 0;">
+				<div class="entrybooked-single" style="vertical-align: top; display: inline-block; width:20px;">&nbsp;</div> Einzel
+			</div>
+			
+			<div style="margin: 5px 0;">
+				<div class="entrybooked-block" style="vertical-align: top; display: inline-block; width:20px;">&nbsp;</div> Block
+			</div>
+			
+			<div style="margin: 5px 0;">
+				<div class="entrybooked-subscription" style="vertical-align: top; display: inline-block; width:20px;">&nbsp;</div> Abonnement
+			</div>
+		</div>
+		
+		<div class="col-xs-6 col-md-3">
+			<div style="margin: 5px 0;">
+				<div class="entryblocked-border-white" style="vertical-align: top; display: inline-block; width:20px;">&nbsp;</div> blockiert
+			</div>
+			
+			<div style="margin: 5px 0;">
+				<div class="entryblocked-expired" style="vertical-align: top; display: inline-block; width:20px;">&nbsp;</div> abgelaufen
+			</div>
+			
+			<div style="margin: 5px 0;">
+				<div class="entryunbookable-border-white" style="vertical-align: top; display: inline-block; width:20px;">&nbsp;</div> von Ihrem Browser nicht buchbar
+			</div>
+		</div>
+		
+		
+			<div class="col-xs-6 col-md-3">
+				<div style="margin: 5px 0;">
+					<div class="entrybooked-extraprice" style="vertical-align: top; display: inline-block; width:20px;">&nbsp;</div> Sonderpreis
+				</div>
+				
+				<div style="margin: 5px 0;">
+					<div class="entrybooked-studentprice" style="vertical-align: top; display: inline-block; width:20px;">&nbsp;</div> Studentenpreis
+				</div>
+			</div>
+		
+		
+		
+	</div>
+	
+	
+	
+		
+		<div class="row" style="margin-top: 20px;">
+			<div class="col-xs-6 col-md-3">
+				<div style = "float: left; margin-top: 0px; width: 16px; height: 16px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color: #1490FC;"></div>
+				<div style = "float: left; margin-left: 10px; margin-right: 30px;"> Mitglied</div>
+			</div>
+			<div class="col-xs-6 col-md-3">
+				<div style = "float: left; margin-top: 0px; width: 16px; height: 16px; -webkit-border-radius: 50%/50%; -moz-border-radius: 50%/50%; border-radius: 50%/50%; background-color: #FF8372;"></div>
+				<div style = "float: left; margin-left: 10px; margin-right: 20px;"> Gast</div>
+			</div>
+		</div>
+	
+	
+</div> 
+
+<div style = "clear: both;"></div>
+
+
+
+			
+		</div>	
+	
+	
+
+</div><script>AUC.register('BAPBookingDayViewNC');</script>
+
+</div>
+</div>
+    		
+    		
+    		
+    	
+    	
+    	
+		    
+	</div>
+	
+
+
+

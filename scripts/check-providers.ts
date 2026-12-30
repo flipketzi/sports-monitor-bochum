@@ -28,4 +28,4 @@ const results = await checkProviders(
   date,
 );
 console.log(`Provider-Check für ${date}\n${formatCheckReport(results)}`);
-process.exitCode = results.every((r) => r.ok) ? 0 : 1;
+process.exitCode = results.some((r) => r.status === "error") ? 1 : 0;

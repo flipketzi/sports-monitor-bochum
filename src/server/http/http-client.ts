@@ -11,6 +11,8 @@ export interface HttpResponse {
   status: number;
   contentType: string;
   body: string;
+  /** Rohwerte aller `Set-Cookie`-Header (für Anbieter mit Session, siehe `CookieJar`). */
+  setCookies: string[];
 }
 
 /** Abstraktion für ausgehende Anfragen – in Tests einfach zu ersetzen. */
@@ -73,6 +75,7 @@ export class FetchHttpClient implements HttpClient {
       status: response.status,
       contentType: response.headers.get("content-type") ?? "",
       body: await response.text(),
+      setCookies: response.headers.getSetCookie(),
     };
   }
 }

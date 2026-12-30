@@ -86,7 +86,7 @@ describe("AvailabilityService", () => {
     const club = buildClub({
       website: "https://verein.de",
       facilities: [
-        buildFacility({ id: "a", source: { provider: "bookandplay", url: "https://bp.de/x" } }),
+        buildFacility({ id: "a", source: { provider: "activecourt", url: "https://bp.de/x" } }),
         buildFacility({ id: "b", source: { provider: "manual" } }),
       ],
     });

@@ -2,6 +2,7 @@ import type { Club } from "@/config/schema";
 import type { FacilitySource, ProviderId } from "@/config/sources";
 import type { DaySchedule } from "@/domain/model";
 import type { IsoDate } from "@/domain/time";
+import { bookAndPlayAdapter } from "./bookandplay/adapter";
 import { ebusyAdapter } from "./ebusy/adapter";
 import type { AdapterMap, FetchContext, ProviderAdapter } from "./types";
 
@@ -11,6 +12,7 @@ import type { AdapterMap, FetchContext, ProviderAdapter } from "./types";
  */
 export const defaultAdapters: AdapterMap = {
   ebusy: ebusyAdapter,
+  bookandplay: bookAndPlayAdapter,
 };
 
 /** Ein an eine konkrete Quelle gebundener Adapter. */

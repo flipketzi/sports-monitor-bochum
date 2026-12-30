@@ -30,7 +30,7 @@ export class FakeHttpClient implements HttpClient {
       const result = route(new URL(url), options);
       if (result instanceof Error) throw result;
       if (result) {
-        return { url, status: 200, contentType: "text/html", body: "", ...result };
+        return { url, status: 200, contentType: "text/html", body: "", setCookies: [], ...result };
       }
     }
     throw new Error(`FakeHttpClient: keine Route für ${url}`);

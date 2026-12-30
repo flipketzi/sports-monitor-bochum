@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { bookAndPlaySourceSchema } from "@/providers/bookandplay/source";
 import { ebusySourceSchema } from "@/providers/ebusy/source";
 
 /**
@@ -13,7 +14,6 @@ import { ebusySourceSchema } from "@/providers/ebusy/source";
 const linkOnly = <P extends string>(provider: P) =>
   z.strictObject({ provider: z.literal(provider), url: z.url() });
 
-export const bookAndPlaySourceSchema = linkOnly("bookandplay");
 export const activeCourtSourceSchema = linkOnly("activecourt");
 export const tennisClubNetSourceSchema = linkOnly("tennisclubnet");
 

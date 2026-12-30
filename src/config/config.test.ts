@@ -20,12 +20,26 @@ describe("Vereinsregister data/clubs/bochum.json", () => {
   });
 
   it("hinterlegt für jede Freiplatz-Facility mit Live-Abfrage eine Saison", () => {
+    // Anbieter zeigen Freiplätze im Winter oft als „frei“ an – ohne Saison wäre das falsch.
+    // Ausnahme nur für ganzjährig bespielbare Plätze (bewusst hier gelistet).
+    const yearRound = ["tc-freigrafendamm/allwetter"];
     const outdoorWithoutSeason = loadRegistry()
       .clubs.flatMap((club) => club.facilities.map((facility) => ({ club, facility })))
-      .filter(({ facility }) => facility.kind === "outdoor" && facility.source.provider === "ebusy")
+      .filter(
+        ({ facility }) => facility.kind === "outdoor" && facility.source.provider !== "manual",
+      )
       .filter(({ facility }) => !facility.season)
-      .map(({ club, facility }) => `${club.id}/${facility.id}`);
+      .map(({ club, facility }) => `${club.id}/${facility.id}`)
+      .filter((id) => !yearRound.includes(id));
     expect(outdoorWithoutSeason).toEqual([]);
+  });
+
+  it("nutzt für Live-Quellen nur angebundene Anbieter", () => {
+    const providers = new Set(
+      loadRegistry().clubs.flatMap((club) => club.facilities.map((f) => f.source.provider)),
+    );
+    expect(providers).toContain("ebusy");
+    expect(providers).toContain("bookandplay");
   });
 });
 
@@ -60,8 +74,12 @@ describe("facilitySchema", () => {
     [{ provider: "ebusy", host: "evil.example.com", path: "/court-module/1" }, false],
     [{ provider: "ebusy", host: "tc.ebusy.de", path: "court-module" }, false],
     [{ provider: "ebusy", host: "tc.ebusy.de", path: "/x", extra: 1 }, false],
-    [{ provider: "bookandplay", url: "https://www.bookandplay.de/x" }, true],
-    [{ provider: "bookandplay", url: "keine-url" }, false],
+    [{ provider: "activecourt", url: "https://www.tennishalle.de/x" }, true],
+    [{ provider: "bookandplay", clubId: "WTV-3163", tab: "Tennishalle" }, true],
+    [{ provider: "bookandplay", clubId: "WTV-3163", ignoreCourts: ["Bouleplatz"] }, true],
+    [{ provider: "bookandplay", clubId: "3163" }, false],
+    [{ provider: "bookandplay", clubId: "WTV-3163", tab: "" }, false],
+    [{ provider: "activecourt", url: "keine-url" }, false],
     [{ provider: "manual" }, true],
     [{ provider: "manual", contact: "Tel. 0234 123" }, true],
     [{ provider: "unbekannt", url: "https://x.de" }, false],

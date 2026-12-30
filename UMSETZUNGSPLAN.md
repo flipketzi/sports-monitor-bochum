@@ -1,6 +1,6 @@
 # Umsetzungsplan: Sports Monitor – Tennisplatz-Verfügbarkeit Bochum
 
-> Stand: 30.12.2026 · Status: **Phase 1 abgeschlossen** (eBuSy live, 5 Hallen) · Nächster Schritt: Phase 2 (BookAndPlay)
+> Stand: 30.12.2026 · Status: **Phase 2 abgeschlossen** (eBuSy + BookAndPlay live, 10 Vereine) · Nächster Schritt: Phase 3 (Active-Court)
 
 ## 1. Ziel und Scope
 
@@ -210,7 +210,7 @@ interface FacilityDay {
 - **Halle und Freiplätze gleichwertig:** Beide werden immer angezeigt, mit Umschalter „Alle / Halle / Draußen“ (Standard: Alle). Freiplätze haben Saisonzeiten (meist ca. April bis Oktober). Außerhalb der Saison zeigt die App „Freiplatzsaison noch nicht begonnen“ statt einer leeren Liste.
 - **Nutzer ist Nichtmitglied:** Der Filter „Für Gäste buchbar“ ist **standardmäßig aktiv**. Jeder Eintrag zeigt die Gastregel (z. B. „Gast: 20 €/h, eBuSy-Registrierung nötig“ oder „nur mit Mitglied“). Plätze, die nur Mitglieder buchen dürfen, werden ausgeblendet bzw. bei deaktiviertem Filter klar markiert.
 
-## 4. Projektstruktur (Stand Phase 1)
+## 4. Projektstruktur (Stand Phase 2)
 
 ```
 sports-monitor/
@@ -221,10 +221,11 @@ sports-monitor/
 │  ├─ config/                        # Zod-Schemas, Register-Loader, Saisonlogik
 │  ├─ domain/                        # reine Logik: Zeit, Intervalle, freie Zeiten, Query, Filter
 │  ├─ providers/                     # Adapter-Schnittstelle, Registry, Fehler
-│  │  └─ ebusy/                      # source-Schema, URLs, Layout-/Belegungs-Parser, Adapter
-│  ├─ server/                        # Service, Cache, HTTP-Client, Rate-Limiter, Composition Root
+│  │  ├─ ebusy/                      # source-Schema, URLs, Layout-/Belegungs-Parser, Adapter
+│  │  └─ bookandplay/                # source-Schema, URLs, Tages-/Kalender-Parser, Sitzungs-Adapter
+│  ├─ server/                        # Service, Cache, HTTP-Client (+ CookieJar), Rate-Limiter, Composition Root
 │  └─ testing/                       # Test-Builder + FakeHttpClient (nicht in Coverage)
-├─ tests/fixtures/ebusy/             # echte, anonymisierte eBuSy-Antworten
+├─ tests/fixtures/{ebusy,bookandplay}/ # echte, anonymisierte Antworten der Plattformen
 ├─ scripts/check-providers.ts        # Canary: npm run check:providers
 └─ UMSETZUNGSPLAN.md, README.md
 ```
@@ -266,9 +267,19 @@ sports-monitor/
 
 ### Phase 2 – BookAndPlay (5 Vereine)
 
-- [ ] Spike: Datumsnavigation (Parameter oder Session-Link), Ressourcengruppen (`resGrp`), Halle/außen
-- [ ] Adapter + Fixture-Tests. Preise aus `title` übernehmen.
-- **DoD:** 10 Vereine live
+- [x] Spike: Datumsnavigation, Platzgruppen, Halle/außen → Ergebnis siehe Erkenntnisse
+- [x] Adapter + Fixture-Tests (Tagesseite, Reiterwechsel, Folgetag, Kalendersprung, Fehlerfälle)
+- [ ] Preise aus `title` übernehmen → verschoben (Domänenmodell kennt noch keine Preise; Kandidat für Phase 5 zusammen mit eBuSy-`priceZones`)
+- **DoD:** 10 Vereine live ✅ (30.12.2026: Canary für +1 und +14 Tage, alle aktiven Quellen OK; Freiplätze außerhalb der Saison übersprungen)
+- **Erkenntnisse aus der Umsetzung:**
+  - BookAndPlay (WebObjects) hat **keinen Datumsparameter**. Die Einstiegsseite `wa/platz_buchen?id=WTV-…` zeigt immer den heutigen Tag; Datum und Reiter wechseln über Ajax-Aktionen, deren URLs in jeder Antwort neu stehen und nur innerhalb der Cookie-Sitzung (`wosid`, `woinst`) gelten. Der Adapter hält deshalb pro Abruf eine eigene Sitzung (`CookieJar`).
+  - Navigation: bis +2 Tage per „Folgetag“-Pfeil (Zwischentage werden mitgecacht), darüber per Kalender (öffnen → ggf. Folgemonat → Tag klicken). Damit kostet jeder Tag höchstens ~5 Requests statt bis zu 15; Kaltstart für +14 Tage ~12 s statt ~40 s (Rate-Limit 500 ms/Host, alle Vereine auf demselben Host).
+  - Plätze sind in Reitern gruppiert (`.cardtab`), nicht über `resGrp`. Konfiguration daher per Reitername (`tab`); fehlt der Reiter, nennt der Fehler die vorhandenen Reiter. Nach dem Kalendersprung wird geprüft, dass der Reiter noch gewählt ist.
+  - Freie Zellen tragen `title="12:00-13:00, frei: 21,00 €"`; Belegungen ergeben sich als Öffnungszeit minus freie Zeiten. Namen von Buchenden werden nie gelesen.
+  - TC Freigrafendamm hat einen ganzjährig buchbaren **Allwetterplatz** (neue Facility, bewusst ohne Saison).
+  - TG Friederika zeigt im Winter alle Freiplätze als „frei“ → Saison ist Pflicht (wie bei TG 49). Der „Bouleplatz“ wird per `ignoreCourts` ausgeblendet.
+  - **Offen:** TC Rechen zeigt im Winter nur den Hallen-Reiter. Der Reitername „Außenplätze“ ist geraten und erst ab Saisonbeginn prüfbar (`npm run check:providers` im April).
+  - Deep-Links öffnen immer den heutigen Tag (Plattformgrenze); im gewählten Tag muss man im Vereinssystem selbst weiterblättern.
 
 ### Phase 3 – Active-Court + UI-Ausbau
 
@@ -314,3 +325,4 @@ Keine offenen Fragen.
 - 30.12.2026 – Erstfassung: Recherche Bochum, Plattformanalyse, ADR-01 bis ADR-10, Phasenplan
 - 30.12.2026 – Produktentscheidungen: lokaler, privater Betrieb (keine Zustimmungen, kein VPS), Halle + Freiplätze, Fokus auf Gastbuchbarkeit
 - 30.12.2026 – Phase 1 umgesetzt: Projektgerüst, Domäne, Vereinsregister mit Gastregeln, eBuSy-Adapter, Service mit Cache, UI, API, 220+ Tests (100 % Zeilenabdeckung). ADR-02/09 präzisiert (Intl statt date-fns, Logger-Schnittstelle statt pino).
+- 30.12.2026 – Phase 2 umgesetzt: BookAndPlay-Adapter (Sitzung mit Cookies, Reiterwahl, Folgetag/Kalendersprung) für 5 Vereine, Allwetterplatz Freigrafendamm ergänzt, Canary überspringt Facilities außerhalb der Saison. 270+ Tests (100 % Zeilenabdeckung).

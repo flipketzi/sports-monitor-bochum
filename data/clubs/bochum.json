@@ -19,20 +19,31 @@
             "registrationRequired": true,
             "note": "Gäste ca. 15–33 €/h je nach Uhrzeit (Winter), eBuSy-Registrierung nötig"
           },
-          "source": { "provider": "ebusy", "host": "tg49.ebusy.de", "path": "/halle" }
+          "source": {
+            "provider": "ebusy",
+            "host": "tg49.ebusy.de",
+            "path": "/halle"
+          }
         },
         {
           "id": "aussen",
           "label": "Außenplätze",
           "kind": "outdoor",
           "surface": "Sand",
-          "season": { "from": "04-01", "to": "10-31" },
+          "season": {
+            "from": "04-01",
+            "to": "10-31"
+          },
           "guests": {
             "access": "yes",
             "priceEurPerHour": 20,
             "note": "Nichtmitglieder 20 €/h bei freien Plätzen (werktags 17–19 Uhr eingeschränkt)"
           },
-          "source": { "provider": "ebusy", "host": "tg49.ebusy.de", "path": "/aussen" }
+          "source": {
+            "provider": "ebusy",
+            "host": "tg49.ebusy.de",
+            "path": "/aussen"
+          }
         }
       ]
     },
@@ -62,7 +73,10 @@
           "label": "Außenplätze",
           "kind": "outdoor",
           "surface": "Sand",
-          "season": { "from": "04-01", "to": "10-31" },
+          "season": {
+            "from": "04-01",
+            "to": "10-31"
+          },
           "guests": {
             "access": "with-member",
             "note": "Nur mit Mitglied, 10 € Gastgebühr, max. 3× pro Saison"
@@ -101,7 +115,10 @@
           "label": "Außenplätze",
           "kind": "outdoor",
           "surface": "Sand",
-          "season": { "from": "04-01", "to": "10-31" },
+          "season": {
+            "from": "04-01",
+            "to": "10-31"
+          },
           "guests": {
             "access": "with-member",
             "priceEurPerHour": 10,
@@ -141,8 +158,14 @@
           "id": "aussen",
           "label": "Außenplätze",
           "kind": "outdoor",
-          "season": { "from": "04-01", "to": "10-31" },
-          "guests": { "access": "no", "note": "Außenplätze nur für Mitglieder" },
+          "season": {
+            "from": "04-01",
+            "to": "10-31"
+          },
+          "guests": {
+            "access": "no",
+            "note": "Außenplätze nur für Mitglieder"
+          },
           "source": {
             "provider": "ebusy",
             "host": "svlangendreer04.ebusy.de",
@@ -192,7 +215,8 @@
           },
           "source": {
             "provider": "bookandplay",
-            "url": "https://www.bookandplay.de/cgi-bin/WebObjects/BookAndPlay.woa/wa/directAccess?id=WTV-4010601"
+            "clubId": "WTV-4010601",
+            "tab": "Hallenplatz"
           }
         },
         {
@@ -200,11 +224,32 @@
           "label": "Außenplätze",
           "kind": "outdoor",
           "surface": "Sand",
-          "season": { "from": "04-01", "to": "10-31" },
-          "guests": { "access": "with-member", "note": "Nur mit Mitglied, 10 € Gastkarte" },
+          "season": {
+            "from": "04-01",
+            "to": "10-31"
+          },
+          "guests": {
+            "access": "with-member",
+            "note": "Nur mit Mitglied, 10 € Gastkarte"
+          },
           "source": {
             "provider": "bookandplay",
-            "url": "https://www.bookandplay.de/cgi-bin/WebObjects/BookAndPlay.woa/wa/directAccess?id=WTV-4010601"
+            "clubId": "WTV-4010601",
+            "tab": "Aussenplätze"
+          }
+        },
+        {
+          "id": "allwetter",
+          "label": "Allwetterplatz",
+          "kind": "outdoor",
+          "guests": {
+            "access": "unknown",
+            "note": "Ganzjährig buchbar; Gastregel unklar"
+          },
+          "source": {
+            "provider": "bookandplay",
+            "clubId": "WTV-4010601",
+            "tab": "Allwetterplatz"
           }
         }
       ]
@@ -219,21 +264,32 @@
           "id": "halle",
           "label": "Halle",
           "kind": "indoor",
-          "guests": { "access": "no", "note": "Hallenbuchung nur für Mitglieder" },
+          "guests": {
+            "access": "no",
+            "note": "Hallenbuchung nur für Mitglieder"
+          },
           "source": {
             "provider": "bookandplay",
-            "url": "https://www.bookandplay.de/cgi-bin/WebObjects/BookAndPlay.woa/wa/directAccess?id=WTV-4010603"
+            "clubId": "WTV-4010603",
+            "tab": "Halle TC Rechen im Wiesental e.V."
           }
         },
         {
           "id": "aussen",
           "label": "Außenplätze",
           "kind": "outdoor",
-          "season": { "from": "04-01", "to": "10-31" },
-          "guests": { "access": "with-member", "note": "Nur mit Mitglied, 10 € pro Person" },
+          "season": {
+            "from": "04-01",
+            "to": "10-31"
+          },
+          "guests": {
+            "access": "with-member",
+            "note": "Nur mit Mitglied, 10 € pro Person"
+          },
           "source": {
             "provider": "bookandplay",
-            "url": "https://www.bookandplay.de/cgi-bin/WebObjects/BookAndPlay.woa/wa/directAccess?id=WTV-4010603"
+            "clubId": "WTV-4010603",
+            "tab": "Außenplätze"
           }
         }
       ]
@@ -249,11 +305,19 @@
           "label": "Außenplätze",
           "kind": "outdoor",
           "surface": "Sand",
-          "season": { "from": "04-01", "to": "10-31" },
-          "guests": { "access": "unknown", "note": "Gastregel unklar; Book&Play zeigt 10 €/h" },
+          "season": {
+            "from": "04-01",
+            "to": "10-31"
+          },
+          "guests": {
+            "access": "unknown",
+            "note": "Gastregel unklar; Book&Play zeigt 10 €/h"
+          },
           "source": {
             "provider": "bookandplay",
-            "url": "https://www.bookandplay.de/cgi-bin/WebObjects/BookAndPlay.woa/wa/platz_buchen?id=WTV-996633"
+            "clubId": "WTV-996633",
+            "tab": "Freiplätze",
+            "ignoreCourts": ["Bouleplatz"]
           }
         }
       ]
@@ -276,7 +340,8 @@
           },
           "source": {
             "provider": "bookandplay",
-            "url": "https://www.bookandplay.de/cgi-bin/WebObjects/BookAndPlay.woa/wa/platz_buchen?id=WTV-3163"
+            "clubId": "WTV-3163",
+            "tab": "Tennishalle"
           }
         },
         {
@@ -284,11 +349,18 @@
           "label": "Außenplätze",
           "kind": "outdoor",
           "surface": "Sand",
-          "season": { "from": "04-01", "to": "10-31" },
-          "guests": { "access": "with-member", "note": "Nur mit Mitglied, 8 €, max. 3×" },
+          "season": {
+            "from": "04-01",
+            "to": "10-31"
+          },
+          "guests": {
+            "access": "with-member",
+            "note": "Nur mit Mitglied, 8 €, max. 3×"
+          },
           "source": {
             "provider": "bookandplay",
-            "url": "https://www.bookandplay.de/cgi-bin/WebObjects/BookAndPlay.woa/wa/platz_buchen?id=WTV-3163"
+            "clubId": "WTV-3163",
+            "tab": "Außenplätze"
           }
         }
       ]
@@ -311,7 +383,8 @@
           },
           "source": {
             "provider": "bookandplay",
-            "url": "https://www.bookandplay.de/cgi-bin/WebObjects/BookAndPlay.woa/wa/directAccess?id=WTV-5163&resGrp=380"
+            "clubId": "WTV-5163",
+            "tab": "THC im VfL / Halle"
           }
         }
       ]
@@ -411,13 +484,19 @@
           "label": "Außenplätze",
           "kind": "outdoor",
           "surface": "Sand",
-          "season": { "from": "04-01", "to": "10-31" },
+          "season": {
+            "from": "04-01",
+            "to": "10-31"
+          },
           "guests": {
             "access": "yes",
             "priceEurPerHour": 15,
             "note": "Nichtmitglieder 15 €/h bar, wenn Plätze frei sind"
           },
-          "source": { "provider": "manual", "url": "http://tcrwwat.de" }
+          "source": {
+            "provider": "manual",
+            "url": "http://tcrwwat.de"
+          }
         }
       ]
     }
